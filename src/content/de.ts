@@ -24,7 +24,7 @@ const de: Content = {
       notAffiliated: 'Unabhängige Website, nicht mit den Liftbetreibern verbunden. Die Namen der Skigebiete gehören ihren jeweiligen Inhabern.',
       credits: 'Karten © OpenStreetMap contributors · Fotos: Wikimedia Commons, Nachweise unter „Quellen und Lizenzen“',
       reliefCredit: 'Relief: Terrain Tiles, Nachweise unter „Quellen und Lizenzen“', copyright: '© 2026 Ski Maps',
-      legalNote: 'Datenschutzerklärung und Kontolöschung gibt es auf Italienisch und Englisch; hier führen sie zur englischen Fassung.',
+      legalNote: '',
     },
     breadcrumbHome: 'Ski Maps', seeAll: 'Alle Skigebiete', goToArea: 'Zum Skigebiet', photoBy: 'Foto', photoCrop: 'zugeschnitten',
   },

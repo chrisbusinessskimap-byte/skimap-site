@@ -24,7 +24,7 @@ const es: Content = {
       notAffiliated: 'Sitio independiente, no afiliado a los gestores de los remontes. Los nombres de las zonas pertenecen a sus titulares.',
       credits: 'Mapas © OpenStreetMap contributors · Fotos: Wikimedia Commons, créditos en «Fuentes y licencias»',
       reliefCredit: 'Relieve: Terrain Tiles, créditos en «Fuentes y licencias»', copyright: '© 2026 Ski Maps',
-      legalNote: 'La política de privacidad y la eliminación de la cuenta existen en italiano e inglés; aquí llevan a la versión en inglés.',
+      legalNote: '',
     },
     breadcrumbHome: 'Ski Maps', seeAll: 'Todas las zonas', goToArea: 'Ir a la zona', photoBy: 'Foto', photoCrop: 'recortada',
   },

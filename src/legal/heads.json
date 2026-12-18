@@ -18,5 +18,35 @@
     "eyebrow": "Account and data",
     "h1": "Delete your account, delete your data.",
     "lede": "The account is optional, and you can delete it whenever you like: from the app in two taps, or by writing to us. Here you will also find how to delete what stays on your phone, how to ask for what reached the server to be deleted, and when it is deleted automatically."
+  },
+  "privacy.de": {
+    "eyebrow": "Datenschutz",
+    "h1": "Datenschutzerklärung",
+    "lede": "Aktualisiert am 30. November 2026 · Version 12"
+  },
+  "delete.de": {
+    "eyebrow": "Konto und Daten",
+    "h1": "Konto löschen, Daten löschen.",
+    "lede": "Das Konto ist freiwillig, und du kannst es jederzeit löschen: in der App mit zwei Tippen oder indem du uns schreibst. Hier findest du auch, wie du löschst, was auf dem Handy bleibt, wie du verlangst, dass gelöscht wird, was beim Server angekommen ist, und wann sich etwas von selbst löscht."
+  },
+  "privacy.fr": {
+    "eyebrow": "Confidentialité",
+    "h1": "Politique de confidentialité",
+    "lede": "Mise à jour le 30 novembre 2026 · version 12"
+  },
+  "delete.fr": {
+    "eyebrow": "Compte et données",
+    "h1": "Supprimer le compte, effacer les données.",
+    "lede": "Le compte est facultatif et tu peux le supprimer quand tu veux : depuis l’app en deux touchers, ou en nous écrivant. Tu trouves ici aussi comment effacer ce qui reste sur le téléphone, comment demander de supprimer ce qui est arrivé au serveur et quand cela se supprime tout seul."
+  },
+  "privacy.es": {
+    "eyebrow": "Privacidad",
+    "h1": "Política de privacidad",
+    "lede": "Actualizada el 30 de noviembre de 2026 · versión 12"
+  },
+  "delete.es": {
+    "eyebrow": "Cuenta y datos",
+    "h1": "Borrar la cuenta, borrar los datos.",
+    "lede": "La cuenta es opcional y puedes borrarla cuando quieras: desde la app con dos toques, o escribiéndonos. Aquí encuentras también cómo borrar lo que queda en el móvil, cómo pedir que se borre lo que ha llegado al servidor y cuándo se borra solo."
   }
 }
