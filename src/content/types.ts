@@ -49,6 +49,8 @@ export interface Content {
   };
   area: {
     metaTitle: string; metaDescription: string; /* {name} {km} {lifts} */
+    /* il titolo o la descrizione di un comprensorio che non seguono il modello (chiave = id del manifest) */
+    metaOverrides: { vialattea: Partial<Meta>; superski: Partial<Meta> };
     km: string; lifts: string; top: string; zones: string;
     download: string; subnav: { zones: string; app: string; reach: string }; zonesTitle: string; zonesSingle: string;
     appTitle: string; appPackZones: string; appPackSingle: string; appReturn: string; appBus: string;

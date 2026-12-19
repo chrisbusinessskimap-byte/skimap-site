@@ -14,7 +14,7 @@ npm run build          # costruisce dist/
 npm run check          # controlli statici su dist/ (hreflang, parità delle 5 lingue, frasi, indirizzi di oggi, legali sigillati, link, risorse esterne)
 npm run check:release  # come per l'unione: una frase «falsa» o «da verificare» è un errore
 npm run check:browser  # Chrome: nessun cookie, nessuna richiesta esterna, axe, scorrimento orizzontale   [--base=https://skimaps.cc sul dominio vero]
-npm run lighthouse     # telefono, mediana di 3 prove, quattro categorie ≥ 95, LCP ≤ 2,5 s, CLS ≤ 0,1, TBT ≤ 200 ms   [--runs=1 --preview]
+npm run lighthouse     # telefono, mediana di 3 prove, quattro categorie ≥ 95, LCP ≤ 3 s (avviso da 2,5 s), CLS ≤ 0,1, TBT ≤ 200 ms   [--runs=1 --preview]
 npm test               # la funzione di «/» (lingua del browser)
 npm run typecheck      # astro check: tipi, e la parità dei campi fra le cinque lingue
 npm run tokens         # rigenera src/design/tokens.css dall'istantanea del Figma (tokens:check per solo controllare)

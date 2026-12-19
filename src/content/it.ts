@@ -30,7 +30,7 @@ const it: Content = {
   },
   chooser: { title: 'Ski Maps · Italiano · English · Deutsch · Français · Español', description: 'Ski Maps, il navigatore per sciatori. Scegli la lingua.', h1: 'Ski Maps', pick: 'Scegli la lingua' },
   home: {
-    meta: { title: 'Ski Maps · La montagna all’ora giusta', description: 'Ski Maps ti porta pista dopo pista e ti avvisa se riesci a rientrare in tempo. Otto comprensori tra Dolomiti, Alpi e Appennino.' },
+    meta: { title: 'Ski Maps · Mappa piste offline e navigatore per lo sci', description: 'Mappa delle piste da scaricare e usare senza rete: navighi pista dopo pista e Ski Maps ti avvisa se riesci a rientrare in tempo. Otto comprensori tra Dolomiti, Alpi e Appennino.' },
     eyebrow: 'Dolomiti · Alpi · Appennino — Inverno 2026/27',
     h1: 'La montagna all’ora giusta.',
     lede: 'Ski Maps ti porta <span data-claim="percorso-pista-per-pista">pista dopo pista</span> e <span data-claim="rientro-in-tempo">ti avvisa se riesci a rientrare in tempo</span>. <span data-claim="offline-percorso">Il percorso attivo resta sul telefono e funziona anche senza rete.</span>',
@@ -75,7 +75,7 @@ const it: Content = {
     privacyMore: 'Leggi l’informativa completa',
   },
   areas: {
-    meta: { title: 'Comprensori · Ski Maps', description: 'Otto comprensori tra Dolomiti, Alpi e Appennino: Dolomiti Superski, Vialattea, Skirama, Monterosa Ski, Livigno, Alto Sangro, Campo Felice e Ovindoli.' },
+    meta: { title: 'Mappe delle piste di 8 comprensori · Ski Maps', description: 'Mappe delle piste offline di otto comprensori: Dolomiti Superski, Vialattea, Skirama, Monterosa Ski, Livigno, Alto Sangro, Campo Felice e Ovindoli.' },
     eyebrow: 'Comprensori', h1: 'Otto comprensori. Scarichi quello dove vai.',
     lede: 'Ogni comprensorio ha le sue mappe e i suoi orari. Li scarichi una volta, a casa.',
     filterLabel: 'Filtra per zona',
@@ -85,7 +85,11 @@ const it: Content = {
     note: '<span data-claim="numeri-calcolati">Numeri calcolati sulla mappa di Ski Maps, possono differire da quelli ufficiali.</span> La quota è arrotondata per difetto alle centinaia.',
   },
   area: {
-    metaTitle: '{name} · Ski Maps', metaDescription: '{name} su Ski Maps: {km} km di piste in mappa e {lifts} impianti. Scarica il comprensorio e naviga pista dopo pista.',
+    metaTitle: 'Mappa piste {name} offline e navigatore · Ski Maps', metaDescription: 'Mappa piste {name} da usare offline: {km} km di piste e {lifts} impianti in mappa. Navighi pista dopo pista e sai se fai in tempo a rientrare.',
+    metaOverrides: {
+      vialattea: { title: 'Mappa piste Vialattea (Via Lattea) offline · Ski Maps' },
+      superski: { description: 'Mappa piste Dolomiti Superski offline: {km} km e {lifts} impianti, da Cortina alla Val Gardena e all’Alta Badia. Navighi pista dopo pista e sai se fai in tempo a rientrare.' },
+    },
     km: 'di piste in mappa', lifts: 'impianti', top: 'quota massima', zones: 'zone',
     download: 'Scarica questo comprensorio', subnav: { zones: 'Le zone', app: 'Cosa fa l’app qui', reach: 'Come arrivare' },
     zonesTitle: 'Le {n} zone', zonesSingle: 'Un comprensorio solo, senza zone separate.',

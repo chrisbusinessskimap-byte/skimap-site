@@ -30,7 +30,7 @@ const de: Content = {
   },
   chooser: { title: 'Ski Maps · Italiano · English · Deutsch · Français · Español', description: 'Ski Maps, der Navigator für Skifahrer. Wähle die Sprache.', h1: 'Ski Maps', pick: 'Sprache wählen' },
   home: {
-    meta: { title: 'Ski Maps · Der Berg zur richtigen Stunde', description: 'Ski Maps führt dich Piste für Piste und warnt dich, ob du rechtzeitig zurück bist. Acht Skigebiete in den Dolomiten, den Alpen und im Apennin.' },
+    meta: { title: 'Ski Maps · Pistenplan offline mit Pisten-Navigation', description: 'Pistenplan zum Herunterladen, auch ohne Netz: Ski Maps führt dich Piste für Piste und warnt dich, ob du rechtzeitig zurück bist. Acht Skigebiete in den Dolomiten, den Alpen und im Apennin.' },
     eyebrow: 'Dolomiten · Alpen · Apennin — Winter 2026/27',
     h1: 'Der Berg zur richtigen Stunde.',
     lede: 'Ski Maps führt dich <span data-claim="percorso-pista-per-pista">Piste für Piste</span> und <span data-claim="rientro-in-tempo">warnt dich, ob du rechtzeitig zurück bist</span>. <span data-claim="offline-percorso">Die aktive Route bleibt auf dem Telefon und funktioniert auch ohne Netz.</span>',
@@ -75,7 +75,7 @@ const de: Content = {
     privacyMore: 'Die ganze Datenschutzerklärung lesen',
   },
   areas: {
-    meta: { title: 'Skigebiete · Ski Maps', description: 'Acht Skigebiete in den Dolomiten, den Alpen und im Apennin: Dolomiti Superski, Vialattea, Skirama, Monterosa Ski, Livigno, Alto Sangro, Campo Felice und Ovindoli.' },
+    meta: { title: 'Pistenpläne für 8 Skigebiete · Ski Maps', description: 'Pistenpläne offline für acht Skigebiete: Dolomiti Superski, Vialattea, Skirama, Monterosa Ski, Livigno, Alto Sangro, Campo Felice und Ovindoli.' },
     eyebrow: 'Skigebiete', h1: 'Acht Skigebiete. Du lädst das, in das du fährst.',
     lede: 'Jedes Skigebiet hat seine eigenen Karten und Betriebszeiten. Du lädst sie einmal herunter, zu Hause.',
     filterLabel: 'Nach Region filtern',
@@ -85,7 +85,11 @@ const de: Content = {
     note: '<span data-claim="numeri-calcolati">Zahlen, auf der Karte von Ski Maps berechnet; sie können von den offiziellen abweichen.</span> Die Höhe ist auf die Hunderter abgerundet.',
   },
   area: {
-    metaTitle: '{name} · Ski Maps', metaDescription: '{name} auf Ski Maps: {km} km Pisten auf der Karte und {lifts} Lifte. Lade das Skigebiet und navigiere Piste für Piste.',
+    metaTitle: 'Pistenplan {name} offline mit Navigation · Ski Maps', metaDescription: 'Pistenplan {name} offline: {km} km Pisten und {lifts} Lifte auf der Karte. Navigiere Piste für Piste und wisse, ob du rechtzeitig zurück bist.',
+    metaOverrides: {
+      vialattea: { title: 'Pistenplan Vialattea (Via Lattea) offline · Ski Maps' },
+      superski: { title: 'Dolomiten Pistenplan: Dolomiti Superski offline · Ski Maps', description: 'Skigebiet Dolomiten als Karte, auch offline: {km} km Pisten und {lifts} Lifte, von Cortina bis Gröden und Alta Badia. Navigiere Piste für Piste und wisse, ob du rechtzeitig zurück bist.' },
+    },
     km: 'Pisten auf der Karte', lifts: 'Lifte', top: 'höchster Punkt', zones: 'Zonen',
     download: 'Dieses Skigebiet laden', subnav: { zones: 'Die Zonen', app: 'Was die App hier macht', reach: 'Anreise' },
     zonesTitle: 'Die {n} Zonen', zonesSingle: 'Ein einziges Skigebiet, ohne getrennte Zonen.',
