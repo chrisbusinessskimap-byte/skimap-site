@@ -24,7 +24,7 @@ const fr: Content = {
       notAffiliated: 'Site indépendant, non affilié aux exploitants des remontées. Les noms des domaines appartiennent à leurs titulaires.',
       credits: 'Cartes © OpenStreetMap contributors · Photos : Wikimedia Commons, crédits dans « Sources et licences »',
       reliefCredit: 'Relief : Terrain Tiles, crédits dans « Sources et licences »', copyright: '© 2026 Ski Maps',
-      legalNote: 'La politique de confidentialité et la suppression du compte existent en italien et en anglais ; ici elles mènent à la version anglaise.',
+      legalNote: '',
     },
     breadcrumbHome: 'Ski Maps', seeAll: 'Tous les domaines', goToArea: 'Aller au domaine', photoBy: 'Photo', photoCrop: 'recadrée',
   },

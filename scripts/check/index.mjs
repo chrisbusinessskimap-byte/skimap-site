@@ -7,7 +7,7 @@
    collegamenti e ancore, testo alternativo, parole vietate, niente cookie né archivio del browser nel codice, testi legali invariati,
    versione dell'informativa, token del Figma. Esce con 1 se trova errori. */
 import { createHash } from 'node:crypto';
-import { execSync } from 'node:child_process';
+import { execSync, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { ROOT, DIST, LANGS, ORIGIN, pages, attrs, tags, ids, claimsIn, textOf, reportBuilder, read, urlOf, walk, fileOfUrl } from './lib.mjs';
@@ -38,9 +38,7 @@ const alts = (p) => {
 };
 for (const p of [...content, byUrl.get(CHOOSER)].filter(Boolean)) {
   const a = alts(p), langs = Object.keys(a).filter((l) => l !== 'x-default');
-  const legal = /\/(privacy|elimina-account|delete-account)\/$/.test(p.url);
-  const want = p.url === CHOOSER ? LANGS : legal ? ['it', 'en'] : LANGS;
-  /* i legali di de, fr, es rimandano all'inglese: eccezione scritta (A4) */
+  const want = LANGS; /* i legali ci sono in tutte e cinque le lingue (18-12): niente più eccezione (A4) */
   if (want.join() !== langs.join()) err(`${p.url}: hreflang ${langs.join(',')} invece di ${want.join(',')}`);
   if (!a['x-default']) err(`${p.url}: manca hreflang x-default`);
   else if (a['x-default'] !== '/') err(`${p.url}: x-default deve puntare a «/» (la scelta della lingua)`);
@@ -48,7 +46,7 @@ for (const p of [...content, byUrl.get(CHOOSER)].filter(Boolean)) {
     if (l === 'x-default') continue;
     const q = byUrl.get(u);
     if (!q) { err(`${p.url}: hreflang ${l} → ${u} non esiste`); continue; }
-    if (p.url !== CHOOSER && alts(q)[p.url.split('/')[1]] !== p.url && !legal) err(`${p.url}: il rimando ${l} → ${u} non è ricambiato`);
+    if (p.url !== CHOOSER && alts(q)[p.url.split('/')[1]] !== p.url) err(`${p.url}: il rimando ${l} → ${u} non è ricambiato`);
   }
 }
 
@@ -71,7 +69,7 @@ for (const [, g] of groups) {
   for (const p of g) {
     if (p === ref) continue;
     const [s, c] = sig(p);
-    /* le pagine legali sono testo di terzi in due lingue: la parità è sul numero di titoli */
+    /* le pagine legali sono testo legale sigillato nelle cinque lingue: li controllano il sigillo e `legal-vs-app.mjs` */
     if (/\/(privacy|elimina-account|delete-account)\//.test(p.url)) continue;
     if (s !== rs) err(`${p.url}: sezioni diverse da ${ref.url} (${s} contro ${rs})`);
     if (c !== rc) err(`${p.url}: id di frase diversi da ${ref.url} (${c} contro ${rc})`);
@@ -182,12 +180,20 @@ const ver = /version:\s*(\d+),\s*date:\s*'([\d-]+)'/.exec(langsSrc);
 const heads = JSON.parse(read(join(ROOT, 'src/legal/heads.json')));
 if (!ver) err('src/i18n/langs.ts: manca LEGAL_VERSION');
 else {
-  for (const k of ['privacy.it', 'privacy.en']) if (!heads[k].lede.includes(String(ver[1]))) err(`${k}: la versione dell'informativa non è la ${ver[1]} di LEGAL_VERSION`);
+  for (const k of LANGS.map((l) => `privacy.${l}`)) if (!heads[k].lede.includes(String(ver[1]))) err(`${k}: la versione dell'informativa non è la ${ver[1]} di LEGAL_VERSION`);
   const app = resolve(ROOT, '../skimap-mobile/src/utils/consentRecord.ts');
   if (existsSync(app)) {
     const m = /CONSENT_VERSION\s*=\s*(\d+)/.exec(read(app));
     if (m && +m[1] !== +ver[1]) err(`la versione dell'informativa del sito (${ver[1]}) non è quella dell'app (CONSENT_VERSION ${m[1]})`);
   } else warn('app non trovata accanto al sito: la versione dell\'informativa non è confrontata con CONSENT_VERSION');
+}
+
+/* ---------- i legali di de, fr, es contro il testo dell'app (18-12): stesse frasi, blocco per blocco ---------- */
+{
+  const r = spawnSync(process.execPath, ['scripts/check/legal-vs-app.mjs'], { cwd: ROOT, encoding: 'utf8' });
+  if (r.status === 1) err(`i testi legali non coincidono con l'app:\n${r.stderr.trim()}`);
+  else if (r.status === 2) warn(`legal-vs-app: ${r.stderr.trim()} (il confronto col testo dell'app non è stato fatto)`);
+  else if (r.status !== 0) err(`legal-vs-app: uscita ${r.status}: ${(r.stderr || r.stdout).trim()}`);
 }
 
 /* ---------- token del Figma ---------- */

@@ -14,14 +14,14 @@ export const PAGES: Record<PageId, { live: boolean; slugs: Record<Lang, string> 
   about: { live: true, slugs: { it: 'chi-siamo', en: 'about', de: 'ueber-uns', fr: 'a-propos', es: 'quienes-somos' } },
   help: { live: true, slugs: { it: 'aiuto', en: 'help', de: 'hilfe', fr: 'aide', es: 'ayuda' } },
   sources: { live: true, slugs: { it: 'fonti-e-licenze', en: 'sources-and-licenses', de: 'quellen-und-lizenzen', fr: 'sources-et-licences', es: 'fuentes-y-licencias' } },
-  /* i legali esistono in italiano e in inglese; de, fr, es rimandano all'inglese (A4) */
+  /* i legali esistono in tutte e cinque le lingue (de, fr, es dal 18-12; prima rimandavano all'inglese, A4) */
   privacy: { live: true, slugs: { it: 'privacy', en: 'privacy', de: 'privacy', fr: 'privacy', es: 'privacy' } },
   delete: { live: true, slugs: { it: 'elimina-account', en: 'delete-account', de: 'delete-account', fr: 'delete-account', es: 'delete-account' } },
   tours: { live: false, slugs: { it: 'giri', en: 'tours', de: 'touren', fr: 'circuits', es: 'rutas' } },
   territory: { live: true, slugs: { it: 'territorio', en: 'for-resorts', de: 'fuer-skigebiete', fr: 'pour-les-domaines', es: 'para-las-zonas' } },
 };
 
-export const LEGAL_LANGS: Lang[] = ['it', 'en'];
+export const LEGAL_LANGS: Lang[] = ['it', 'en', 'de', 'fr', 'es'];
 export const hasLegal = (lang: Lang) => LEGAL_LANGS.includes(lang);
 
 /* l'indirizzo di una pagina, sempre con la barra iniziale e finale */
@@ -51,7 +51,7 @@ export function allEntries(): Entry[] {
   return out;
 }
 
-/* per l'hreflang e il selettore di lingua: la stessa pagina nelle altre lingue (i legali di de/fr/es non esistono) */
+/* per l'hreflang e il selettore di lingua: la stessa pagina nelle altre lingue (i legali ci sono in tutte le lingue) */
 export function alternates(page: PageId, area?: string): { lang: Lang; url: string }[] {
   return LANGS.filter((l) => !((page === 'privacy' || page === 'delete') && !hasLegal(l))).map((l) => ({ lang: l, url: path(l, page, area) }));
 }
