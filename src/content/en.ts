@@ -28,7 +28,7 @@ const en: Content = {
   },
   chooser: { title: 'Ski Maps · Italiano · English · Deutsch · Français · Español', description: 'Ski Maps, the navigator for skiers. Choose your language.', h1: 'Ski Maps', pick: 'Choose your language' },
   home: {
-    meta: { title: 'Ski Maps · The mountain at the right hour', description: 'Ski Maps takes you piste by piste and warns you whether you can get back in time. Eight ski areas across the Dolomites, the Alps and the Apennines.' },
+    meta: { title: 'Ski Maps · Offline ski map and piste navigation', description: 'A piste map you download and use without signal: navigate piste by piste and Ski Maps warns you whether you can get back in time. Eight ski areas across the Dolomites, the Alps and the Apennines.' },
     eyebrow: 'Dolomites · Alps · Apennines — Winter 2026/27',
     h1: 'The mountain at the right hour.',
     lede: 'Ski Maps takes you <span data-claim="percorso-pista-per-pista">piste by piste</span> and <span data-claim="rientro-in-tempo">warns you whether you can get back in time</span>. <span data-claim="offline-percorso">Your active route stays on the phone and works even without a signal.</span>',
@@ -73,7 +73,7 @@ const en: Content = {
     privacyMore: 'Read the full privacy notice',
   },
   areas: {
-    meta: { title: 'Ski areas · Ski Maps', description: 'Eight ski areas across the Dolomites, the Alps and the Apennines: Dolomiti Superski, Vialattea, Skirama, Monterosa Ski, Livigno, Alto Sangro, Campo Felice and Ovindoli.' },
+    meta: { title: 'Piste maps for 8 ski areas · Ski Maps', description: 'Offline piste maps for eight ski areas: Dolomiti Superski, Vialattea, Skirama, Monterosa Ski, Livigno, Alto Sangro, Campo Felice and Ovindoli.' },
     eyebrow: 'Ski areas', h1: 'Eight ski areas. You download the one you are going to.',
     lede: 'Each ski area has its own maps and hours. You download them once, at home.',
     filterLabel: 'Filter by region',
@@ -83,7 +83,11 @@ const en: Content = {
     note: '<span data-claim="numeri-calcolati">Figures calculated on the Ski Maps map; they may differ from the official ones.</span> Altitude is rounded down to the hundred.',
   },
   area: {
-    metaTitle: '{name} · Ski Maps', metaDescription: '{name} on Ski Maps: {km} km of pistes on the map and {lifts} lifts. Download the ski area and navigate piste by piste.',
+    metaTitle: '{name} ski map: offline piste navigation · Ski Maps', metaDescription: 'Offline {name} piste map: {km} km of pistes and {lifts} lifts. Navigate piste by piste and know whether you can get back in time.',
+    metaOverrides: {
+      vialattea: { title: 'Vialattea (Via Lattea) ski map, offline · Ski Maps' },
+      superski: { description: 'Offline Dolomites ski map for Dolomiti Superski: {km} km of pistes and {lifts} lifts, from Cortina to Val Gardena and Alta Badia. Navigate piste by piste and know whether you can get back in time.' },
+    },
     km: 'of pistes on the map', lifts: 'lifts', top: 'top altitude', zones: 'zones',
     download: 'Download this ski area', subnav: { zones: 'The zones', app: 'What the app does here', reach: 'Getting there' },
     zonesTitle: 'The {n} zones', zonesSingle: 'A single ski area, with no separate zones.',
