@@ -1,21 +1,27 @@
 ---
-/* «Sito/Telefono» (Figma 219:7317): il telefono con una schermata d'esempio. Le tre schermate (percorsi, guida, rientro) sono quelle del
-   Figma, dichiarate d'esempio: orari e tempi non sono dati dal vivo (claim `esempi-dichiarati`). */
+/* «Telefono» del Figma: la cornice con una schermata d'esempio dell'app. Ogni schermata è dichiarata d'esempio (claim `esempi-dichiarati`):
+   orari e tempi non sono dati dal vivo; la didascalia la mette la pagina. */
 import { Picture } from 'astro:assets';
-import percorsi from '../assets/phones/percorsi.webp';
-import guida from '../assets/phones/guida.webp';
-import rientro from '../assets/phones/rientro.webp';
+import esplora from '../assets/screens/esplora.jpg';
+import percorso from '../assets/screens/percorso.jpg';
+import guida from '../assets/screens/guida.jpg';
+import { t } from '../content';
 import type { Screen } from '../content/types';
+import type { Lang } from '../i18n/langs';
 
-interface Props { screen: Screen; alt: string; width?: number; loading?: 'eager' | 'lazy'; priority?: boolean; class?: string }
-const { screen, alt, width = 270, loading = 'lazy', priority = false, class: cls } = Astro.props;
-const img = { percorsi, guida, rientro }[screen];
+interface Props { lang: Lang; screen: Screen; width?: number; priority?: boolean; class?: string }
+const { lang, screen, width = 270, priority = false, class: cls } = Astro.props;
+const img = { esplora, percorso, guida }[screen];
 ---
 <figure class:list={['phone', cls]} data-claim="esempi-dichiarati" style={`--w:${width}px`}>
-  <Picture src={img} alt={alt} width={406} height={860} loading={loading} fetchpriority={priority ? 'high' : undefined} decoding="async" widths={[270, 406]} formats={['avif', 'webp']} fallbackFormat="webp" quality={55} sizes={`${width}px`} />
+  <Picture
+    src={img} alt={t(lang).ui.screenAlt[screen]} formats={['avif']} fallbackFormat="webp" quality={50}
+    widths={[270, 400, 540, 720]} sizes={`${width}px`}
+    loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async"
+  />
 </figure>
 
 <style>
-  .phone { width: var(--w); max-width: 100%; }
-  .phone :global(img) { width: 100%; height: auto; }
+  .phone { width: var(--w); max-width: 100%; margin: 0; padding: 6px; background: var(--device); border-radius: calc(var(--w) * 0.16); box-shadow: 0 24px 60px rgb(5 10 24 / 0.35); }
+  .phone :global(img) { width: 100%; height: auto; border-radius: calc(var(--w) * 0.14); }
 </style>

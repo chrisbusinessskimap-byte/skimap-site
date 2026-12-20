@@ -1,0 +1,6 @@
+---
+/* «Bottone primario» del Figma: pillola ghiaccio; `dark` è la pillola notte (modulo e fascia gestori). */
+interface Props { href: string; dark?: boolean; arrow?: boolean }
+const { href, dark = false, arrow = false } = Astro.props;
+---
+<a class:list={['btn', dark ? 'btn-dark' : 'btn-primary']} href={href}><slot />{arrow && <span aria-hidden="true">→</span>}</a>

@@ -1,8 +1,10 @@
 ---
-/* «Come funziona», chiara (Figma 225:6480): apertura sul rilievo, cinque capitoli in ordine di giornata con l'indice fisso allo scorrimento.
-   Ogni schermata è un esempio dichiarato. Le ancore sono quelle dei capitoli (#il-quando #in-pista #livello #rientro #privacy). */
+/* «Come funziona» (Figma 20:379 computer, 21:489 telefono): testata scura coi capitoli, quattro capitoli alternati, la privacy su fondo scuro
+   e la chiusura. Le ancore sono quelle dei capitoli (#il-quando #in-pista #livello #rientro #privacy). */
 import Layout from '../layouts/Layout.astro';
 import Phone from '../components/Phone.astro';
+import Closing from '../components/Closing.astro';
+import Check from '../assets/icons/check.svg';
 import { t } from '../content';
 import { path } from '../i18n/routes';
 import type { Lang } from '../i18n/langs';
@@ -11,76 +13,84 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = t(lang);
 const h = c.how;
+const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
 <Layout lang={lang} page="how" title={h.meta.title} description={h.meta.description}>
-  <section class="hero" aria-labelledby="h-how">
-    <picture class="bg" aria-hidden="true">
-      <source type="image/avif" srcset="/relief/mezzogiorno-640.avif 640w, /relief/mezzogiorno-960.avif 960w, /relief/mezzogiorno-1200.avif 1200w, /relief/mezzogiorno-1800.avif 1800w" sizes="100vw" />
-      <img src="/relief/mezzogiorno-1200.webp" alt="" width="1200" height="754" decoding="async" />
-    </picture>
-    <div class="veil" aria-hidden="true"></div>
-    <div class="wrap copy">
-      <p class="eyebrow ts-occhiello">{h.eyebrow}</p>
-      <h1 id="h-how" class="ts-display-m big">{h.h1.map((l) => <span>{l}</span>)}</h1>
-      <p class="ts-lead lede">{h.lede}</p>
+  <section class="page-top top" data-theme="notte" aria-labelledby="h-how">
+    <div class="wrap page-head">
+      <p class="eyebrow ts-etichetta">{h.eyebrow}</p>
+      <h1 id="h-how" class="ts-display-xl sm">
+        {h.h1.map((l, i) => <span class:list={[i === h.h1.length - 1 && 'last ts-display-l']}>{l} </span>)}
+      </h1>
+      <p class="lede ts-testo-lead">{h.lede}</p>
+      <nav aria-label={h.toc}>
+        <ol class="chips">
+          {h.chapters.map((ch, i) => <li><a href={`#${ch.id}`}>{num(i)} {ch.title}</a></li>)}
+        </ol>
+      </nav>
     </div>
   </section>
 
-  <div class="wrap chapters">
-    <nav class="toc" aria-label={h.toc}>
-      <ol class="ts-link">
-        {h.chapters.map((ch, i) => <li><a href={`#${ch.id}`}><span class="n ts-ora-piccola">{String(i + 1).padStart(2, '0')}</span>{ch.title}</a></li>)}
-      </ol>
-    </nav>
-    <div class="list">
-      {h.chapters.map((ch, i) => (
-        <section class="chapter" id={ch.id} aria-labelledby={`h-${ch.id}`}>
-          <div class="text">
-            <p class="n ts-ora-m" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
-            <h2 id={`h-${ch.id}`} class="ts-titolo">{ch.title}</h2>
-            <p class="ts-lead" set:html={ch.text} />
-            {ch.id === 'privacy' && (
-              <>
-                <ul class="plist ts-testo">{h.privacyList.map((s) => <li set:html={s} />)}</ul>
-                <p><a class="btn btn-ghost" href={path(lang, 'privacy')}>{h.privacyMore}</a></p>
-              </>
-            )}
-            {ch.screen && <p class="ts-credito tag">{ch.example ?? c.ui.example} · {h.exampleNote}</p>}
-          </div>
-          {ch.screen && <Phone screen={ch.screen} alt={ch.alt ?? ''} width={268} />}
-        </section>
-      ))}
-    </div>
-  </div>
+  {h.chapters.map((ch, i) => (ch.id === 'privacy' ? (
+    <section class="sect chapter dark" data-theme="notte" id={ch.id} aria-labelledby={`h-${ch.id}`}>
+      <div class="wrap cols">
+        <div class="text">
+          <p class="n" aria-hidden="true">{num(i)}</p>
+          <h2 id={`h-${ch.id}`} class="ts-display-l">{ch.title}</h2>
+          <p class="body" set:html={ch.text} />
+          <p><a class="more" href={path(lang, 'privacy')}>{h.privacyMore} <span aria-hidden="true">→</span></a></p>
+        </div>
+        <ul class="checks">
+          {h.privacyList.map((s) => <li><Check aria-hidden="true" /><span set:html={s} /></li>)}
+        </ul>
+      </div>
+    </section>
+  ) : (
+    <section class:list={['sect', 'chapter', i % 2 === 1 && 'snow', i % 2 === 1 && 'flip', 'cv']} id={ch.id} aria-labelledby={`h-${ch.id}`}>
+      <div class="wrap cols">
+        <div class="text">
+          <p class="n" aria-hidden="true">{num(i)}</p>
+          <h2 id={`h-${ch.id}`} class="ts-display-l">{ch.title}</h2>
+          <p class="body" set:html={ch.text} />
+          {ch.screen && <p class="caption">{c.ui.screenCaption}</p>}
+        </div>
+        {ch.screen && <div class="stage"><Phone lang={lang} screen={ch.screen} width={300} /></div>}
+      </div>
+    </section>
+  )))}
+
+  <Closing lang={lang} lines={c.home.h1} campaign="come-funziona" back={path(lang, 'how')} />
 </Layout>
 
 <style>
-  .hero { position: relative; min-height: 560px; display: flex; align-items: flex-end; overflow: hidden; background: var(--color-snow); }
-  .bg, .bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(246 249 253 / 0) 60%, rgb(246 249 253) 100%), linear-gradient(90deg, rgb(246 249 253 / 0.97) 0%, rgb(246 249 253 / 0.75) 55%, rgb(246 249 253 / 0.1) 100%); }
-  .copy { position: relative; padding-block: 160px 64px; display: grid; gap: 18px; }
-  .big { max-width: 900px; font-size: 56px; line-height: 1.04; }
-  .big span { display: block; }
-  .lede { max-width: 640px; color: color-mix(in srgb, var(--color-ink) 80%, transparent); }
-  .chapters { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; padding-block: 48px 120px; }
-  .toc { position: sticky; top: 110px; align-self: start; }
-  .toc ol { display: grid; gap: 4px; }
-  .toc a { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; text-decoration: none; color: var(--color-mute); }
-  .toc a:hover { color: var(--color-ink); }
-  .n { color: var(--color-route); }
-  .chapter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center; padding-block: 72px; border-top: 1px solid var(--color-line); }
-  .chapter:first-child { border-top: 0; }
-  .text { display: grid; gap: 16px; max-width: 560px; min-width: 0; }
-  .tag { color: var(--color-mute); }
-  .plist { display: grid; gap: 10px; margin-block: 8px; padding-left: 0; }
-  .plist li { padding-left: 22px; position: relative; }
-  .plist li::before { content: '—'; position: absolute; left: 0; color: var(--color-route); }
+  .top { margin-bottom: 0; }
+  .eyebrow { color: var(--brand-ghiaccio); }
+  h1 span { display: block; }
+  h1 .last { color: var(--brand-ghiaccio); margin-top: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+  .chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--color-route); border-radius: var(--radius-pill); font-size: 14px; text-decoration: none; }
+  .chips a:hover { background: var(--color-paper); }
+  .chapter { scroll-margin-top: 64px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 96px; align-items: center; }
+  .flip .cols { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); }
+  .flip .stage { order: -1; }
+  .text { display: grid; gap: 18px; justify-items: start; max-width: 520px; min-width: 0; }
+  .n { font-family: var(--font-display); font-weight: 800; font-size: 120px; line-height: 0.9; letter-spacing: -0.03em; color: var(--color-route); }
+  .body { color: var(--color-mute); font-size: 19px; line-height: 1.55; }
+  .stage { height: 560px; overflow: hidden; border-radius: 32px; background: var(--color-route-tint); display: flex; justify-content: center; align-items: flex-start; padding-top: 48px; }
+  .stage :global(.phone) { flex: none; align-self: flex-start; }
+  .dark .cols { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: start; }
+  .dark .body { color: var(--color-ink); }
+  .more { color: var(--color-route); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+  .more:hover { text-decoration: underline; }
+  .checks li { display: flex; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--color-line); }
+  .checks li:first-child { padding-top: 0; }
+  .checks :global(svg) { flex: none; margin-top: 2px; }
   @media (max-width: 1023px) {
-    .big { font-size: 36px; }
-    .copy { padding-block: 120px 40px; }
-    .chapters { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 24px 72px; }
-    .toc { display: none; }
-    .chapter { grid-template-columns: minmax(0, 1fr); padding-block: 48px; }
-    .chapter :global(.phone) { justify-self: start; }
+    .cols, .flip .cols, .dark .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .flip .stage { order: 0; }
+    .n { font-size: 72px; }
+    .body { font-size: 17px; }
+    .stage { height: 440px; padding-top: 32px; }
   }
 </style>

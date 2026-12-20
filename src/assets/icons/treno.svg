@@ -1,0 +1,9 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icona/treno">
+<path id="Vector" d="M13.5 4.5H22.5C24.9853 4.5 27 6.51472 27 9V21C27 23.4853 24.9853 25.5 22.5 25.5H13.5C11.0147 25.5 9 23.4853 9 21V9C9 6.51472 11.0147 4.5 13.5 4.5Z" stroke-width="2.7" stroke="#1F74C9"/>
+<g id="Vector_2">
+<path d="M9 15H27ZM13.5 31.5L15.75 25.5ZM22.5 31.5L20.25 25.5Z" fill="black"/>
+<path d="M9 15H27M13.5 31.5L15.75 25.5M22.5 31.5L20.25 25.5" stroke-width="2.7" stroke-linecap="round" stroke="#1F74C9"/>
+</g>
+</g>
+</svg>

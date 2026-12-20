@@ -1,32 +1,107 @@
 ---
-/* L'indice dei comprensori, chiaro (Figma 227:6442). */
+/* L'indice dei comprensori (Figma 11:143 computer, 18:312 telefono): apertura, un gruppo per zona (le ancore di prima passano ai gruppi),
+   «Non sai dove andare?» e la chiusura. */
 import Layout from '../layouts/Layout.astro';
-import OperatorsBand from '../components/OperatorsBand.astro';
-import AreasBrowser from '../components/AreasBrowser.astro';
+import PhotoBg from '../components/PhotoBg.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
+import AreaCard from '../components/AreaCard.astro';
+import Closing from '../components/Closing.astro';
 import { t } from '../content';
+import { path, areaPath } from '../i18n/routes';
+import { AREA_VIEWS, GROUPS } from '../data/areas';
 import type { Lang } from '../i18n/langs';
-import { MANIFEST_DATE } from '../data/areas';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = t(lang);
 const a = c.areas;
+/* chilometri e zone solo sulle tre card che il Figma dà coi numeri */
+const NUMBERS = ['superski', 'skirama', 'livigno'];
+const data = (v: (typeof AREA_VIEWS)[number]) => (NUMBERS.includes(v.id) ? `${v.km} km · ${v.zoneCount} ${a.statZones}` : undefined);
 ---
 <Layout lang={lang} page="areas" title={a.meta.title} description={a.meta.description}>
-  <div class="wrap page-head">
-    <p class="eyebrow ts-occhiello">{a.eyebrow}</p>
-    <h1 class="ts-display-m">{a.h1}</h1>
-    <p class="ts-lead lede">{a.lede}</p>
+  <section class="hero" data-theme="notte" aria-labelledby="h-areas">
+    <PhotoBg lang={lang} photo="monterosa" priority />
+    <div class="veil" aria-hidden="true"></div>
+    <div class="wrap copy">
+      <p class="kicker ts-etichetta">{a.eyebrow}</p>
+      <h1 id="h-areas" class="ts-display-xl sm">{a.h1.map((l) => <span>{l} </span>)}</h1>
+      <p class="lede ts-testo-lead" set:html={a.lede} />
+    </div>
+    <div class="wrap foot"><PhotoCredit lang={lang} photos={[{ photo: 'monterosa' }]} /></div>
+  </section>
+
+  <div class="groups">
+    {GROUPS.map((g) => {
+      const areas = AREA_VIEWS.filter((v) => v.group === g);
+      return (
+        <section class="wrap group" id={g} aria-labelledby={`h-${g}`}>
+          <div class="ghead">
+            <h2 id={`h-${g}`} class="ts-display-m">{c.home.areas.groups[g]}</h2>
+            <p>{a.groupLines[g]}</p>
+          </div>
+          <ul class:list={['grid', `n${areas.length}`]}>
+            {areas.map((v) => (
+              <li><AreaCard lang={lang} id={v.id} href={areaPath(lang, v.slug)} eyebrow={a.where[v.where]} name={v.name} line={a.card[v.id]} data={data(v)} sizes={areas.length === 1 ? '(max-width: 700px) 100vw, 1200px' : '(max-width: 700px) 100vw, 600px'} /></li>
+            ))}
+          </ul>
+          <PhotoCredit lang={lang} class="credits" photos={areas.map((v) => ({ photo: v.id === 'superski' ? 'seceda' : v.id, name: v.name }))} />
+        </section>
+      );
+    })}
   </div>
-  <div class="wrap list">
-    <AreasBrowser lang={lang} filterLabel={a.filterLabel} all={c.home.areas.all} groups={c.home.areas.groups} mapAria={c.home.areas.mapAria} />
-    <p class="ts-credito note"><span set:html={a.note} /> · {MANIFEST_DATE}</p>
-    <div class="ops"><OperatorsBand lang={lang} /></div>
-  </div>
+
+  <section class="sect choose cv" data-theme="notte" aria-labelledby="h-choose">
+    <div class="wrap cols">
+      <div class="sec-head">
+        <p class="eyebrow ts-etichetta">{a.choose.eyebrow}</p>
+        <h2 id="h-choose" class="ts-display-l">{a.choose.h}</h2>
+      </div>
+      <ul class="choices">
+        {a.choose.items.map((i) => (
+          <li>
+            <h3 class="ts-display-s">{i.h}</h3>
+            <p>{i.p}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Closing lang={lang} lines={c.home.h1} campaign="comprensori" back={path(lang, 'areas')} />
 </Layout>
 
 <style>
-  .list { padding-bottom: 120px; }
-  .ops { margin-top: 56px; }
-  .note { margin-top: 40px; color: var(--color-mute); max-width: 70ch; }
+  .hero { position: relative; overflow: hidden; background: var(--brand-abisso); color: var(--color-ink); isolation: isolate; min-height: 560px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .hero :global(.photobg img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(11 20 48 / 0.88) 0%, rgb(11 20 48 / 0.55) 55%, rgb(11 20 48 / 0.25) 100%); }
+  .copy { display: grid; gap: 20px; justify-items: start; padding-top: 140px; }
+  .kicker { color: var(--brand-ghiaccio); }
+  h1 span { display: block; }
+  .lede { max-width: 56ch; }
+  .foot { display: flex; justify-content: flex-end; padding-block: 24px 20px; }
+  .foot :global(.credit) { color: var(--color-ink-2); }
+  .groups { background: var(--color-snow); display: grid; gap: 72px; padding-block: 88px 120px; }
+  .ghead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-bottom: 24px; }
+  .ghead p { color: var(--color-mute); }
+  .grid { display: grid; gap: 20px; --card-h: 380px; }
+  .grid li { min-width: 0; }
+  .n1 { grid-template-columns: minmax(0, 1fr); --card-h: 420px; }
+  .n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .group :global(.credits) { margin-top: 14px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; align-items: start; }
+  .cols .sec-head { margin-bottom: 0; }
+  .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .choices li { display: grid; gap: 12px; padding: 24px; border: 1px solid var(--color-route); border-radius: 22px; background: var(--color-paper); }
+  .choices p { font-size: 15px; }
+  @media (max-width: 1023px) {
+    .copy { padding-top: 112px; }
+    .groups { gap: 48px; padding-block: 48px 64px; }
+    .n2, .n3 { grid-template-columns: minmax(0, 1fr); }
+    .grid { --card-h: 260px; }
+    .n1 { --card-h: 260px; }
+    .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .choices { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

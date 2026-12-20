@@ -1,0 +1,37 @@
+---
+/* I distintivi degli store, con l'interruttore in src/config.ts. Finché gli store non sono aperti al pubblico, al loro posto resta il modulo
+   «avvisami» (A15). Con gli store aperti: Google Play con il referrer `utm_source=sito`, App Store con `ct=sito` (solo se c'è l'id). */
+import Waitlist from './Waitlist.astro';
+import StoreIcon from '../assets/icons/store.svg';
+import { STORES, playUrl, appStoreUrl } from '../config';
+import { t } from '../content';
+import type { Lang } from '../i18n/langs';
+
+interface Props { lang: Lang; campaign: string; id: string; back: string; dark?: boolean; center?: boolean }
+const { lang, campaign, id, back, dark = false, center = false } = Astro.props;
+const c = t(lang);
+const ios = appStoreUrl(STORES.appStoreId);
+const badges = [...(ios ? [{ name: 'App Store', href: ios }] : []), { name: 'Google Play', href: playUrl(campaign) }];
+---
+{STORES.live ? (
+  <div class:list={['badges', { center }]} id={id}>
+    {badges.map((b) => (
+      <a class="badge" href={b.href} rel="noopener">
+        <StoreIcon aria-hidden="true" />
+        <span><small>{c.ui.storeOn}</small>{b.name}</span>
+      </a>
+    ))}
+  </div>
+) : (
+  <div class:list={['soon', { center }]}><Waitlist lang={lang} id={id} back={back} dark={dark} /></div>
+)}
+
+<style>
+  .badges { display: flex; flex-wrap: wrap; gap: 12px; scroll-margin-top: 120px; }
+  .badges.center, .soon.center { justify-content: center; }
+  .soon { display: flex; width: 100%; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 18px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.55); background: var(--badge-black); color: var(--brand-neve); text-decoration: none; }
+  .badge span { display: grid; font-weight: 700; font-size: 17px; line-height: 1.15; }
+  .badge small { font-size: 11px; font-weight: 500; }
+  .badge :global(svg) { flex: none; }
+</style>

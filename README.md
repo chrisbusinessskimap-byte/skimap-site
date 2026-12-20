@@ -19,7 +19,7 @@ npm test               # la funzione di «/» (lingua del browser)
 npm run typecheck      # astro check: tipi, e la parità dei campi fra le cinque lingue
 npm run tokens         # rigenera src/design/tokens.css dall'istantanea del Figma (tokens:check per solo controllare)
 npm run manifest       # copia i dati dei comprensori dal manifest su R2 (sola lettura) e le foto
-npm run relief         # le immagini del rilievo dalle sorgenti di skimap-data
+npm run photos         # riscarica da Wikimedia Commons le foto del sito, con autore e licenza
 ```
 
 ## Dove sta cosa
@@ -30,13 +30,13 @@ npm run relief         # le immagini del rilievo dalle sorgenti di skimap-data
 - `src/data/` — `areas.ts` (i tre nomi di ogni comprensorio e la regola dei numeri) e `manifest.snapshot.json`.
 - `src/layouts`, `src/components`, `src/views`, `src/pages` — `[...slug].astro` costruisce tutte le pagine delle lingue dalla tabella delle rotte; `scarica` e `download/[id]` sono pagine di servizio leggere.
 - `src/legal/` — i testi legali di `main`, **byte per byte** (sigillati in `SHA256SUMS`: il controllo li confronta; it e en sono i testi del sito, de/fr/es quelli dell'app). Si cambiano solo con l'ok scritto di Christian.
-- `public/` — `_headers` (politica dei contenuti: solo il sito), `_redirects` (generato), font con le licenze, rilievo, foto, marchio.
+- `public/` — `_headers` (politica dei contenuti: solo il sito), `_redirects` (generato), font con le licenze, marchio, foto di Christian.
 - `functions/index.js` — `/` per lingua del browser (Pages Function); senza `Accept-Language` resta la pagina di scelta della lingua.
 - `scripts/check/` — i controlli. `.github/workflows/ci.yml` li esegue; sulle richieste di unione verso `main` anche `--release` e Lighthouse.
 
 ## I due moduli (nessun JavaScript)
 
-- **«Avvisami quando esce su Google Play»** (`src/components/Waitlist.astro`, Figma 243:6395 · 243:6402): al posto del pulsante dello store finché `STORE_STATE` non è `play` (home, fascia finale, `/scarica`, `/download/<id>`). POST a `/api/avvisami`: aggiunge l'indirizzo alla lista d'attesa di Brevo.
+- **«Avvisami quando esce su Google Play»** (`src/components/Waitlist.astro`, Figma 243:6395 · 243:6402): al posto del pulsante dello store finché gli store non sono aperti (`STORES.live` in `src/config.ts`) (home, fascia finale, `/scarica`, `/download/<id>`). POST a `/api/avvisami`: aggiunge l'indirizzo alla lista d'attesa di Brevo.
 - **«Per il territorio»** (`src/views/TerritoryPage.astro`, Figma 227:6617): modulo per farsi ricontattare da impianti, consorzi, scuole sci, rifugi e noleggi; fascia di rimando in fondo all'indice e alle pagine dei comprensori (Figma 244:6395). POST a `/api/territorio`: manda un messaggio alla casella di Christian.
 - Le due funzioni stanno in `functions/api/` (Pages Functions, prove in `functions/forms.test.mjs`): il browser parla solo con skimaps.cc, Brevo si chiama dal server. La risposta torna alla pagina con `#<id>-ok|-invalid|-fail` e il CSS la mostra con `:target`. Niente cookie, niente archivio, l'email non va nei registri.
 - Segreti del progetto Pages (non nel repo): `BREVO_API_KEY` · `BREVO_WAITLIST_ID` (lista d'attesa) · `MAIL_FROM` (mittente verificato su skimaps.cc) · `TERRITORY_TO` (facoltativo, di partenza `chris.business.skimap@gmail.com`) · `TURNSTILE_SECRET` (facoltativo). Variabile di build `PUBLIC_TURNSTILE_SITEKEY`: se c'è, solo la pagina del modulo carica Cloudflare Turnstile (`_headers` le apre la politica dei contenuti, unico scostamento).

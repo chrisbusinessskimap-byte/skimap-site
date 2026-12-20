@@ -6,7 +6,7 @@
    Il pulsante apre l'app solo con la v2 e una build dell'11-11 o successiva; il testo dice che il download parte e che usa i dati (nessun peso: non è misurato, 20-11). */
 import QRCode from 'qrcode';
 import Layout from '../layouts/Layout.astro';
-import StoreCta from '../components/StoreCta.astro';
+import StoreBadges from '../components/StoreBadges.astro';
 import { LANGS, ORIGIN, FALLBACK } from '../i18n/langs';
 import { t, fill } from '../content';
 import { byId } from '../data/areas';
@@ -24,9 +24,9 @@ const title = t(FALLBACK).download.title + (area ? ` · ${area.name}` : '');
     return (
       <section class="dl" lang={l} data-l={l} hidden={l !== FALLBACK} aria-labelledby={`h-${l}`}>
         <img src="/brand/lockup.svg" width="161" height="44" alt="Ski Maps" />
-        <h1 id={`h-${l}`} class="ts-titolo-m">{area ? area.name : d.h1}</h1>
-        <p class="ts-lead">{d.lede}</p>
-        <StoreCta lang={l} campaign={area ? `download-${area.id}` : 'scarica'} id={`avvisami-${area ? area.id : 'scarica'}-${l}`} back={self} />
+        <h1 id={`h-${l}`} class="ts-display-m">{area ? area.name : d.h1}</h1>
+        <p class="ts-testo-lead">{d.lede}</p>
+        <StoreBadges lang={l} campaign={area ? `download-${area.id}` : 'scarica'} id={`avvisami-${area ? area.id : 'scarica'}-${l}`} back={self} />
         {area && (
           <div class="open">
             <a class="btn btn-ghost" href={`skimap://download/${area.id}`} data-open>{d.openApp}</a>
@@ -35,7 +35,7 @@ const title = t(FALLBACK).download.title + (area ? ` · ${area.name}` : '');
           </div>
         )}
         {area && <div class="qr" data-qr><p class="ts-testo-piccolo">{d.qr}</p><div set:html={qr} aria-hidden="true" /></div>}
-        <p><a class="ts-link" href={`/${l}/`}>{d.back}</a></p>
+        <p><a class="back" href={`/${l}/`}>{d.back}</a></p>
       </section>
     );
   })}
@@ -52,7 +52,7 @@ const title = t(FALLBACK).download.title + (area ? ` · ${area.name}` : '');
 
 <style>
   .dl { max-width: 560px; margin: 0 auto; padding: 40px var(--space-gutter) 64px; display: grid; gap: 20px; justify-items: start; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .back { display: inline-flex; align-items: center; min-height: 44px; }
   .open { display: grid; gap: 12px; justify-items: start; }
   .qr { display: none; }
   .qr :global(svg) { width: 168px; height: 168px; border-radius: 12px; }

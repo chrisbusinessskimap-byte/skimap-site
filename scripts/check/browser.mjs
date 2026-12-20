@@ -4,7 +4,7 @@
    - nessuna richiesta fuori dal sito (A10: «nessuna richiesta ad altri domini»);
    - axe senza errori (WCAG 2.1 A e AA);
    - nessuno scorrimento orizzontale sul telefono;
-   - le pagine di servizio (/scarica, /download/<id>) pesano pochi KB e non caricano né rilievo né video (B10).
+   - le pagine di servizio (/scarica, /download/<id>) pesano pochi KB e non caricano video (B10).
      node scripts/check/browser.mjs                      su dist/ servito da qui (anteprima, CI)
      node scripts/check/browser.mjs --base=https://skimaps.cc   sul dominio vero (la prova del 25-11, da riportare nel DIARIO)
    Usa il Chrome del sistema (channel: 'chrome'); in CI c'è già. */
@@ -55,7 +55,7 @@ for (const vp of VIEWPORTS) {
     if (store.ls || store.ss) errors.push(`${where}: localStorage o sessionStorage non vuoti`);
     if (vp.name === 'telefono' && store.over > 1) errors.push(`${where}: scorrimento orizzontale di ${store.over}px`);
     if (/^\/(scarica|download)\//.test(path)) {
-      if (urls.some((u) => /\/relief\/|\.mp4|\.webm/.test(u))) errors.push(`${where}: carica rilievo o video`);
+      if (urls.some((u) => /\.mp4|\.webm/.test(u))) errors.push(`${where}: carica video`);
       if (bytes > 250 * 1024) errors.push(`${where}: pesa ${Math.round(bytes / 1024)} KB (le pagine del QR devono essere leggere)`);
     }
     const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();

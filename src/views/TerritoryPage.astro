@@ -1,9 +1,15 @@
 ---
-/* «Per il territorio · computer (chiaro)» (Figma 227:6617): testata, le tre cose che il territorio deve sapere e il modulo «Scrivici».
+/* «Per il territorio» (Figma 20:480 computer, 21:575 telefono): apertura, le tre cose da sapere e il modulo «Scrivici».
    Il modulo parte con POST a /api/territorio (funzione di Pages: la posta la manda Brevo dal lato server; dal browser nessun altro dominio).
    Cloudflare Turnstile compare solo se il progetto ha la chiave pubblica (PUBLIC_TURNSTILE_SITEKEY) ed è l'unica eccezione scritta alla regola
    «nessuna richiesta ad altri domini», solo su questa pagina. Senza chiave: solo il campo trappola e i controlli del server. */
 import Layout from '../layouts/Layout.astro';
+import PhotoBg from '../components/PhotoBg.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
+import Button from '../components/Button.astro';
+import Icon1 from '../assets/icons/terr-1.svg';
+import Icon2 from '../assets/icons/terr-2.svg';
+import Icon3 from '../assets/icons/terr-3.svg';
 import { t, fill } from '../content';
 import { path } from '../i18n/routes';
 import { MAIL, type Lang } from '../i18n/langs';
@@ -13,78 +19,107 @@ const { lang } = Astro.props;
 const c = t(lang);
 const p = c.territory;
 const f = p.form;
+const icons = [Icon1, Icon2, Icon3];
 const SITEKEY = import.meta.env.PUBLIC_TURNSTILE_SITEKEY as string | undefined;
 const back = path(lang, 'territory');
 const FORM = 'territorio';
 ---
 <Layout lang={lang} page="territory" title={p.meta.title} description={p.meta.description}>
-  <div class="wrap page-head">
-    <p class="eyebrow ts-occhiello">{p.eyebrow}</p>
-    <h1 class="ts-display-m">{p.h1}</h1>
-    <p class="ts-lead lede">{p.lede}</p>
-  </div>
-  <div class="wrap body">
-    <div class="blocks">
-      {p.blocks.map((b) => (
-        <section>
-          <h2 class="ts-sottotitolo">{b.h}</h2>
-          <p class="ts-testo" set:html={b.p} />
-        </section>
-      ))}
+  <section class="hero" data-theme="notte" aria-labelledby="h-terr">
+    <PhotoBg lang={lang} photo="skirama" priority />
+    <div class="veil" aria-hidden="true"></div>
+    <div class="wrap copy">
+      <p class="kicker ts-etichetta">{p.eyebrow}</p>
+      <h1 id="h-terr" class="ts-display-xl sm">{p.h1}</h1>
+      <p class="lede ts-testo-lead">{p.lede}</p>
+      <Button href={`#${FORM}`} arrow>{p.cta}</Button>
     </div>
-    <div class="card" id={FORM}>
-      <h2 class="ts-titolo-m">{f.title}</h2>
-      <form method="post" action="/api/territorio">
-        <input type="hidden" name="lang" value={lang} />
-        <input type="hidden" name="back" value={back} />
-        <input type="hidden" name="id" value={FORM} />
-        <p class="trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></p>
-        <div class="fld"><label class="ts-testo-piccolo" for="t-name">{f.name}</label><input class="ts-testo" id="t-name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder={f.namePh} /></div>
-        <div class="fld"><label class="ts-testo-piccolo" for="t-org">{f.org}</label><input class="ts-testo" id="t-org" name="org" type="text" autocomplete="organization" required maxlength="160" placeholder={f.orgPh} /></div>
-        <div class="fld"><label class="ts-testo-piccolo" for="t-mail">{f.mail}</label><input class="ts-testo" id="t-mail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder={f.mailPh} /></div>
-        <div class="fld"><label class="ts-testo-piccolo" for="t-area">{f.area}</label><input class="ts-testo" id="t-area" name="area" type="text" maxlength="160" placeholder={f.areaPh} /></div>
-        <div class="fld"><label class="ts-testo-piccolo" for="t-msg">{f.msg}</label><textarea class="ts-testo" id="t-msg" name="msg" rows="4" required maxlength="2000" placeholder={f.msgPh}></textarea></div>
-        {SITEKEY && <div class="cf-turnstile" data-sitekey={SITEKEY}></div>}
-        <button class="send" type="submit">{f.send}</button>
-      </form>
-      <p class="note ts-credito"><span set:html={fill(f.note, { privacy: path(lang, 'privacy') })} />{SITEKEY && <> {f.turnstile}</>}</p>
-      <p class="state ok ts-testo-piccolo" id={`${FORM}-ok`} role="status">{f.ok}</p>
-      <p class="state bad ts-testo-piccolo" id={`${FORM}-invalid`} role="alert">{f.invalid}</p>
-      <p class="state bad ts-testo-piccolo" id={`${FORM}-fail`} role="alert">{f.fail} <a href={`mailto:${MAIL}`}>{MAIL}</a></p>
+    <div class="wrap foot"><PhotoCredit lang={lang} photos={[{ photo: 'skirama' }]} /></div>
+  </section>
+
+  <div class="sect">
+    <div class="wrap blocks">
+      {p.blocks.map((b, i) => {
+        const Icon = icons[i];
+        return (
+          <section class="block">
+            <Icon aria-hidden="true" />
+            <h2 class="ts-display-s">{b.h}</h2>
+            <p set:html={b.p} />
+          </section>
+        );
+      })}
     </div>
   </div>
+
+  <section class="sect write" data-theme="notte" id={FORM} aria-labelledby="h-form">
+    <div class="wrap cols">
+      <div class="sec-head">
+        <p class="eyebrow ts-etichetta">{p.cta}</p>
+        <h2 id="h-form" class="ts-display-l">{f.title}</h2>
+        <p class="ts-testo-lead">{f.lede}</p>
+      </div>
+      <div class="card" data-theme="giorno">
+        <form method="post" action="/api/territorio">
+          <input type="hidden" name="lang" value={lang} />
+          <input type="hidden" name="back" value={back} />
+          <input type="hidden" name="id" value={FORM} />
+          <p class="trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></p>
+          <div class="fld"><label for="t-name">{f.name}</label><input id="t-name" name="name" type="text" autocomplete="name" required maxlength="120" /></div>
+          <div class="fld"><label for="t-org">{f.org}</label><input id="t-org" name="org" type="text" autocomplete="organization" required maxlength="160" /></div>
+          <div class="fld"><label for="t-mail">{f.mail}</label><input id="t-mail" name="email" type="email" autocomplete="email" required maxlength="254" /></div>
+          <div class="fld"><label for="t-area">{f.area}</label><input id="t-area" name="area" type="text" maxlength="160" /></div>
+          <div class="fld wide"><label for="t-msg">{f.msg}</label><textarea id="t-msg" name="msg" rows="4" required maxlength="2000"></textarea></div>
+          {SITEKEY && <div class="cf-turnstile wide" data-sitekey={SITEKEY}></div>}
+          <button class="btn btn-dark send" type="submit">{f.send}</button>
+        </form>
+        <p class="note"><span set:html={fill(f.note, { privacy: path(lang, 'privacy') })} />{SITEKEY && <> {f.turnstile}</>}</p>
+        <p class="state ok" id={`${FORM}-ok`} role="status">{f.ok}</p>
+        <p class="state bad" id={`${FORM}-invalid`} role="alert">{f.invalid}</p>
+        <p class="state bad" id={`${FORM}-fail`} role="alert">{f.fail} <a href={`mailto:${MAIL}`}>{MAIL}</a></p>
+      </div>
+    </div>
+  </section>
   {SITEKEY && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 </Layout>
 
 <style>
-  .page-head { padding-top: 80px; padding-bottom: 40px; display: grid; gap: 18px; justify-items: start; }
-  .eyebrow { color: var(--color-route); }
-  .page-head h1 { max-width: 900px; }
-  .lede { max-width: 720px; }
-  .body { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 560px); gap: 64px; padding-top: 24px; padding-bottom: 120px; align-items: start; }
-  .blocks { display: grid; gap: 24px; }
-  .blocks section { display: grid; gap: 8px; }
-  .card { background: var(--color-soft); border-radius: 32px; padding: 36px 40px; display: grid; gap: 18px; }
-  form { display: grid; gap: 18px; }
-  .fld { display: grid; gap: 8px; }
-  .fld label { color: color-mix(in srgb, var(--color-ink) 72%, transparent); }
-  .fld input, .fld textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--color-line); border-radius: 14px; background: var(--color-paper); color: var(--color-ink); padding: 0 16px; height: 52px; }
-  .fld textarea { height: 120px; padding-top: 14px; resize: vertical; }
-  .fld input::placeholder, .fld textarea::placeholder { color: var(--color-mute); opacity: 1; }
+  .hero { position: relative; overflow: hidden; background: var(--brand-abisso); color: var(--color-ink); isolation: isolate; min-height: 720px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .hero :global(.photobg img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(11 20 48 / 0.9) 0%, rgb(11 20 48 / 0.6) 60%, rgb(11 20 48 / 0.3) 100%); }
+  .copy { display: grid; gap: 24px; justify-items: start; padding-top: 140px; margin-block: auto 0; }
+  .kicker { color: var(--brand-ghiaccio); }
+  h1 { max-width: 12em; text-wrap: balance; }
+  .lede { max-width: 48ch; }
+  .foot { padding-block: 64px 28px; }
+  .foot :global(.credit) { color: var(--color-ink-2); }
+  .blocks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .block { display: grid; gap: 16px; align-content: start; justify-items: start; padding: 32px; border-radius: 28px; background: var(--color-snow); }
+  .block :global(svg) { width: 32px; height: 32px; }
+  .block p { color: var(--color-mute); }
+  .cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 64px; align-items: start; }
+  .card { background: var(--color-paper); color: var(--color-ink); border-radius: 28px; padding: 40px; display: grid; gap: 18px; }
+  form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .fld { display: grid; gap: 8px; min-width: 0; }
+  .wide { grid-column: 1 / -1; }
+  .fld label { font-size: 14px; font-weight: 500; }
+  .fld input, .fld textarea { width: 100%; border: 1px solid var(--color-line); border-radius: 14px; background: var(--color-snow); color: var(--color-ink); padding: 0 16px; height: 52px; font: inherit; }
+  .fld textarea { height: 140px; padding-top: 14px; resize: vertical; }
   .fld input:focus-visible, .fld textarea:focus-visible { outline: 3px solid var(--color-route); outline-offset: 2px; }
-  .send { justify-self: start; border: 0; border-radius: var(--radius-pill); background: var(--color-route); color: var(--brand-neve); padding: 16px 28px; font-family: var(--font-body); font-weight: 700; font-size: 17px; line-height: 1.2; cursor: pointer; }
-  .send:hover { background: color-mix(in srgb, var(--color-route) 88%, var(--brand-abisso)); }
-  .send:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
-  .note { color: var(--color-mute); margin: 0; }
+  .send { justify-self: start; border: 0; cursor: pointer; }
+  .note { color: var(--color-mute); font-size: 14px; }
   .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-  .state { display: none; margin: 0; padding: 14px 18px; border-radius: 14px; background: var(--color-ok-tint); color: var(--color-ink); }
+  .state { display: none; padding: 14px 18px; border-radius: 14px; background: var(--color-ok-tint); color: var(--color-ink); scroll-margin-top: 160px; }
   .state.bad { background: var(--color-glow-tint); }
   .state a { color: inherit; text-decoration: underline; }
   .state:target { display: block; }
   .card:has(.ok:target) form, .card:has(.ok:target) .note { display: none; }
   @media (max-width: 1023px) {
-    .page-head { padding-top: 48px; }
-    .body { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-bottom: 80px; }
-    .card { padding: 28px 24px; }
+    .hero { min-height: 600px; }
+    .copy { padding-top: 112px; }
+    .blocks, .cols { grid-template-columns: minmax(0, 1fr); }
+    .cols { gap: 24px; }
+    .card { padding: 24px 20px; }
+    form { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

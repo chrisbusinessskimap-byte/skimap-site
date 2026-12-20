@@ -5,16 +5,17 @@
    scrive «3.100+ m» (il modello del terreno smussa le cime: così resta vera). */
 import snapshot from './manifest.snapshot.json';
 import type { Lang } from '../i18n/langs';
+import type { AreaId } from '../content/types';
 
 export type Group = 'dolomiti' | 'western-alps' | 'lombardy' | 'apennines';
 
 export interface AreaDef {
-  id: string;
+  id: AreaId;
   slug: string;
   name: string;
   group: Group;
   /* 'region' = chiave della riga «dove» nel contenuto */
-  where: 'trentino' | 'piedmont' | 'aosta-piedmont' | 'lombardy' | 'abruzzo' | 'veneto-trentino-southtyrol';
+  where: 'trentino' | 'piedmont-france' | 'aosta-piedmont' | 'lombardy' | 'abruzzo' | 'veneto-trentino-southtyrol';
   /* le zone di un comprensorio ufficiale (solo dove il sito le elenca) */
   zones?: Zone[];
 }
@@ -40,7 +41,7 @@ export const AREAS: AreaDef[] = [
       { key: 'civetta', it: 'Civetta' },
     ],
   },
-  { id: 'vialattea', slug: 'vialattea', name: 'Vialattea', group: 'western-alps', where: 'piedmont' },
+  { id: 'vialattea', slug: 'vialattea', name: 'Vialattea', group: 'western-alps', where: 'piedmont-france' },
   { id: 'skirama', slug: 'skirama-dolomiti', name: 'Skirama Dolomiti', group: 'dolomiti', where: 'trentino' },
   { id: 'monterosa', slug: 'monterosa-ski', name: 'Monterosa Ski', group: 'western-alps', where: 'aosta-piedmont' },
   { id: 'livigno', slug: 'livigno', name: 'Livigno', group: 'lombardy', where: 'lombardy' },
@@ -53,7 +54,6 @@ export const GROUPS: Group[] = ['dolomiti', 'western-alps', 'lombardy', 'apennin
 
 interface Resort {
   id: string; name: string; pistesKm: number | null; lifts: number | null; summitM: number | null; zones: string[];
-  photo: null | { file: string; width: number; height: number; author: string; license: string; licenseUrl: string; sourceUrl: string; modified: boolean };
 }
 const resorts = (snapshot as { resorts: Record<string, Resort> }).resorts;
 
@@ -61,19 +61,17 @@ export const MANIFEST_DATE = (snapshot as { generatedAt: string }).generatedAt.s
 
 export interface AreaView extends AreaDef {
   km: number; lifts: number; topM: number; zoneCount: number;
-  photo: NonNullable<Resort['photo']>;
 }
 
 export function areaView(a: AreaDef): AreaView {
   const r = resorts[a.id];
-  if (!r || r.pistesKm == null || r.lifts == null || r.summitM == null || !r.photo) throw new Error(`manifest incompleto per ${a.id}`);
+  if (!r || r.pistesKm == null || r.lifts == null || r.summitM == null) throw new Error(`manifest incompleto per ${a.id}`);
   return {
     ...a,
     km: Math.floor(r.pistesKm),
     lifts: r.lifts,
     topM: Math.floor(r.summitM / 100) * 100,
     zoneCount: a.zones ? a.zones.length : r.zones.length,
-    photo: r.photo,
   };
 }
 

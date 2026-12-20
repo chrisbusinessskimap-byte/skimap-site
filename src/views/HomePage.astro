@@ -1,95 +1,163 @@
 ---
-/* La home, scura (Figma 221:6389 computer, 224:6389 telefono): apertura col rilievo e il selettore dell'ora, «una giornata, tre momenti»,
-   i comprensori con la mappa schematica, e l'invito a scaricare. */
+/* La home (Figma 14:190 computer, 15:311 telefono): apertura con la foto della Seceda e due telefoni, «una giornata, tre momenti»,
+   gli otto comprensori, la privacy, chi gestisce un comprensorio e la chiusura. */
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
+import PhotoBg from '../components/PhotoBg.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
 import Phone from '../components/Phone.astro';
-import StoreCta from '../components/StoreCta.astro';
-import AreasOverview from '../components/AreasOverview.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import MomentCard from '../components/MomentCard.astro';
+import AreaCard from '../components/AreaCard.astro';
+import OperatorsBand from '../components/OperatorsBand.astro';
+import Closing from '../components/Closing.astro';
+import Star from '../assets/icons/star.svg';
+import Check from '../assets/icons/check.svg';
 import { t } from '../content';
-import { path } from '../i18n/routes';
+import { path, areaPath } from '../i18n/routes';
+import { AREAS, GROUPS } from '../data/areas';
 import type { Lang } from '../i18n/langs';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = t(lang);
 const h = c.home;
+const back = path(lang, 'home');
+const privacy = c.how.chapters.find((ch) => ch.id === 'privacy')!;
+/* nell'ordine dei gruppi, come sull'indice */
+const areas = [...AREAS].sort((x, y) => GROUPS.indexOf(x.group) - GROUPS.indexOf(y.group));
+const eyebrow = (a: (typeof AREAS)[number]) => (a.id === 'superski' ? h.areas.groups.dolomiti : c.areas.where[a.where].split(' · ')[0]);
 ---
-<Layout lang={lang} page="home" theme="notte" title={h.meta.title} description={h.meta.description} legacyHashes>
-  <Hero lang={lang} alt={h.heroAlt}>
-    <div class="copy">
-      <p class="eyebrow ts-occhiello">{h.eyebrow}</p>
-      <h1 class="ts-display-xl">{h.h1}</h1>
-      <p class="lede ts-lead" set:html={h.lede} />
-      <div class="cta"><StoreCta lang={lang} campaign="home" id="avvisami-hero" back={path(lang, 'home')} dark /></div>
+<Layout lang={lang} page="home" title={h.meta.title} description={h.meta.description} legacyHashes>
+  <section class="hero" data-theme="notte" aria-labelledby="h-home">
+    <PhotoBg lang={lang} photo="seceda" priority />
+    <div class="veil" aria-hidden="true"></div>
+    <div class="wrap inner">
+      <div class="copy">
+        <p class="kicker ts-etichetta"><span class="lead">{h.eyebrowLead}</span>{h.eyebrow}</p>
+        <h1 id="h-home" class="ts-display-xl">{h.h1.map((l) => <span>{l} </span>)}</h1>
+        <p class="lede" set:html={h.lede} />
+        <StoreBadges lang={lang} campaign="home" id="avvisami-hero" back={back} dark />
+        <p class="tested"><Star aria-hidden="true" /><span set:html={c.ui.tested} /></p>
+      </div>
+      <div class="phones">
+        <Phone lang={lang} screen="esplora" width={312} priority class="back" />
+        <Phone lang={lang} screen="guida" width={256} priority class="front" />
+      </div>
     </div>
-    <div class="herophone">
-      <Phone screen="guida" alt={h.phoneAlt} width={300} loading="eager" priority />
-      <p class="ts-credito example">{c.ui.example}</p>
+    <div class="wrap foot">
+      <p class="caption">{c.ui.screenCaption}</p>
+      <PhotoCredit lang={lang} photos={[{ photo: 'seceda' }]} />
     </div>
-  </Hero>
+  </section>
 
-  <section class="moments cv" id="come-funziona" aria-labelledby="h-moments">
+  <section class="sect moments cv" id="come-funziona" aria-labelledby="h-moments">
     <div class="wrap">
-      <p class="eyebrow ts-occhiello">{h.moments.eyebrow}</p>
-      <h2 id="h-moments" class="ts-display-m">{h.moments.h}</h2>
-      <p class="ts-lead lede">{h.moments.lede}</p>
-      <ol class="list">
+      <div class="sec-head">
+        <p class="eyebrow ts-etichetta">{h.moments.eyebrow}</p>
+        <h2 id="h-moments" class="ts-display-l">{h.moments.h}</h2>
+        <p class="lede ts-testo-lead">{h.moments.lede}</p>
+      </div>
+      <div class="list">
         {h.moments.items.map((m) => (
-          <li class="moment">
-            <p class="time ts-ora-m">{m.time}</p>
-            <h3 class="ts-titolo-m">{m.title}</h3>
-            <p class="ts-testo" set:html={m.text} />
-            <Phone screen={m.screen} alt={m.alt} width={250} />
-          </li>
+          <MomentCard time={m.time} title={m.title} text={m.text}>
+            <div class="media">
+              <div class="crop"><Phone lang={lang} screen={m.screen} width={266} /></div>
+              <p class="caption">{c.ui.screenCaption}</p>
+            </div>
+          </MomentCard>
         ))}
-      </ol>
-      <p class="more"><a class="btn btn-ghost" href={path(lang, 'how')}>{c.ui.nav.how}</a></p>
+      </div>
     </div>
   </section>
 
-  <section class="areas cv" id="comprensori" aria-labelledby="h-areas">
+  <section class="sect snow areas" id="comprensori" aria-labelledby="h-areas">
     <div class="wrap">
-      <p class="eyebrow ts-occhiello">{h.areas.eyebrow}</p>
-      <h2 id="h-areas" class="ts-display-m">{h.areas.h}</h2>
-      <p class="ts-lead lede" set:html={h.areas.lede} />
-      <AreasOverview lang={lang} />
+      <div class="head">
+        <div class="sec-head">
+          <p class="eyebrow ts-etichetta">{h.areas.eyebrow}</p>
+          <h2 id="h-areas" class="ts-display-l">{h.areas.h}</h2>
+          <p class="lede ts-testo-lead" set:html={h.areas.lede} />
+        </div>
+        <a class="all" href={path(lang, 'areas')}>{c.ui.seeAll} <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="grid">
+        {areas.map((a) => (
+          <li><AreaCard lang={lang} id={a.id} href={areaPath(lang, a.slug)} eyebrow={eyebrow(a)} name={a.name} sizes="(max-width: 700px) 45vw, 285px" /></li>
+        ))}
+      </ul>
+      <PhotoCredit lang={lang} class="credits" photos={areas.map((a) => ({ photo: a.id === 'superski' ? 'seceda' : a.id, name: a.name }))} />
     </div>
   </section>
 
-  <section class="band cv" aria-labelledby="h-cta">
-    <div class="wrap">
-      <h2 id="h-cta" class="ts-titolo">{h.cta.h}</h2>
-      <p class="ts-lead" set:html={h.cta.p} />
-      <div class="cta"><StoreCta lang={lang} campaign="home-fondo" id="avvisami-fondo" back={path(lang, 'home')} dark /></div>
+  <section class="sect privacy cv" data-theme="notte" id="privacy" aria-labelledby="h-privacy">
+    <div class="wrap cols">
+      <div class="sec-head">
+        <p class="eyebrow ts-etichetta">{h.privacyEyebrow}</p>
+        <h2 id="h-privacy" class="ts-display-l">{privacy.text}</h2>
+      </div>
+      <ul class="checks">
+        {c.how.privacyList.map((s) => <li><Check aria-hidden="true" /><span set:html={s} /></li>)}
+      </ul>
     </div>
   </section>
+
+  <section class="sect snow ops cv">
+    <div class="wrap"><OperatorsBand lang={lang} /></div>
+  </section>
+
+  <Closing lang={lang} lines={h.closing} campaign="home-fondo" back={back} />
 </Layout>
 
 <style>
-  .copy { max-width: 600px; display: grid; gap: 22px; text-shadow: 0 1px 16px rgb(6 11 30 / 0.55); }
-  .eyebrow { color: var(--brand-ghiaccio); }
-  /* sul telefono la riga sopra il titolo va a capo (Plex Mono è più largo del carattere di riserva): lo spazio di due righe è riservato prima, così non sposta il resto quando il carattere arriva */
-  @media (max-width: 560px) { .copy .eyebrow { min-height: calc(2 * 1.3em); } }
-  .lede { color: color-mix(in srgb, var(--color-ink) 88%, transparent); max-width: 52ch; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-  .herophone { display: grid; justify-items: center; gap: 10px; }
-  .example { color: rgb(255 255 255 / 0.8); }
-  .moments, .areas { padding-block: 120px 40px; }
-  .moments h2, .areas h2 { margin-block: 16px; max-width: 18ch; }
-  .moments .lede, .areas .lede { max-width: 60ch; margin-bottom: 56px; }
-  .list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
-  .moment { display: grid; gap: 14px; align-content: start; }
-  .time { color: var(--brand-ghiaccio); }
-  .moment :global(.phone) { margin-top: 18px; }
-  .more { margin-top: 56px; }
-  .band { margin-top: 120px; padding-block: 96px; background: var(--color-soft); }
-  .band .wrap { display: grid; gap: 20px; justify-items: start; }
-  .band h2 { max-width: 22ch; }
+  .hero { position: relative; overflow: hidden; background: var(--brand-abisso); color: var(--color-ink); isolation: isolate; }
+  .hero :global(.photobg img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(11 20 48 / 0.55) 0%, rgb(11 20 48 / 0) 30%, rgb(11 20 48 / 0.6) 100%), linear-gradient(90deg, rgb(11 20 48 / 0.9) 0%, rgb(11 20 48 / 0.62) 55%, rgb(11 20 48 / 0.2) 100%); }
+  .inner { display: grid; grid-template-columns: minmax(0, 1fr) 480px; gap: 24px; align-items: center; min-height: 820px; padding-top: 120px; }
+  .copy { display: grid; gap: 24px; justify-items: start; min-width: 0; }
+  .kicker { color: var(--brand-ghiaccio); }
+  h1 { font-size: min(96px, 6.7vw); }
+  h1 span { display: block; }
+  .lede { max-width: 46ch; font-size: 19px; line-height: 1.5; }
+  .tested { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+  .tested :global(svg) { width: 18px; height: 18px; flex: none; }
+  .phones { position: relative; height: 640px; }
+  .phones :global(.phone) { position: absolute; }
+  .phones :global(.back) { right: 0; top: 0; transform: rotate(4deg); }
+  .phones :global(.front) { left: 0; top: 84px; transform: rotate(-5deg); }
+  .foot { display: flex; flex-wrap: wrap-reverse; justify-content: space-between; align-items: end; gap: 8px 40px; padding-bottom: 28px; padding-top: 24px; }
+  .foot .caption { color: var(--color-ink-2); }
+  .foot :global(.credit) { color: var(--color-ink-2); }
+
+  .list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .media { margin-top: auto; display: grid; justify-items: center; gap: 10px; padding-top: 12px; }
+  .crop { height: 330px; overflow: hidden; width: 100%; display: flex; justify-content: center; align-items: flex-start; }
+  .crop :global(.phone) { box-shadow: none; flex: none; }
+  .media .caption { text-align: center; padding-bottom: 14px; }
+
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 48px; }
+  .head .sec-head { margin-bottom: 0; }
+  .all { color: color-mix(in srgb, var(--color-route) 92%, var(--brand-abisso)); font-weight: 700; text-decoration: none; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+  .all:hover { text-decoration: underline; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .grid li { min-width: 0; }
+  .areas :global(.credits) { margin-top: 20px; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: start; }
+  .checks li { display: flex; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--color-line); }
+  .checks li:first-child { padding-top: 0; }
+  .checks :global(svg) { flex: none; margin-top: 2px; }
+
   @media (max-width: 1023px) {
-    .moments, .areas { padding-block: 72px 24px; }
-    .list { grid-template-columns: 1fr; gap: 56px; }
-    .herophone { align-self: center; }
-    .band { margin-top: 72px; padding-block: 64px; }
+    h1 { font-size: 64px; }
+    .inner { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 32px; padding-top: 104px; }
+    .phones { height: 340px; overflow: hidden; display: flex; justify-content: center; }
+    .phones :global(.back) { position: static; transform: none; }
+    .phones :global(.front) { display: none; }
+    .list { grid-template-columns: minmax(0, 1fr); }
+    .head { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; --card-h: 200px; }
+    .cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .foot { padding-top: 16px; }
   }
+  @media (max-width: 640px) { h1 { font-size: 48px; } .kicker .lead { display: none; } }
 </style>

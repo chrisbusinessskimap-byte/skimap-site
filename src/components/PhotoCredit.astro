@@ -1,0 +1,30 @@
+---
+/* Autore, licenza e fonte di una o più foto (obbligo delle licenze CC BY e BY-SA; «ritagliata» dichiara la modifica). */
+import { PHOTOS } from '../data/photos';
+import { t } from '../content';
+import type { PhotoKey } from '../content/types';
+import type { Lang } from '../i18n/langs';
+
+interface Props { lang: Lang; photos: { photo: PhotoKey; name?: string }[]; class?: string }
+const { lang, photos, class: cls } = Astro.props;
+const c = t(lang);
+const single = photos.length === 1 && !photos[0].name;
+---
+<p class:list={['credit', cls]}>
+  {photos.map(({ photo, name }, i) => {
+    const p = PHOTOS[photo];
+    return (
+      <>
+        {i > 0 && <span aria-hidden="true"> · </span>}
+        <span>{name && `${name}: `}{c.ui.photoBy}: {single ? p.author : <a href={p.sourceUrl} rel="noopener">{p.author}</a>} · <a href={p.licenseUrl} rel="noopener">{p.license}</a></span>
+      </>
+    );
+  })}
+  <span> · {single ? <a href={PHOTOS[photos[0].photo].sourceUrl} rel="noopener">Wikimedia Commons</a> : 'Wikimedia Commons'} · {c.ui.photoCrop}</span>
+</p>
+
+<style>
+  .credit { font-size: 12px; line-height: 1.5; color: var(--color-mute); margin: 0; }
+  .credit a { color: inherit; text-decoration: none; }
+  .credit a:hover { text-decoration: underline; }
+</style>
