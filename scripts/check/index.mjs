@@ -30,6 +30,23 @@ for (const p of all) {
   if (SERVICE(p.url) && !h.includes('name="robots" content="noindex"')) err(`${p.url}: una pagina di servizio deve essere noindex`);
 }
 
+/* ---------- canonical a sé stessa e dati strutturati leggibili ---------- */
+for (const p of content) {
+  const can = tags(p.html, 'link').map(attrs).find((a) => a.rel === 'canonical');
+  if (!can || can.href !== ORIGIN + p.url) err(`${p.url}: il canonical non è la pagina stessa (${can ? can.href : 'manca'})`);
+}
+for (const p of all) {
+  for (const m of p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      const d = JSON.parse(m[1]);
+      for (const item of Array.isArray(d) ? d : [d]) {
+        if (item['@context'] !== 'https://schema.org' || !item['@type']) err(`${p.url}: JSON-LD senza @context o @type`);
+        if (JSON.stringify(item).includes('aggregateRating')) err(`${p.url}: JSON-LD con aggregateRating (nessuna valutazione)`);
+      }
+    } catch (e) { err(`${p.url}: JSON-LD che non si legge (${e.message})`); }
+  }
+}
+
 /* ---------- hreflang e parità ---------- */
 const alts = (p) => {
   const m = {};
@@ -203,6 +220,15 @@ try { execSync('node scripts/figma-tokens.mjs --check', { cwd: ROOT, stdio: 'pip
 if (existsSync(join(DIST, 'sitemap.xml'))) {
   const locs = [...read(join(DIST, 'sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(ORIGIN, ''));
   for (const l of locs) if (!byUrl.has(l)) err(`sitemap: ${l} non esiste`);
+  /* ogni voce della sitemap porta gli stessi hreflang della pagina */
+  for (const blk of read(join(DIST, 'sitemap.xml')).split('<url>').slice(1)) {
+    const loc = blk.match(/<loc>([^<]+)<\/loc>/)[1].replace(ORIGIN, '');
+    const page = byUrl.get(loc);
+    if (!page) continue;
+    const inMap = [...blk.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].filter((m) => m[1] !== 'x-default').map((m) => `${m[1]}=${m[2].replace(ORIGIN, '')}`).sort().join(' ');
+    const inPage = Object.entries(alts(page)).filter(([k]) => k !== 'x-default').map(([k, v]) => `${k}=${v}`).sort().join(' ');
+    if (inMap !== inPage) err(`sitemap: ${loc} ha hreflang diversi da quelli della pagina`);
+  }
   for (const p of content) if (!locs.includes(p.url) && !/\/(privacy|elimina-account|delete-account)\/$/.test(p.url)) warn(`sitemap: ${p.url} non c'è`);
 } else err('manca sitemap.xml');
 

@@ -11,6 +11,7 @@ import ZoneCard from '../components/ZoneCard.astro';
 import MomentCard from '../components/MomentCard.astro';
 import Phone from '../components/Phone.astro';
 import Button from '../components/Button.astro';
+import JsonLd from '../components/JsonLd.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import Closing from '../components/Closing.astro';
 import Crinale from '../assets/icons/crinale.svg';
@@ -23,7 +24,8 @@ import { bySlug, fmtTop } from '../data/areas';
 import { placeByZone } from '../data/places';
 import { localName } from '../data/names';
 import { AREA_PHOTO } from '../data/photos';
-import { SITUATIONS, TIMES, MAPS, MAP_CREDIT, TOUR_ROUTES } from '../data/area-guide';
+import { SITUATIONS, TIMES, MAPS, MAP_CREDIT, TOUR_ROUTES, MAIN_TOWN } from '../data/area-guide';
+import { ORIGIN } from '../i18n/langs';
 import { fmtKm, fmtDuration } from '../data/format';
 import tours from '../data/tours.json';
 import { STORES } from '../config';
@@ -55,8 +57,26 @@ const reach = [
 const tour = tours.find((x) => x.region === area.id);
 /* la barra in basso del telefono nomina iPhone: compare solo con gli store aperti, iPhone compreso */
 const sticky = STORES.live && STORES.appStoreId;
+const town = MAIN_TOWN[area.id];
+const selfUrl = areaPath(lang, slug);
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'SkiResort', name: area.name, url: ORIGIN + selfUrl,
+    address: { '@type': 'PostalAddress', addressRegion: town.region, addressCountry: 'IT' },
+    geo: { '@type': 'GeoCoordinates', latitude: town.lat, longitude: town.lon },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: c.ui.breadcrumbHome, url: path(lang, 'home') },
+      { name: c.ui.nav.areas, url: path(lang, 'areas') },
+      { name: area.name, url: selfUrl },
+    ].map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: ORIGIN + it.url })),
+  },
+];
 ---
 <Layout lang={lang} page="areas" area={slug} title={metaTitle} description={metaDescription}>
+  <JsonLd slot="head" data={ld} />
   <section class="hero" data-theme="notte" aria-labelledby="h-area">
     <PhotoBg lang={lang} photo={photo} priority />
     <div class="veil" aria-hidden="true"></div>

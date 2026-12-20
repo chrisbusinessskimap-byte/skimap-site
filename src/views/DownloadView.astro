@@ -22,7 +22,7 @@ const title = t(FALLBACK).download.title + (area ? ` · ${area.name}` : '');
   {LANGS.map((l) => {
     const d = t(l).download;
     return (
-      <section class="dl" lang={l} data-l={l} hidden={l !== FALLBACK} aria-labelledby={`h-${l}`}>
+      <section class="dl" lang={l} data-l={l} data-title={d.title + (area ? ` · ${area.name}` : '')} hidden={l !== FALLBACK} aria-labelledby={`h-${l}`}>
         <img src="/brand/lockup.svg" width="161" height="44" alt="Ski Maps" />
         <h1 id={`h-${l}`} class="ts-display-m">{area ? area.name : d.h1}</h1>
         <p class="ts-testo-lead">{d.lede}</p>
@@ -48,6 +48,9 @@ const title = t(FALLBACK).download.title + (area ? ` · ${area.name}` : '');
   const pick = prefs.find((p) => langs.includes(p)) || 'en';
   document.querySelectorAll<HTMLElement>('[data-l]').forEach((s) => { s.hidden = s.dataset.l !== pick; });
   document.documentElement.lang = pick;
+  /* anche il titolo della scheda nella lingua scelta (senza JavaScript resta quello inglese) */
+  const chosen = document.querySelector<HTMLElement>(`[data-l="${pick}"]`);
+  if (chosen?.dataset.title) document.title = chosen.dataset.title;
 </script>
 
 <style>

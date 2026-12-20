@@ -17,7 +17,7 @@ const inputId = `${id}-email`;
     <input type="hidden" name="lang" value={lang} />
     <input type="hidden" name="back" value={back} />
     <input type="hidden" name="id" value={id} />
-    <p class="trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></p>
+    <p class="trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></label></p>
     <label class="sr" for={inputId}>{w.label}</label>
     <input class="field" id={inputId} type="email" name="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder={w.ph} />
     <button class="btn" type="submit">{w.send}</button>

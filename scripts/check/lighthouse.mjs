@@ -10,14 +10,17 @@
                   e la categoria SEO si misura sul dominio vero dopo il cambio (A9) */
 import lighthouse from 'lighthouse';
 import { launch } from 'chrome-launcher';
+import desktopConfig from 'lighthouse/core/config/desktop-config.js';
 import { serve } from './serve.mjs';
 
 const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || '').slice(k.length + 3);
 const PREVIEW = process.argv.includes('--preview');
 const RUNS = +(arg('runs') || 3);
-const PAGES = [
+/* --desktop: profilo computer di Lighthouse; --pages=/it/,/it/giri/: solo queste pagine */
+const DESKTOP = process.argv.includes('--desktop');
+const PAGES = arg('pages') ? arg('pages').split(',') : [
   '/it/', '/en/', '/de/', '/fr/', '/es/',
-  '/it/come-funziona/', '/it/comprensori/', '/it/comprensori/dolomiti-superski/', '/it/chi-siamo/', '/it/aiuto/', '/it/fonti-e-licenze/', '/it/privacy/',
+  '/it/come-funziona/', '/it/comprensori/', '/it/comprensori/dolomiti-superski/', '/it/comprensori/dolomiti-superski/val-gardena/', '/it/giri/', '/it/giri/sellaronda/', '/it/chi-siamo/', '/it/aiuto/', '/it/fonti-e-licenze/', '/it/privacy/',
   '/scarica/', '/download/superski/',
 ];
 const LCP_GOAL = 2500, LCP_FAIL = 3000;
@@ -32,12 +35,14 @@ const rows = [];
 for (const path of PAGES) {
   const runs = [];
   for (let i = 0; i < RUNS; i++) {
-    const r = await lighthouse(base + path, { port: chrome.port, logLevel: 'error', output: 'json', onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'] });
+    const r = await lighthouse(base + path, { port: chrome.port, logLevel: 'error', output: 'json', onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'] }, DESKTOP ? desktopConfig : undefined);
     runs.push(r.lhr);
   }
   const cat = (k) => Math.round(median(runs.map((l) => l.categories[k].score ?? 0)) * 100);
   const aud = (k) => median(runs.map((l) => l.audits[k].numericValue ?? 0));
-  const row = { path, perf: cat('performance'), a11y: cat('accessibility'), bp: cat('best-practices'), seo: cat('seo'), lcp: Math.round(aud('largest-contentful-paint')), cls: +aud('cumulative-layout-shift').toFixed(3), tbt: Math.round(aud('total-blocking-time')) };
+  const row = { path, perf: cat('performance'), a11y: cat('accessibility'), bp: cat('best-practices'), seo: cat('seo'), lcp: Math.round(aud('largest-contentful-paint')), cls: +aud('cumulative-layout-shift').toFixed(3), tbt: Math.round(aud('total-blocking-time')),
+    /* peso al primo caricamento senza le foto (immagini escluse), in KB trasferiti */
+    kb: Math.round(median(runs.map((l) => (l.audits['network-requests'].details?.items || []).filter((i) => i.resourceType !== 'Image').reduce((n, i) => n + (i.transferSize || 0), 0))) / 1024) };
   rows.push(row);
   for (const [k, label] of [['perf', 'prestazioni'], ['a11y', 'accessibilità'], ['bp', 'buone pratiche'], ['seo', 'SEO']]) {
     if (row[k] < 95) {

@@ -64,7 +64,7 @@ const FORM = 'territorio';
           <input type="hidden" name="lang" value={lang} />
           <input type="hidden" name="back" value={back} />
           <input type="hidden" name="id" value={FORM} />
-          <p class="trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></p>
+          <p class="trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></label></p>
           <div class="fld"><label for="t-name">{f.name}</label><input id="t-name" name="name" type="text" autocomplete="name" required maxlength="120" /></div>
           <div class="fld"><label for="t-org">{f.org}</label><input id="t-org" name="org" type="text" autocomplete="organization" required maxlength="160" /></div>
           <div class="fld"><label for="t-mail">{f.mail}</label><input id="t-mail" name="email" type="email" autocomplete="email" required maxlength="254" /></div>

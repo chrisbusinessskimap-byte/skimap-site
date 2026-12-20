@@ -10,6 +10,9 @@ import MomentCard from '../components/MomentCard.astro';
 import AreaCard from '../components/AreaCard.astro';
 import OperatorsBand from '../components/OperatorsBand.astro';
 import Closing from '../components/Closing.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { STORES, playUrl, appStoreUrl } from '../config';
+import { ORIGIN } from '../i18n/langs';
 import Star from '../assets/icons/star.svg';
 import Check from '../assets/icons/check.svg';
 import { t } from '../content';
@@ -25,9 +28,16 @@ const back = path(lang, 'home');
 const privacy = c.how.chapters.find((ch) => ch.id === 'privacy')!;
 /* nell'ordine dei gruppi, come sull'indice */
 const areas = [...AREAS].sort((x, y) => GROUPS.indexOf(x.group) - GROUPS.indexOf(y.group));
+/* Organization e MobileApplication: niente valutazioni, niente prezzo; i collegamenti agli store solo con gli store aperti */
+const stores = STORES.live ? [playUrl('sito'), appStoreUrl(STORES.appStoreId)].filter(Boolean) : [];
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Ski Maps', url: ORIGIN + '/', logo: ORIGIN + '/icon-192.png', ...(stores.length ? { sameAs: stores } : {}) },
+  { '@context': 'https://schema.org', '@type': 'MobileApplication', name: 'Ski Maps', operatingSystem: 'Android, iOS', applicationCategory: 'TravelApplication', url: ORIGIN + path(lang, 'home'), inLanguage: lang, description: h.meta.description },
+];
 const eyebrow = (a: (typeof AREAS)[number]) => (a.id === 'superski' ? h.areas.groups.dolomiti : c.areas.where[a.where].split(' · ')[0]);
 ---
 <Layout lang={lang} page="home" title={h.meta.title} description={h.meta.description} legacyHashes>
+  <JsonLd slot="head" data={ld} />
   <section class="hero" data-theme="notte" aria-labelledby="h-home">
     <PhotoBg lang={lang} photo="seceda" priority />
     <div class="veil" aria-hidden="true"></div>
