@@ -3,6 +3,7 @@
    <span data-claim="id"> (una frase-promessa, voce in claims.json) e <a>; sono testi nostri, non di terzi. */
 import type { Lang } from '../i18n/langs';
 import type { Group } from '../data/areas';
+import type { PlaceId } from '../data/places';
 
 export type Where = 'trentino' | 'piedmont-france' | 'aosta-piedmont' | 'lombardy' | 'abruzzo' | 'veneto-trentino-southtyrol';
 export type Screen = 'esplora' | 'percorso' | 'guida';
@@ -62,6 +63,13 @@ export interface Content {
     reachTitle: string; reachH: string; by: { car: string; train: string; plane: string };
     guide: Record<AreaId, AreaGuide>;
     numbersNote: string; notAffiliated: string;
+  };
+  places: {
+    regions: { southtyrol: string; trentino: string };
+    villagesTitle: string; appTitle: string;
+    /* F1 adattata al complemento: «di questa zona» (località) e «delle zone del giro» (Sellaronda) */
+    pack: string; packTour: string;
+    items: Record<PlaceId, { title: string; description: string; h1: string; intro: string; car: string; train: string }>;
   };
   about: { meta: Meta; eyebrow: string; h1: string; paras: string[]; photoAlt: string; write: string };
   help: { meta: Meta; eyebrow: string; h1: string; lede: string; items: { q: string; a: string }[] };

@@ -20,6 +20,8 @@ const PAGES = [
   '/it/chi-siamo/', '/it/aiuto/', '/it/fonti-e-licenze/', '/it/privacy/', '/it/elimina-account/', '/en/privacy/',
   '/en/how-it-works/', '/de/so-funktionierts/', '/fr/comment-ca-marche/', '/es/como-funciona/',
   '/scarica/', '/download/superski/', '/404.html',
+  /* le località (parte C) e un comprensorio senza mappa né zone, nelle lingue con nomi doppi */
+  '/it/comprensori/dolomiti-superski/val-gardena/', '/de/skigebiete/dolomiti-superski/plan-de-corones/', '/en/areas/dolomiti-superski/alta-badia/', '/fr/domaines/dolomiti-superski/val-di-fassa/', '/es/zonas/skirama-dolomiti/madonna-di-campiglio/', '/it/comprensori/monterosa-ski/',
   '/it/territorio/', '/en/for-resorts/', '/de/fuer-skigebiete/', '/fr/pour-les-domaines/', '/es/para-las-zonas/',
   /* l'esito dei moduli: ritorno alla pagina con l'àncora, mostrata con :target (nessun JavaScript) */
   '/it/#avvisami-hero-ok', '/it/#avvisami-hero-invalid', '/it/#avvisami-hero-fail', '/it/territorio/#territorio-ok', '/it/territorio/#territorio-invalid', '/it/territorio/#territorio-fail',

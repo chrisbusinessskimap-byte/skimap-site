@@ -3,6 +3,7 @@
    Nomi fissi, fuori dalle lingue e dalla parità: /download/*, /.well-known/*, /g/* e /scarica. */
 import { LANGS, type Lang } from './langs';
 import { AREA_VIEWS, bySlug } from '../data/areas';
+import { PLACES } from '../data/places';
 
 export type PageId = 'home' | 'how' | 'areas' | 'about' | 'help' | 'sources' | 'privacy' | 'delete' | 'tours' | 'territory';
 
@@ -36,7 +37,7 @@ export function path(lang: Lang, page: PageId, area?: string): string {
 export const areaPath = (lang: Lang, slug: string) => path(lang, 'areas', slug);
 
 /* tutte le pagine da costruire: { lang, page, area? } */
-export interface Entry { lang: Lang; page: PageId; area?: string; url: string }
+export interface Entry { lang: Lang; page: PageId; area?: string; place?: string; url: string }
 
 export function allEntries(): Entry[] {
   const out: Entry[] = [];
@@ -45,7 +46,13 @@ export function allEntries(): Entry[] {
       if (!def.live) continue;
       if ((page === 'privacy' || page === 'delete') && !hasLegal(lang)) continue;
       out.push({ lang, page, url: path(lang, page) });
-      if (page === 'areas') for (const a of AREA_VIEWS) out.push({ lang, page, area: a.slug, url: path(lang, page, a.slug) });
+      if (page === 'areas') {
+        for (const a of AREA_VIEWS) {
+          out.push({ lang, page, area: a.slug, url: path(lang, page, a.slug) });
+          /* le località dentro il comprensorio: /<lingua>/<comprensori>/<comprensorio>/<località>/ */
+          for (const p of PLACES.filter((x) => x.area === a.id)) out.push({ lang, page, area: a.slug, place: p.slug, url: path(lang, page, `${a.slug}/${p.slug}`) });
+        }
+      }
     }
   }
   return out;

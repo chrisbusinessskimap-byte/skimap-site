@@ -20,6 +20,7 @@ import PlaneIcon from '../assets/icons/aereo.svg';
 import TourIcon from '../assets/icons/giro.svg';
 import { t, fill } from '../content';
 import { bySlug, fmtTop } from '../data/areas';
+import { placeByZone } from '../data/places';
 import { localName } from '../data/names';
 import { AREA_PHOTO } from '../data/photos';
 import { SITUATIONS, TIMES, MAPS, MAP_CREDIT, TOUR_ROUTES } from '../data/area-guide';
@@ -44,6 +45,7 @@ const metaTitle = fill(own?.title ?? a.metaTitle, vars);
 const metaDescription = fill(own?.description ?? a.metaDescription, vars);
 const hasZones = area.zoneList.length > 1;
 const download = `/download/${area.id}`;
+const placeHref = (key: string) => { const p = placeByZone(area.id, key); return p ? areaPath(lang, `${slug}/${p.slug}`) : undefined; };
 const lineOf = (key: string) => (area.id === 'superski' ? a.zoneLines[key] : undefined);
 const reach = [
   { key: a.by.car, text: g.car, Icon: CarIcon },
@@ -117,7 +119,7 @@ const sticky = STORES.live && STORES.appStoreId;
         {area.zoneList.length > 4 && <input type="checkbox" id="all-zones" class="sr-only" />}
         <ul class="grid">
           {area.zoneList.map((z, i) => (
-            <li id={`zona-${z.key}`}><ZoneCard n={i + 1} name={localName(lang, z.it, z.de)} line={lineOf(z.key)} more={a.zoneMore} /></li>
+            <li id={`zona-${z.key}`}><ZoneCard n={i + 1} name={localName(lang, z.it, z.de)} line={lineOf(z.key)} more={a.zoneMore} href={placeHref(z.key)} /></li>
           ))}
         </ul>
         {area.zoneList.length > 4 && <label class="all" for="all-zones">{fill(a.zonesAll, vars)} <span aria-hidden="true">↓</span></label>}
