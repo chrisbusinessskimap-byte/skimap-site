@@ -88,3 +88,10 @@ a[data-claim], span[data-claim] { text-decoration: none; }
 
 /* le sezioni sotto la piega si disegnano quando servono: meno lavoro di stile e layout all'apertura (A9) */
 .cv { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* animazioni leggere: solo con `prefers-reduced-motion: no-preference` e solo opacity/transform (nessuno spostamento di layout).
+   Gli stati nascosti li imposta src/scripts/motion.ts, solo sotto la piega. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-motion [data-rv] { transition: opacity 0.5s ease-out, transform 0.5s ease-out; transition-delay: calc(var(--i, 0) * 60ms); }
+  .js-motion [data-rv]:not(.is-in) { opacity: 0; transform: translateY(12px); }
+}

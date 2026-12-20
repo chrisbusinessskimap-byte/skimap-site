@@ -1,0 +1,21 @@
+---
+/* La barra di download fissa su telefono (Figma 3:2, versione telefono): «Mappa di {nome} · Su iPhone e Android · Scarica».
+   Si mostra solo con gli store aperti e l'id dell'App Store (nomina l'iPhone). Con le animazioni attive compare scorrendo in giù dopo la testata
+   e si nasconde scorrendo in su (src/scripts/motion.ts); senza, o con `prefers-reduced-motion`, resta sempre visibile. */
+interface Props { title: string; note: string; cta: string; href: string }
+const { title, note, cta, href } = Astro.props;
+---
+<div class="sticky" data-sticky data-theme="notte">
+  <p><strong>{title}</strong><span>{note}</span></p>
+  <a class="btn btn-primary" href={href}>{cta}</a>
+</div>
+
+<style>
+  .sticky { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 25; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 18px; border-radius: 22px; background: var(--brand-abisso); color: var(--color-ink); box-shadow: var(--shadow-float); }
+  .sticky p { display: grid; font-size: 13px; }
+  @media (max-width: 640px) { .sticky { display: flex; } }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js-motion) .sticky { transform: translateY(calc(100% + 24px)); visibility: hidden; transition: transform 0.3s ease-out, visibility 0s linear 0.3s; }
+    :global(.js-motion) .sticky.is-shown { transform: none; visibility: visible; transition: transform 0.3s ease-out; }
+  }
+</style>

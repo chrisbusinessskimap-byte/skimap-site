@@ -12,6 +12,8 @@ import MomentCard from '../components/MomentCard.astro';
 import Phone from '../components/Phone.astro';
 import Button from '../components/Button.astro';
 import JsonLd from '../components/JsonLd.astro';
+import StickyBar from '../components/StickyBar.astro';
+import RouteLine from '../components/RouteLine.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import Closing from '../components/Closing.astro';
 import Crinale from '../assets/icons/crinale.svg';
@@ -24,7 +26,7 @@ import { bySlug, fmtTop } from '../data/areas';
 import { placeByZone } from '../data/places';
 import { localName } from '../data/names';
 import { AREA_PHOTO } from '../data/photos';
-import { SITUATIONS, TIMES, MAPS, MAP_CREDIT, TOUR_ROUTES, MAIN_TOWN } from '../data/area-guide';
+import { SITUATIONS, TIMES, MAPS, MAP_CREDIT, MAP_ROUTES, TOUR_ROUTES, MAIN_TOWN } from '../data/area-guide';
 import { ORIGIN } from '../i18n/langs';
 import { fmtKm, fmtDuration } from '../data/format';
 import tours from '../data/tours.json';
@@ -109,6 +111,7 @@ const ld = [
         </div>
         <div class="mapbox">
           <Picture src={map} alt={fill(a.map.alt, vars)} formats={['avif']} fallbackFormat="webp" quality={50} widths={[640, 960, 1440, 2000]} sizes="(max-width: 700px) 100vw, 1200px" loading="lazy" decoding="async" pictureAttributes={{ class: 'mapimg' }} />
+          {MAP_ROUTES[area.id] && <RouteLine d={MAP_ROUTES[area.id]!} width={map.width} height={map.height} />}
           {area.id === 'superski' && <Phone lang={lang} screen="percorso" width={270} />}
           <a class="btn btn-primary open" href={download}>{a.map.open}</a>
         </div>
@@ -200,12 +203,7 @@ const ld = [
 
   <Closing lang={lang} lines={c.home.h1} campaign={`comprensorio-${area.id}-fondo`} back={areaPath(lang, slug)} />
 
-  {sticky && (
-    <div class="sticky" data-theme="notte">
-      <p><strong>{fill(a.sticky.title, vars)}</strong><span>{a.sticky.note}</span></p>
-      <a class="btn btn-primary" href={download}>{a.sticky.cta}</a>
-    </div>
-  )}
+  {sticky && <StickyBar title={fill(a.sticky.title, vars)} note={a.sticky.note} cta={a.sticky.cta} href={download} />}
 </Layout>
 
 <style>
@@ -255,8 +253,6 @@ const ld = [
   .ways li { display: grid; gap: 12px; align-content: start; justify-items: start; padding: 28px; border-radius: 22px; background: var(--color-paper); border: 1px solid var(--color-line); }
   .ways p { color: var(--color-mute); font-size: 15px; }
 
-  .sticky { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 25; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 18px; border-radius: 22px; background: var(--brand-abisso); color: var(--color-ink); box-shadow: var(--shadow-float); }
-  .sticky p { display: grid; font-size: 13px; }
 
   @media (max-width: 1023px) {
     .head, .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -278,6 +274,5 @@ const ld = [
     #all-zones:checked ~ .all { display: none; }
     #all-zones:focus-visible ~ .all { outline: 3px solid var(--color-route); outline-offset: 3px; }
     .all { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 8px; color: color-mix(in srgb, var(--color-route) 92%, var(--brand-abisso)); font-weight: 700; cursor: pointer; }
-    .sticky { display: flex; }
   }
 </style>

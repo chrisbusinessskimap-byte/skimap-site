@@ -49,7 +49,7 @@ const eyebrow = (a: (typeof AREAS)[number]) => (a.id === 'superski' ? h.areas.gr
         <StoreBadges lang={lang} campaign="home" id="avvisami-hero" back={back} dark />
         <p class="tested"><Star aria-hidden="true" /><span set:html={c.ui.tested} /></p>
       </div>
-      <div class="phones">
+      <div class="phones" data-parallax>
         <Phone lang={lang} screen="esplora" width={312} priority class="back" />
         <Phone lang={lang} screen="guida" width={256} priority class="front" />
       </div>
@@ -69,7 +69,7 @@ const eyebrow = (a: (typeof AREAS)[number]) => (a.id === 'superski' ? h.areas.gr
       </div>
       <div class="list">
         {h.moments.items.map((m) => (
-          <MomentCard time={m.time} title={m.title} text={m.text}>
+          <MomentCard time={m.time} title={m.title} text={m.text} count>
             <div class="media">
               <div class="crop"><Phone lang={lang} screen={m.screen} width={266} /></div>
               <p class="caption">{c.ui.screenCaption}</p>
@@ -132,8 +132,14 @@ const eyebrow = (a: (typeof AREAS)[number]) => (a.id === 'superski' ? h.areas.gr
   .tested :global(svg) { width: 18px; height: 18px; flex: none; }
   .phones { position: relative; height: 640px; }
   .phones :global(.phone) { position: absolute; }
-  .phones :global(.back) { right: 0; top: 0; transform: rotate(4deg); }
-  .phones :global(.front) { left: 0; top: 84px; transform: rotate(-5deg); }
+  .phones :global(.back) { --r: 4deg; right: 0; top: 0; transform: rotate(var(--r)); translate: 0 var(--pb, 0); }
+  .phones :global(.front) { --r: -5deg; left: 0; top: 84px; transform: rotate(var(--r)); translate: 0 var(--pf, 0); }
+  /* ingresso dal basso (16 px, 500 ms; il secondo telefono con 120 ms di ritardo): solo CSS, parte al primo disegno */
+  @keyframes phone-in { from { opacity: 0; transform: translateY(16px) rotate(var(--r)); } to { opacity: 1; transform: translateY(0) rotate(var(--r)); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .phones :global(.back) { animation: phone-in 0.5s ease-out both; }
+    .phones :global(.front) { animation: phone-in 0.5s ease-out 0.12s both; }
+  }
   .foot { display: flex; flex-wrap: wrap-reverse; justify-content: space-between; align-items: end; gap: 8px 40px; padding-bottom: 28px; padding-top: 24px; }
   .foot .caption { color: var(--color-ink-2); }
   .foot :global(.credit) { color: var(--color-ink-2); }
@@ -161,7 +167,7 @@ const eyebrow = (a: (typeof AREAS)[number]) => (a.id === 'superski' ? h.areas.gr
     h1 { font-size: 64px; }
     .inner { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 32px; padding-top: 104px; }
     .phones { height: 340px; overflow: hidden; display: flex; justify-content: center; }
-    .phones :global(.back) { position: static; transform: none; }
+    .phones :global(.back) { position: static; --r: 0deg; transform: none; }
     .phones :global(.front) { display: none; }
     .list { grid-template-columns: minmax(0, 1fr); }
     .head { flex-direction: column; align-items: flex-start; gap: 12px; }

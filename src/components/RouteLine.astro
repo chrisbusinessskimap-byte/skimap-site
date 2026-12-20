@@ -1,0 +1,25 @@
+---
+/* La traccia del giro sopra l'anteprima della mappa: un SVG nelle coordinate dell'immagine (stesso rapporto e stesso ritaglio: `slice`).
+   Si disegna e un puntino la percorre una volta (src/scripts/motion.ts); senza JavaScript o con `prefers-reduced-motion` resta la linea ferma.
+   `d` è nel sistema di coordinate dell'immagine: va rifatto per ogni immagine di mappa. */
+interface Props { d: string; width: number; height: number }
+const { d, width, height } = Astro.props;
+---
+<svg class="route" data-route viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <path class="casing" d={d} pathLength="1" />
+  <path class="line" d={d} pathLength="1" />
+  <circle class="dot" r="20" cx="0" cy="0" />
+</svg>
+
+<style>
+  .route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; }
+  .casing { stroke: #fff; stroke-width: 26; }
+  .line { stroke: var(--color-glow); stroke-width: 14; }
+  .dot { fill: #fff; stroke: var(--color-glow); stroke-width: 8; opacity: 0; }
+  .dot:global(.is-on) { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js-motion) .route path { stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(0.4, 0, 0.2, 1); }
+    :global(.js-motion) .route.is-drawn path { stroke-dashoffset: 0; }
+  }
+</style>

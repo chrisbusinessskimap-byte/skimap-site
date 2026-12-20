@@ -19,6 +19,11 @@ export const TIMES = ['10:42', '15:40', '17:05'];
 
 /* immagini prese dall'app: chi non ce l'ha ancora non mostra la sezione «La mappa» */
 export const MAPS: Partial<Record<AreaId, ImageMetadata>> = { superski };
+/* la traccia che si disegna sull'anteprima (RouteLine): nelle coordinate dell'immagine; segue la pista azzurra già disegnata nell'immagine,
+   è un esempio e non la geometria di un giro. Va rifatta per ogni immagine nuova. */
+export const MAP_ROUTES: Partial<Record<AreaId, string>> = {
+  superski: 'M425,195 C500,215 560,190 640,198 S740,200 765,235 S800,330 840,375 S930,408 1010,414 S1120,430 1160,420 S1200,440 1192,462',
+};
 export const MAP_CREDIT = '© OpenMapTiles © OpenStreetMap contributors';
 
 export const TOUR_ROUTES: Record<string, string> = {

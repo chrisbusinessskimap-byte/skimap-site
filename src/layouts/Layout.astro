@@ -72,6 +72,7 @@ const legacy = legacyHashes
       <slot />
     </main>
     {!bare && <Footer lang={lang} />}
+    {!bare && <script>import '../scripts/motion';</script>}
     {legacy && <script is:inline set:html={`(function(){var h=location.hash.slice(1),m=${legacy};if(h&&m[h])location.replace(m[h]);})();`}></script>}
   </body>
 </html>
