@@ -18,9 +18,12 @@ export const PAGES: Record<PageId, { live: boolean; slugs: Record<Lang, string> 
   /* i legali esistono in tutte e cinque le lingue (de, fr, es dal 18-12; prima rimandavano all'inglese, A4) */
   privacy: { live: true, slugs: { it: 'privacy', en: 'privacy', de: 'privacy', fr: 'privacy', es: 'privacy' } },
   delete: { live: true, slugs: { it: 'elimina-account', en: 'delete-account', de: 'delete-account', fr: 'delete-account', es: 'delete-account' } },
-  tours: { live: false, slugs: { it: 'giri', en: 'tours', de: 'touren', fr: 'circuits', es: 'rutas' } },
+  tours: { live: true, slugs: { it: 'giri', en: 'tours', de: 'touren', fr: 'circuits', es: 'rutas' } },
   territory: { live: true, slugs: { it: 'territorio', en: 'for-resorts', de: 'fuer-skigebiete', fr: 'pour-les-domaines', es: 'para-las-zonas' } },
 };
+
+/* i giri con una pagina propria (gli altri stanno nell'indice o nella pagina del loro comprensorio) */
+export const TOURS = ['sellaronda'];
 
 export const LEGAL_LANGS: Lang[] = ['it', 'en', 'de', 'fr', 'es'];
 export const hasLegal = (lang: Lang) => LEGAL_LANGS.includes(lang);
@@ -37,7 +40,7 @@ export function path(lang: Lang, page: PageId, area?: string): string {
 export const areaPath = (lang: Lang, slug: string) => path(lang, 'areas', slug);
 
 /* tutte le pagine da costruire: { lang, page, area? } */
-export interface Entry { lang: Lang; page: PageId; area?: string; place?: string; url: string }
+export interface Entry { lang: Lang; page: PageId; area?: string; place?: string; tour?: string; url: string }
 
 export function allEntries(): Entry[] {
   const out: Entry[] = [];
@@ -46,6 +49,8 @@ export function allEntries(): Entry[] {
       if (!def.live) continue;
       if ((page === 'privacy' || page === 'delete') && !hasLegal(lang)) continue;
       out.push({ lang, page, url: path(lang, page) });
+      /* il giro con pagina propria: /<lingua>/<giri>/sellaronda/ */
+      if (page === 'tours') for (const tour of TOURS) out.push({ lang, page, tour, url: path(lang, page, tour) });
       if (page === 'areas') {
         for (const a of AREA_VIEWS) {
           out.push({ lang, page, area: a.slug, url: path(lang, page, a.slug) });

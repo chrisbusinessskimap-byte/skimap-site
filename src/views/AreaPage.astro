@@ -27,7 +27,7 @@ import { SITUATIONS, TIMES, MAPS, MAP_CREDIT, TOUR_ROUTES } from '../data/area-g
 import { fmtKm, fmtDuration } from '../data/format';
 import tours from '../data/tours.json';
 import { STORES } from '../config';
-import { areaPath } from '../i18n/routes';
+import { areaPath, path } from '../i18n/routes';
 import type { Lang } from '../i18n/langs';
 
 interface Props { lang: Lang; slug: string }
@@ -136,6 +136,16 @@ const sticky = STORES.live && STORES.appStoreId;
       <div class="moments">
         {SITUATIONS[area.id].map((say, i) => <MomentCard time={TIMES[i]} title={g.moments[i]} text={a.say[say]} />)}
       </div>
+      {area.id === 'superski' && (
+        <div class="band sella">
+          <TourIcon aria-hidden="true" />
+          <div class="text">
+            <h3 class="ts-display-m">Sellaronda</h3>
+            <p set:html={a.sellaBand.line} />
+          </div>
+          <a class="btn btn-dark" href={path(lang, 'tours', 'sellaronda')}>{a.sellaBand.cta} <span aria-hidden="true">→</span></a>
+        </div>
+      )}
       {tour && (
         <div class="band" id="tre-valli">
           <TourIcon aria-hidden="true" />

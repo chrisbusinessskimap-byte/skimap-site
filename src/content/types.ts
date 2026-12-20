@@ -58,6 +58,8 @@ export interface Content {
     map: { eyebrow: string; h: string; text: string; single: string; note: string; open: string; alt: string };
     placeEyebrow: string; dayEyebrow: string; dayH: string;
     say: Record<Say, string>;
+    /* la fascia «Sellaronda» in fondo alle situazioni del Superski (Figma 3:2) */
+    sellaBand: { line: string; cta: string };
     tour: { status: string; estimated: string; level: string };
     sticky: { title: string; note: string; cta: string };
     reachTitle: string; reachH: string; by: { car: string; train: string; plane: string };
@@ -70,6 +72,26 @@ export interface Content {
     /* F1 adattata al complemento: «di questa zona» (località) e «delle zone del giro» (Sellaronda) */
     pack: string; packTour: string;
     items: Record<PlaceId, { title: string; description: string; h1: string; intro: string; car: string; train: string }>;
+  };
+  tours: {
+    meta: Meta; h1: string;
+    /* le etichette «In arrivo» (con la frase-promessa marcata), «Altri giri» */
+    soon: string; moreEyebrow: string; moreH: string;
+    cards: {
+      sellaronda: string; treValli: string;
+      grandeGuerra: { name: string; line: string }; super8: { name: string; line: string }; cime: { name: string; line: string };
+    };
+    sellaronda: {
+      meta: Meta; eyebrow: string; h1: string; hero: string;
+      passEyebrow: string; passH: string; intro: string;
+      /* Gardena, Campolongo, Pordoi, Sella: l'ordine del Figma */
+      passes: string[];
+      valleysTitle: string; villages: { gardena: string; fassa: string; arabba: string; badia: string };
+      sensesEyebrow: string; sensesH: string;
+      clockwise: { title: string; text: string }; counter: { title: string; text: string };
+      /* 09:30, 13:00, 15:40: nel secondo e nel terzo il testo è una delle frasi approvate (chiave di area.say) */
+      moments: { title: string; text: string }[];
+    };
   };
   about: { meta: Meta; eyebrow: string; h1: string; paras: string[]; photoAlt: string; write: string };
   help: { meta: Meta; eyebrow: string; h1: string; lede: string; items: { q: string; a: string }[] };

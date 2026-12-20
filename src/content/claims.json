@@ -1,6 +1,8 @@
 {
   "$comment": "Il registro delle frasi-promessa del sito (A11). Ogni frase marcata nel contenuto con data-claim=\"<id>\" ha qui la sua voce; l'id è lo stesso in tutte e cinque le lingue e nella riga di docs/POSIZIONAMENTO_CONTRATTO.md (§6, «Il sito v2») del repo skimap-data. Stati chiusi: vera, parziale (si pubblica solo nella forma scritta nella riga), falsa (ferma l'unione in main), da verificare (ferma l'unione in main, si vede in anteprima). Una macchina controlla solo le frasi marcate: le promesse non marcate le cerca Christian rileggendo le pagine. Lo script scripts/check/claims.mjs confronta questo file con le pagine; `npm run check -- --release` fallisce con uno stato che blocca.",
   "claims": {
+    "giro-nell-app": { "state": "vera", "contract": "da scrivere (redesign, 20-12)", "note": "Il giro Sellaronda è già nell'app (prompt di Christian, 20-12; in Esplora, «Giri consigliati»). Frasi: «Il giro è già pronto nell'app.»" },
+    "giri-in-arrivo": { "state": "vera", "contract": "da scrivere (redesign, 20-12)", "note": "Grande Guerra, Super 8 e Giro delle Cime sono annunciati come «In arrivo» (prompt di Christian, 20-12), senza date." },
     "provata-maestri": { "state": "vera", "contract": "da scrivere (redesign, 20-12)", "note": "«Provata dai maestri di sci»: stato «vera» sulla parola di Christian (20-12); nel rapporto 2 del 19-12 non ci sono file del collaudo." },
     "percorso-pista-per-pista": { "state": "vera", "contract": "§1 Home riga 1", "note": "Ti dice dove andare pista per pista e impianto per impianto, compresi bus e treni di collegamento." },
     "livello-tuo": { "state": "vera", "contract": "§1 Home riga 3", "note": "Principiante, intermedio, esperto: il percorso segue il tuo livello." },

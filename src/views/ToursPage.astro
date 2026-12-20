@@ -1,0 +1,47 @@
+---
+/* L'indice dei giri (parte E, Figma «Altri giri»): due giri già nell'app (collegamenti) e tre «In arrivo» (senza link). */
+import Layout from '../layouts/Layout.astro';
+import TourCard from '../components/TourCard.astro';
+import Closing from '../components/Closing.astro';
+import { t } from '../content';
+import { areaPath, path } from '../i18n/routes';
+import tours from '../data/tours.json';
+import type { Lang } from '../i18n/langs';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang);
+const x = c.tours;
+const live = `<span data-claim="giro-nell-app">${c.area.tour.status}</span>`;
+const tre = tours[0];
+---
+<Layout lang={lang} page="tours" title={x.meta.title} description={x.meta.description}>
+  <div class="page-top" data-theme="notte">
+    <div class="wrap page-head">
+      <p class="eyebrow ts-etichetta">{c.ui.nav.tours}</p>
+      <h1 class="ts-display-l">{x.h1}</h1>
+      <p class="lede ts-testo-lead">{x.meta.description}</p>
+    </div>
+  </div>
+  <section class="sect snow list" aria-label={x.h1}>
+    <div class="wrap">
+      <ul class="grid">
+        <li><TourCard status={live} name="Sellaronda" line={x.cards.sellaronda} href={path(lang, 'tours', 'sellaronda')} /></li>
+        <li><TourCard status={live} name={tre.name[lang]} line={x.cards.treValli} href={`${areaPath(lang, 'monterosa-ski')}#tre-valli`} /></li>
+        <li><TourCard status={x.soon} name={x.cards.grandeGuerra.name} line={x.cards.grandeGuerra.line} /></li>
+        <li><TourCard status={x.soon} name={x.cards.super8.name} line={x.cards.super8.line} /></li>
+        <li><TourCard status={x.soon} name={x.cards.cime.name} line={x.cards.cime.line} /></li>
+      </ul>
+    </div>
+  </section>
+  <Closing lang={lang} lines={c.home.h1} campaign="giri" back={path(lang, 'tours')} />
+</Layout>
+
+<style>
+  :global(.page-top) { margin-bottom: 0; }
+  .list { padding-top: 56px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .grid li { min-width: 0; }
+  @media (max-width: 1023px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+</style>
