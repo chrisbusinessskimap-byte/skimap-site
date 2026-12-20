@@ -61,7 +61,11 @@ export const MANIFEST_DATE = (snapshot as { generatedAt: string }).generatedAt.s
 
 export interface AreaView extends AreaDef {
   km: number; lifts: number; topM: number; zoneCount: number;
+  /* le zone da mostrare: la lista del sito dove c'è (Superski), altrimenti i nomi del manifest */
+  zoneList: Zone[];
 }
+
+const zoneKey = (name: string) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export function areaView(a: AreaDef): AreaView {
   const r = resorts[a.id];
@@ -72,6 +76,7 @@ export function areaView(a: AreaDef): AreaView {
     lifts: r.lifts,
     topM: Math.floor(r.summitM / 100) * 100,
     zoneCount: a.zones ? a.zones.length : r.zones.length,
+    zoneList: a.zones ?? r.zones.map((name) => ({ key: zoneKey(name), it: name })),
   };
 }
 

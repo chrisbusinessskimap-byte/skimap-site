@@ -1,0 +1,17 @@
+[
+  {
+    "id": "tre-valli-sci-ai-piedi",
+    "region": "monterosa",
+    "name": {
+      "it": "Tre valli sci ai piedi",
+      "en": "Three valleys without taking your skis off",
+      "de": "Drei Täler, ohne abzuschnallen",
+      "fr": "Trois vallées skis aux pieds",
+      "es": "Tres valles sin quitarse los esquís"
+    },
+    "skill": "intermediate",
+    "lengthM": 23269,
+    "timeMin": 124.4,
+    "checkedAt": "2026-12-05"
+  }
+]

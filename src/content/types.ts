@@ -9,6 +9,10 @@ export type Screen = 'esplora' | 'percorso' | 'guida';
 export type PhotoKey = 'seceda' | 'skirama' | 'vialattea' | 'monterosa' | 'livigno' | 'altosangro' | 'campofelice' | 'ovindoli';
 export type AreaId = 'superski' | 'skirama' | 'vialattea' | 'monterosa' | 'livigno' | 'altosangro' | 'campofelice' | 'ovindoli';
 
+/* le cinque frasi approvate (F2–F6) che le pagine dei comprensori ripetono */
+export type Say = 'return' | 'bus' | 'voice' | 'level' | 'offline';
+export interface AreaGuide { hero: string; headline?: string; place: string[]; moments: string[]; car?: string; train?: string; plane?: string }
+
 export interface Meta { title: string; description: string }
 
 export interface Content {
@@ -48,9 +52,15 @@ export interface Content {
     /* il titolo o la descrizione di un comprensorio che non seguono il modello (chiave = id del manifest) */
     metaOverrides: { vialattea: Partial<Meta>; superski: Partial<Meta> };
     km: string; lifts: string; top: string; zones: string;
-    download: string; subnav: { zones: string; app: string; reach: string }; zonesTitle: string; zonesSingle: string;
-    appTitle: string; appPackZones: string; appPackSingle: string; appReturn: string; appBus: string;
-    reachTitle: string; reach: { car: [string, string]; train: [string, string]; plane: [string, string] };
+    downloadMap: string; zonesTitle: string; zonesH: string; zoneMore: string; zonesAll: string;
+    zoneLines: Record<string, string>;
+    map: { eyebrow: string; h: string; text: string; single: string; note: string; open: string; alt: string };
+    placeEyebrow: string; dayEyebrow: string; dayH: string;
+    say: Record<Say, string>;
+    tour: { status: string; estimated: string; level: string };
+    sticky: { title: string; note: string; cta: string };
+    reachTitle: string; reachH: string; by: { car: string; train: string; plane: string };
+    guide: Record<AreaId, AreaGuide>;
     numbersNote: string; notAffiliated: string;
   };
   about: { meta: Meta; eyebrow: string; h1: string; paras: string[]; photoAlt: string; write: string };

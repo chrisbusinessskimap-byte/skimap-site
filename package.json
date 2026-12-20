@@ -12,6 +12,7 @@
     "tokens:check": "node scripts/figma-tokens.mjs --check",
     "manifest": "node scripts/sync-manifest.mjs",
     "photos": "node scripts/photos.mjs",
+    "tours": "node scripts/tours.mjs",
     "test": "node --test functions/*.test.mjs scripts/*.test.mjs",
     "typecheck": "astro check",
     "check": "node scripts/check/index.mjs",
