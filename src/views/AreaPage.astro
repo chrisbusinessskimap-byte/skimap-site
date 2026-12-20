@@ -7,6 +7,7 @@ import Layout from '../layouts/Layout.astro';
 import Phone from '../components/Phone.astro';
 import { t, fill } from '../content';
 import { bySlug, fmtTop } from '../data/areas';
+import { localName } from '../data/names';
 import type { Lang } from '../i18n/langs';
 
 interface Props { lang: Lang; slug: string }
@@ -62,7 +63,7 @@ const subnav = [
       <section id="zone" aria-labelledby="h-zone">
         <h2 id="h-zone" class="ts-titolo">{fill(a.zonesTitle, vars)}</h2>
         <ol class="zones ts-testo">
-          {area.zones!.map((z, i) => <li><span class="ts-ora-piccola">{String(i + 1).padStart(2, '0')}</span>{z}</li>)}
+          {area.zones!.map((z, i) => <li><span class="ts-ora-piccola">{String(i + 1).padStart(2, '0')}</span>{localName(lang, z.it, z.de)}</li>)}
         </ol>
       </section>
     )}

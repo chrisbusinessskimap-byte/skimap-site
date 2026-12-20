@@ -12,7 +12,7 @@
     "tokens:check": "node scripts/figma-tokens.mjs --check",
     "manifest": "node scripts/sync-manifest.mjs",
     "relief": "node scripts/relief-images.mjs",
-    "test": "node --test functions/",
+    "test": "node --test functions/*.test.mjs scripts/*.test.mjs",
     "typecheck": "astro check",
     "check": "node scripts/check/index.mjs",
     "check:release": "node scripts/check/index.mjs --release",

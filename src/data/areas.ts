@@ -16,13 +16,29 @@ export interface AreaDef {
   /* 'region' = chiave della riga «dove» nel contenuto */
   where: 'trentino' | 'piedmont' | 'aosta-piedmont' | 'lombardy' | 'abruzzo' | 'veneto-trentino-southtyrol';
   /* le zone di un comprensorio ufficiale (solo dove il sito le elenca) */
-  zones?: string[];
+  zones?: Zone[];
 }
+
+/* `key` non cambia mai (àncore, pagine località); `de` solo dove il nome tedesco è diverso (names.ts) */
+export interface Zone { key: string; it: string; de?: string }
 
 export const AREAS: AreaDef[] = [
   {
     id: 'superski', slug: 'dolomiti-superski', name: 'Dolomiti Superski', group: 'dolomiti', where: 'veneto-trentino-southtyrol',
-    zones: ['Cortina d’Ampezzo', 'Plan de Corones', 'Alta Badia', 'Val Gardena · Alpe di Siusi', 'Val di Fassa · Carezza', 'Arabba · Marmolada', 'Tre Cime Dolomiti', 'Val di Fiemme · Obereggen', 'San Martino · Passo Rolle', 'Valle Isarco', 'Alpe Lusia · San Pellegrino', 'Civetta'],
+    zones: [
+      { key: 'cortina', it: 'Cortina d’Ampezzo' },
+      { key: 'plan-de-corones', it: 'Plan de Corones', de: 'Kronplatz' },
+      { key: 'alta-badia', it: 'Alta Badia' },
+      { key: 'val-gardena', it: 'Val Gardena · Alpe di Siusi', de: 'Gröden · Seiser Alm' },
+      { key: 'val-di-fassa', it: 'Val di Fassa · Carezza', de: 'Fassatal · Karersee' },
+      { key: 'arabba', it: 'Arabba · Marmolada' },
+      { key: 'tre-cime', it: 'Tre Cime Dolomiti', de: 'Drei Zinnen Dolomiten' },
+      { key: 'val-di-fiemme', it: 'Val di Fiemme · Obereggen', de: 'Fleimstal · Obereggen' },
+      { key: 'san-martino', it: 'San Martino · Passo Rolle', de: 'San Martino di Castrozza · Rollepass' },
+      { key: 'valle-isarco', it: 'Valle Isarco', de: 'Eisacktal' },
+      { key: 'alpe-lusia', it: 'Alpe Lusia · San Pellegrino' },
+      { key: 'civetta', it: 'Civetta' },
+    ],
   },
   { id: 'vialattea', slug: 'vialattea', name: 'Vialattea', group: 'western-alps', where: 'piedmont' },
   { id: 'skirama', slug: 'skirama-dolomiti', name: 'Skirama Dolomiti', group: 'dolomiti', where: 'trentino' },
