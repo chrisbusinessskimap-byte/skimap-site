@@ -285,7 +285,7 @@ const it: Content = {
   },
   tours: {
     meta: { title: 'Giri sugli sci · Ski Maps', description: 'Sellaronda e Tre valli sci ai piedi sono già nell’app. Grande Guerra, Super 8 e Giro delle Cime sono in arrivo.' }, h1: 'Giri sugli sci.',
-    soon: '<span data-claim="giri-in-arrivo">In arrivo</span>', moreEyebrow: 'Altri giri', moreH: 'Altri giri.',
+    soon: '<span data-claim="giri-in-arrivo">In arrivo</span>', seeTour: 'Vedi il giro', moreEyebrow: 'Altri giri', moreH: 'Altri giri.',
     cards: {
       sellaronda: 'Dolomiti Superski', treValli: 'Monterosa · da Champoluc ad Alagna',
       grandeGuerra: { name: 'Giro della Grande Guerra', line: 'Dolomiti · Cortina, Alta Badia, Arabba' },
@@ -306,6 +306,20 @@ const it: Content = {
         { title: 'Indicazioni a voce', text: 'voice' },
         { title: 'Chiudere il giro in tempo', text: 'return' },
       ],
+    },
+    treValli: {
+      meta: { title: 'Tre valli sci ai piedi: da Champoluc ad Alagna sugli sci', description: 'Da Champoluc ad Alagna passando per Gressoney, tre valli tutte sugli sci. Il giro è già pronto nell’app.' },
+      eyebrow: 'Giri · Monterosa Ski', hero: 'Da Champoluc ad Alagna passando per Gressoney, tre valli tutte sugli sci. <span data-claim="giro-nell-app">Il giro è già pronto nell’app.</span>',
+      stagesEyebrow: 'Il giro', stagesH: 'Tre valli, quattro tappe.',
+      stages: [{ name: 'Colle Bettaforca', line: 'Da Champoluc, Val d’Ayas' }, { name: 'Stafal', line: 'Valle di Gressoney' }, { name: 'Passo dei Salati', line: 'Tra Gressoney e Valsesia' }, { name: 'Alagna', line: 'Valsesia · arrivo' }],
+      whoEyebrow: 'Per chi è', whoH: 'Livello intermedio, una valle dopo l’altra.',
+      who: [{ title: 'Livello intermedio', text: 'Il percorso più facile che passa per tutte e tre le valli.' }, { title: 'Navetta e funicolare', text: 'Dove serve, il percorso usa la navetta e la funicolare di Frachey.' }],
+      moments: [
+        { title: 'Parti da Champoluc', text: '<span data-claim="giro-nell-app">Il giro è già pronto nell’app: lo apri da Esplora.</span>' },
+        { title: 'Indicazioni a voce', text: 'voice' },
+        { title: 'Chiudere il giro in tempo', text: 'return' },
+      ],
+      sellaCard: 'Dolomiti Superski · i quattro passi attorno al Sella',
     },
   },
   about: {

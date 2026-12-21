@@ -23,7 +23,7 @@ export const PAGES: Record<PageId, { live: boolean; slugs: Record<Lang, string> 
 };
 
 /* i giri con una pagina propria (gli altri stanno nell'indice o nella pagina del loro comprensorio) */
-export const TOURS = ['sellaronda'];
+export const TOURS = ['sellaronda', 'tre-valli'];
 
 export const LEGAL_LANGS: Lang[] = ['it', 'en', 'de', 'fr', 'es'];
 export const hasLegal = (lang: Lang) => LEGAL_LANGS.includes(lang);
@@ -49,7 +49,7 @@ export function allEntries(): Entry[] {
       if (!def.live) continue;
       if ((page === 'privacy' || page === 'delete') && !hasLegal(lang)) continue;
       out.push({ lang, page, url: path(lang, page) });
-      /* il giro con pagina propria: /<lingua>/<giri>/sellaronda/ */
+      /* i giri con pagina propria: /<lingua>/<giri>/sellaronda/ e /tre-valli/ */
       if (page === 'tours') for (const tour of TOURS) out.push({ lang, page, tour, url: path(lang, page, tour) });
       if (page === 'areas') {
         for (const a of AREA_VIEWS) {

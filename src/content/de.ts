@@ -284,8 +284,8 @@ const de: Content = {
     },
   },
   tours: {
-    meta: { title: 'Touren auf Skiern · Ski Maps', description: 'Sellaronda und „Drei Täler, ohne abzuschnallen“ sind schon in der App. Grande Guerra, Super 8 und Giro delle Cime kommen bald.' }, h1: 'Touren auf Skiern.',
-    soon: '<span data-claim="giri-in-arrivo">Bald</span>', moreEyebrow: 'Weitere Touren', moreH: 'Weitere Touren.',
+    meta: { title: 'Touren auf Skiern · Ski Maps', description: 'Sellaronda und Tre valli sci ai piedi sind schon in der App. Grande Guerra, Super 8 und Giro delle Cime kommen bald.' }, h1: 'Touren auf Skiern.',
+    soon: '<span data-claim="giri-in-arrivo">Bald</span>', seeTour: 'Die Runde ansehen', moreEyebrow: 'Weitere Touren', moreH: 'Weitere Touren.',
     cards: {
       sellaronda: 'Dolomiti Superski', treValli: 'Monterosa · von Champoluc nach Alagna',
       grandeGuerra: { name: 'Giro della Grande Guerra', line: 'Dolomiten · Cortina, Alta Badia, Arabba' },
@@ -306,6 +306,20 @@ const de: Content = {
         { title: 'Ansagen per Stimme', text: 'voice' },
         { title: 'Die Runde rechtzeitig schließen', text: 'return' },
       ],
+    },
+    treValli: {
+      meta: { title: 'Tre valli sci ai piedi: von Champoluc nach Alagna auf Skiern', description: 'Von Champoluc nach Alagna über Gressoney, drei Täler, alle auf Skiern. Die Runde ist schon fertig in der App.' },
+      eyebrow: 'Touren · Monterosa Ski', hero: 'Von Champoluc nach Alagna über Gressoney, drei Täler, alle auf Skiern. <span data-claim="giro-nell-app">Die Runde ist schon fertig in der App.</span>',
+      stagesEyebrow: 'Die Runde', stagesH: 'Drei Täler, vier Etappen.',
+      stages: [{ name: 'Colle Bettaforca', line: 'Ab Champoluc, Val d’Ayas' }, { name: 'Stafal', line: 'Gressoneytal' }, { name: 'Passo dei Salati', line: 'Zwischen Gressoney und Valsesia' }, { name: 'Alagna', line: 'Valsesia · Ziel' }],
+      whoEyebrow: 'Für wen', whoH: 'Niveau Fortgeschrittene, ein Tal nach dem anderen.',
+      who: [{ title: 'Niveau Fortgeschrittene', text: 'Die leichteste Route, die durch alle drei Täler führt.' }, { title: 'Shuttle und Standseilbahn', text: 'Wo nötig, nutzt die Route den Shuttle und die Standseilbahn von Frachey.' }],
+      moments: [
+        { title: 'Start in Champoluc', text: '<span data-claim="giro-nell-app">Die Runde ist schon fertig in der App: du öffnest sie unter Entdecken.</span>' },
+        { title: 'Ansagen per Stimme', text: 'voice' },
+        { title: 'Die Runde rechtzeitig beenden', text: 'return' },
+      ],
+      sellaCard: 'Dolomiti Superski · die vier Pässe um die Sella',
     },
   },
   about: {

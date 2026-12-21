@@ -284,8 +284,8 @@ const fr: Content = {
     },
   },
   tours: {
-    meta: { title: 'Circuits à ski · Ski Maps', description: 'Le Sellaronda et « Trois vallées skis aux pieds » sont déjà dans l’appli. Grande Guerra, Super 8 et Giro delle Cime arrivent bientôt.' }, h1: 'Circuits à ski.',
-    soon: '<span data-claim="giri-in-arrivo">Bientôt</span>', moreEyebrow: 'Autres circuits', moreH: 'Autres circuits.',
+    meta: { title: 'Circuits à ski · Ski Maps', description: 'Le Sellaronda et Tre valli sci ai piedi sont déjà dans l’appli. Grande Guerra, Super 8 et Giro delle Cime arrivent bientôt.' }, h1: 'Circuits à ski.',
+    soon: '<span data-claim="giri-in-arrivo">Bientôt</span>', seeTour: 'Voir le tour', moreEyebrow: 'Autres circuits', moreH: 'Autres circuits.',
     cards: {
       sellaronda: 'Dolomiti Superski', treValli: 'Monterosa · de Champoluc à Alagna',
       grandeGuerra: { name: 'Giro della Grande Guerra', line: 'Dolomites · Cortina, Alta Badia, Arabba' },
@@ -306,6 +306,20 @@ const fr: Content = {
         { title: 'Indications à la voix', text: 'voice' },
         { title: 'Boucler le tour à temps', text: 'return' },
       ],
+    },
+    treValli: {
+      meta: { title: 'Tre valli sci ai piedi : de Champoluc à Alagna à ski', description: 'De Champoluc à Alagna en passant par Gressoney, trois vallées entièrement à ski. Le tour est déjà prêt dans l’appli.' },
+      eyebrow: 'Circuits · Monterosa Ski', hero: 'De Champoluc à Alagna en passant par Gressoney, trois vallées entièrement à ski. <span data-claim="giro-nell-app">Le tour est déjà prêt dans l’appli.</span>',
+      stagesEyebrow: 'Le tour', stagesH: 'Trois vallées, quatre étapes.',
+      stages: [{ name: 'Colle Bettaforca', line: 'Depuis Champoluc, Val d’Ayas' }, { name: 'Stafal', line: 'Vallée de Gressoney' }, { name: 'Passo dei Salati', line: 'Entre Gressoney et Valsesia' }, { name: 'Alagna', line: 'Valsesia · arrivée' }],
+      whoEyebrow: 'Pour qui', whoH: 'Niveau intermédiaire, une vallée après l’autre.',
+      who: [{ title: 'Niveau intermédiaire', text: 'L’itinéraire le plus facile qui passe par les trois vallées.' }, { title: 'Navette et funiculaire', text: 'Là où il le faut, l’itinéraire utilise la navette et le funiculaire de Frachey.' }],
+      moments: [
+        { title: 'Partez de Champoluc', text: '<span data-claim="giro-nell-app">Le tour est déjà prêt dans l’appli : vous l’ouvrez depuis Explorer.</span>' },
+        { title: 'Indications à la voix', text: 'voice' },
+        { title: 'Finir le tour à temps', text: 'return' },
+      ],
+      sellaCard: 'Dolomiti Superski · les quatre cols autour du Sella',
     },
   },
   about: {

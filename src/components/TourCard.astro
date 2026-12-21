@@ -1,13 +1,14 @@
 ---
 /* «Card giro» del Figma («Altri giri»): stato, nome, riga. «Già nell'app» è un collegamento; «In arrivo» no (tratteggiata, senza link). */
-interface Props { status: string; name: string; line: string; href?: string }
-const { status, name, line, href } = Astro.props;
+interface Props { status: string; name: string; line: string; href?: string; cta?: string }
+const { status, name, line, href, cta } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 <Tag class:list={['tour', href ? 'live' : 'soon']} href={href}>
   <span class="status ts-etichetta" set:html={status} />
   <span class="name ts-display-s">{name}</span>
   <span class="line">{line}</span>
+  {href && cta && <span class="cta">{cta} <span aria-hidden="true">→</span></span>}
 </Tag>
 
 <style>
@@ -18,4 +19,5 @@ const Tag = href ? 'a' : 'div';
   .status { color: color-mix(in srgb, var(--color-route) 92%, var(--brand-abisso)); }
   .soon .status { color: var(--color-mute); }
   .line { font-size: 14px; color: var(--color-mute); }
+  .cta { font-size: 15px; font-weight: 700; color: color-mix(in srgb, var(--color-route) 92%, var(--brand-abisso)); margin-top: 4px; }
 </style>

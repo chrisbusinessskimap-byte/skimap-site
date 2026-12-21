@@ -31,6 +31,7 @@ import { SITUATIONS, TIMES, MAPS, MAP_CREDIT, MAP_ROUTES, TOUR_ROUTES, MAIN_TOWN
 import { ORIGIN } from '../i18n/langs';
 import { fmtKm, fmtDuration } from '../data/format';
 import tours from '../data/tours.json';
+import { TOUR_NAMES } from '../data/tours-meta';
 import { STORES } from '../config';
 import { areaPath, path } from '../i18n/routes';
 import type { Lang } from '../i18n/langs';
@@ -174,11 +175,12 @@ const ld = [
         <div class="band" id="tre-valli">
           <TourIcon aria-hidden="true" />
           <div class="text">
-            <h3 class="ts-display-m">{tour.name[lang]}</h3>
+            <h3 class="ts-display-m">{TOUR_NAMES['tre-valli']}</h3>
             <p>{TOUR_ROUTES[tour.id]}</p>
             <p class="data" data-claim="tempi-stimati">{a.tour.level} · {fmtKm(tour.lengthM, lang)} · {a.tour.estimated} {fmtDuration(tour.timeMin)}</p>
           </div>
           <p class="status">{a.tour.status}</p>
+          <a class="btn btn-dark" href={path(lang, 'tours', 'tre-valli')}>{c.tours.seeTour} <span aria-hidden="true">→</span></a>
         </div>
       )}
     </div>

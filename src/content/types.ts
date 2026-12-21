@@ -80,7 +80,7 @@ export interface Content {
   tours: {
     meta: Meta; h1: string;
     /* le etichette «In arrivo» (con la frase-promessa marcata), «Altri giri» */
-    soon: string; moreEyebrow: string; moreH: string;
+    soon: string; seeTour: string; moreEyebrow: string; moreH: string;
     cards: {
       sellaronda: string; treValli: string;
       grandeGuerra: { name: string; line: string }; super8: { name: string; line: string }; cime: { name: string; line: string };
@@ -95,6 +95,16 @@ export interface Content {
       clockwise: { title: string; text: string }; counter: { title: string; text: string };
       /* 09:30, 13:00, 15:40: nel secondo e nel terzo il testo è una delle frasi approvate (chiave di area.say) */
       moments: { title: string; text: string }[];
+    };
+    /* «Tre valli sci ai piedi» (Figma 26:521, 26:652); il nome resta in italiano in tutte le lingue */
+    treValli: {
+      meta: Meta; eyebrow: string; hero: string;
+      stagesEyebrow: string; stagesH: string; stages: { name: string; line: string }[];
+      whoEyebrow: string; whoH: string; who: { title: string; text: string }[];
+      /* 09:00, 13:00, 15:40: nel secondo e nel terzo il testo è una delle frasi approvate (chiave di area.say) */
+      moments: { title: string; text: string }[];
+      /* la riga della card «Sellaronda» in «Altri giri» */
+      sellaCard: string;
     };
   };
   about: { meta: Meta; eyebrow: string; h1: string; paras: string[]; photoAlt: string; write: string };

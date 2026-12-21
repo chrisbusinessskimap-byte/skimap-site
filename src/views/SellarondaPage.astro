@@ -21,7 +21,7 @@ import { MAPS, MAP_ROUTES, MAP_CREDIT } from '../data/area-guide';
 import { STORES } from '../config';
 import { ORIGIN } from '../i18n/langs';
 import { areaPath, path } from '../i18n/routes';
-import tours from '../data/tours.json';
+import { TOUR_NAMES } from '../data/tours-meta';
 import type { Lang } from '../i18n/langs';
 
 interface Props { lang: Lang }
@@ -56,7 +56,6 @@ const valleys: V[] = ['gardena', 'fassa', 'arabba', 'badia'];
 const times = ['09:30', '13:00', '15:40'];
 const texts = [x.moments[0].text, a.say.voice, a.say.return];
 const live = `<span data-claim="giro-nell-app">${a.tour.status}</span>`;
-const tre = tours[0];
 const map = MAPS.superski!;
 
 const ld = [
@@ -163,7 +162,7 @@ const ld = [
         <h2 id="h-more" class="ts-display-l">{c.tours.moreH}</h2>
       </div>
       <ul class="grid4">
-        <li><TourCard status={live} name={tre.name[lang]} line={c.tours.cards.treValli} href={`${areaPath(lang, 'monterosa-ski')}#tre-valli`} /></li>
+        <li><TourCard status={live} name={TOUR_NAMES['tre-valli']} line={c.tours.cards.treValli} href={path(lang, 'tours', 'tre-valli')} cta={c.tours.seeTour} /></li>
         <li><TourCard status={c.tours.soon} name={c.tours.cards.grandeGuerra.name} line={c.tours.cards.grandeGuerra.line} /></li>
         <li><TourCard status={c.tours.soon} name={c.tours.cards.super8.name} line={c.tours.cards.super8.line} /></li>
         <li><TourCard status={c.tours.soon} name={c.tours.cards.cime.name} line={c.tours.cards.cime.line} /></li>
