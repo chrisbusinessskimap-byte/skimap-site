@@ -2,6 +2,13 @@
    nell'ordine del prompt), quali comprensori hanno già l'immagine della mappa e il percorso del giro mostrato. */
 import type { ImageMetadata } from 'astro';
 import superski from '../assets/maps/superski.jpg';
+import skirama from '../assets/maps/skirama.jpg';
+import vialattea from '../assets/maps/vialattea.jpg';
+import monterosa from '../assets/maps/monterosa.jpg';
+import livigno from '../assets/maps/livigno.jpg';
+import altosangro from '../assets/maps/altosangro.jpg';
+import campofelice from '../assets/maps/campofelice.jpg';
+import ovindoli from '../assets/maps/ovindoli.jpg';
 import type { AreaId, Say } from '../content/types';
 
 export const SITUATIONS: Record<AreaId, [Say, Say, Say]> = {
@@ -17,8 +24,8 @@ export const SITUATIONS: Record<AreaId, [Say, Say, Say]> = {
 
 export const TIMES = ['10:42', '15:40', '17:05'];
 
-/* immagini prese dall'app: chi non ce l'ha ancora non mostra la sezione «La mappa» */
-export const MAPS: Partial<Record<AreaId, ImageMetadata>> = { superski };
+/* immagini prese dall'app (A70, 21-12; solo mappa, senza interfaccia né posizione, ritagliate 2:1): chi non ce l'ha non mostra la sezione «La mappa» */
+export const MAPS: Partial<Record<AreaId, ImageMetadata>> = { superski, skirama, vialattea, monterosa, livigno, altosangro, campofelice, ovindoli };
 /* la traccia che si disegna sull'anteprima (RouteLine): nelle coordinate dell'immagine (920×460), ricavata dal giro «Sellaronda in senso antiorario»
    mostrato dall'app nello stesso scatto (la riga azzurra, 21-12). Va rifatta per ogni immagine nuova. */
 export const MAP_ROUTES: Partial<Record<AreaId, string>> = {
