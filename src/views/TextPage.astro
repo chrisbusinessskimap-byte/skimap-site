@@ -65,6 +65,7 @@ const vars = { privacy: path(lang, 'privacy'), delete: path(lang, 'delete') };
     <div class="wrap">
       <div class="col prose ts-testo-corpo credits">
         <section><h2 class="ts-display-s">{c.sources.osmTitle}</h2><p>{c.sources.osm}</p></section>
+        <section><h2 class="ts-display-s">{c.sources.reliefTitle}</h2><p set:html={c.sources.relief} /><p class="todo ts-credito">{c.sources.todo}</p></section>
         <section><h2 class="ts-display-s">{c.sources.photosTitle}</h2><p>{c.sources.photos}</p></section>
         <section>
           <h2 class="ts-display-s">{c.sources.fontsTitle}</h2>
@@ -72,6 +73,7 @@ const vars = { privacy: path(lang, 'privacy'), delete: path(lang, 'delete') };
           <ul>
             <li><a href="/fonts/LICENSE-Bricolage-Grotesque.txt">Bricolage Grotesque</a></li>
             <li><a href="/fonts/LICENSE-Hanken-Grotesk.txt">Hanken Grotesk</a></li>
+            <li><a href="/fonts/LICENSE-IBM-Plex-Mono.txt">IBM Plex Mono</a></li>
           </ul>
         </section>
         <section><h2 class="ts-display-s">{c.sources.mapTitle}</h2><p set:html={c.sources.map} /></section>
@@ -97,6 +99,7 @@ const vars = { privacy: path(lang, 'privacy'), delete: path(lang, 'delete') };
   .first { font-weight: 700; }
   .write { margin-top: 2em; }
   .credits { display: grid; gap: 40px; }
+  .todo { color: var(--color-warn-strong); margin-top: 10px; font-size: 14px; }
   .credits ul { margin-top: 8px; display: grid; gap: 6px; }
   .credits a { color: var(--color-route); }
   details { border-top: 1px solid var(--color-line); padding-block: 4px; }

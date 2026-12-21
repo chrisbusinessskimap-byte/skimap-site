@@ -8,6 +8,7 @@ import PhotoCredit from '../components/PhotoCredit.astro';
 import Button from '../components/Button.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import Closing from '../components/Closing.astro';
+import AreaNote from '../components/AreaNote.astro';
 import JsonLd from '../components/JsonLd.astro';
 import StickyBar from '../components/StickyBar.astro';
 import Crinale from '../assets/icons/crinale.svg';
@@ -115,6 +116,7 @@ const ld = [
   </section>
 
   <Closing lang={lang} lines={c.home.h1} campaign={`localita-${place.id}-fondo`} back={self} />
+  <AreaNote lang={lang} />
   {STORES.live && STORES.appStoreId && <StickyBar title={fill(a.sticky.title, { name: x.h1 })} note={a.sticky.note} cta={a.sticky.cta} href={download} />}
 </Layout>
 

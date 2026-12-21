@@ -6,8 +6,12 @@
 @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-display: swap; font-weight: 500; src: url(/fonts/hanken-grotesk-latin-500-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-display: swap; font-weight: 700; src: url(/fonts/hanken-grotesk-latin-700-normal.woff2) format('woff2'); }
 
+/* il monospazio del Figma (piede, etichette delle colonne): solo 400 e 500 */
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-display: swap; font-weight: 400; src: url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-display: swap; font-weight: 500; src: url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2'); }
+
 /* colori che non sono variabili del Figma: la scocca del telefono, il nero dei distintivi degli store, il suggerimento nei campi su fondo chiaro */
-:root { --device: #0d0f17; --badge-black: #000; --field-ph: #55647e; }
+:root { --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; --device: #0d0f17; --badge-black: #000; --field-ph: #55647e; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 96px; }

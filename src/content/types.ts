@@ -26,7 +26,11 @@ export interface Content {
     storeOn: string; tested: string; screenCaption: string;
     screenAlt: Record<Screen, string>; photoAlt: Record<PhotoKey, string>;
     wait: { label: string; ph: string; send: string; note: string; privacy: string; ok: string; invalid: string; fail: string };
-    footer: { privacy: string; deleteAccount: string; sources: string; languages: string; copyright: string; operators: string };
+    footer: {
+      product: string; areas: string; app: string; legal: string;
+      privacy: string; deleteAccount: string; sources: string; languages: string;
+      notAffiliated: string; credits: string; reliefCredit: string; copyright: string; legalNote: string;
+    };
     breadcrumbHome: string; seeAll: string; photoBy: string; photoCrop: string;
   };
   chooser: { title: string; description: string; h1: string; pick: string };
@@ -97,8 +101,8 @@ export interface Content {
   help: { meta: Meta; eyebrow: string; h1: string; lede: string; items: { q: string; a: string }[] };
   sources: {
     meta: Meta; eyebrow: string; h1: string; lede: string;
-    osmTitle: string; osm: string;
-    fontsTitle: string; fonts: string; photosTitle: string; photos: string; mapTitle: string; map: string; appTitle: string; app: string;
+    osmTitle: string; osm: string; reliefTitle: string; relief: string;
+    fontsTitle: string; fonts: string; photosTitle: string; photos: string; mapTitle: string; map: string; appTitle: string; app: string; todo: string;
   };
   territory: {
     meta: Meta; eyebrow: string; h1: string; lede: string; cta: string;

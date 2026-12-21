@@ -16,6 +16,7 @@ import StickyBar from '../components/StickyBar.astro';
 import RouteLine from '../components/RouteLine.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import Closing from '../components/Closing.astro';
+import AreaNote from '../components/AreaNote.astro';
 import Crinale from '../assets/icons/crinale.svg';
 import CarIcon from '../assets/icons/auto.svg';
 import TrainIcon from '../assets/icons/treno.svg';
@@ -202,6 +203,7 @@ const ld = [
   </section>
 
   <Closing lang={lang} lines={c.home.h1} campaign={`comprensorio-${area.id}-fondo`} back={areaPath(lang, slug)} />
+  <AreaNote lang={lang} />
 
   {sticky && <StickyBar title={fill(a.sticky.title, vars)} note={a.sticky.note} cta={a.sticky.cta} href={download} />}
 </Layout>
