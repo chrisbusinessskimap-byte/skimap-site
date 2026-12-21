@@ -107,7 +107,13 @@ export interface Content {
       sellaCard: string;
     };
   };
-  about: { meta: Meta; eyebrow: string; h1: string; paras: string[]; photoAlt: string; write: string };
+  /* «Chi siamo» dal Figma 30:1433 / 30:1564 (testi di Christian, 21-12): testata con la foto, «Come la costruiamo», «Chi c'è dietro» */
+  about: {
+    meta: Meta; eyebrow: string; h1: [string, string]; lede: string; write: string;
+    methodEyebrow: string; methodH: string; method: { title: string; text: string }[];
+    whoEyebrow: string; whoH: string; who: string[]; whoStrong: string;
+    name: string; role: string; note: string; btn: string; photoAlt: string;
+  };
   help: { meta: Meta; eyebrow: string; h1: string; lede: string; items: { q: string; a: string }[] };
   sources: {
     meta: Meta; eyebrow: string; h1: string; lede: string;

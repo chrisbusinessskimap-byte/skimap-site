@@ -323,14 +323,21 @@ const en: Content = {
   },
   about: {
     meta: { title: 'About · Ski Maps', description: 'Who is behind Ski Maps: Christian, 22, from Rome. A background in energy engineering, now a master’s in Strategic Management at LUISS Guido Carli.' },
-    eyebrow: 'About', h1: 'Behind Ski Maps.',
-    paras: [
-      'Ski Maps is the project of <strong>Christian</strong>, 22, from Rome.',
-      'He comes from energy engineering and is now studying for a master’s in Strategic Management at LUISS Guido Carli: technical skills and product vision, put to work for skiers.',
-      'He is building it with one clear goal: to give every skier a navigator that takes them where they want to go, piste by piste and lift by lift, wherever they ski.',
-      'It starts with the eight launch ski areas. The finish line is every piste in the world.',
+    eyebrow: 'About', h1: ['Ski without getting lost.', 'And without missing the last lift.'], lede: 'Ski Maps is the navigator for the pistes: it takes you where you want to go, piste by piste and lift by lift. And where lift times are published, it tells you whether you will make it back in time.', write: 'Write to Christian',
+    methodEyebrow: 'Our method', methodH: 'How we build it.',
+    method: [
+      { title: 'Tested on the pistes', text: 'We test it with ski instructors, on the pistes where they teach. What doesn’t work in the field, we fix.' },
+      { title: 'Your location stays yours', text: 'Your location stays on the phone. It leaves only if you choose to share it, and you can change your mind whenever you like.' },
+      { title: 'Open maps, completed by hand', text: 'We start from OpenStreetMap data and complete it with connections, shuttles and timetables, ski area by ski area.' },
     ],
-    photoAlt: 'Photo of Christian, who is building Ski Maps', write: 'Want to write to him?',
+    whoEyebrow: 'Who is behind it', whoH: 'Christian’s project.',
+    who: [
+      'Behind Ski Maps is Christian: 22 years old, from Rome. He comes from energy engineering and is now studying for a master’s in Strategic Management at LUISS Guido Carli. An engineer’s method, the eye of someone who builds products.',
+      'Ski Maps starts from a simple idea: in the mountains nobody should have to wonder where they are going, or whether they will make it back in time. That is why the map doesn’t just show you the pistes: it guides you, piste by piste, to where you want to go.',
+    ],
+    whoStrong: 'Today there are eight ski areas, from the Dolomites to the Apennines. Tomorrow, the pistes of the whole world.',
+    name: 'Christian Daniele', role: 'Founder · Rome', note: 'A mistake on the map, an idea, a proposal? Write to him: he answers himself.', btn: 'Write to him',
+    photoAlt: 'Photo of Christian, who is building Ski Maps',
   },
   help: {
     meta: { title: 'Help · Ski Maps', description: 'Ski Maps FAQ: launch, iPhone, using it without a signal, voice guidance, closed lifts, levels, languages and your location.' },

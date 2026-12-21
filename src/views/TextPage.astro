@@ -2,6 +2,9 @@
 /* Pagine di testo chiare: chi siamo, aiuto, fonti e licenze (senza frame nel Figma: composte dai componenti v2, da guardare in anteprima).
    «Chi siamo» e le domande vengono dai testi di `main` (A5). La foto di Christian (baita, ritaglio 5:4, Figma 253:9869) è fatta da `scripts/photo-christian.mjs`: senza dati nascosti, AVIF e WebP a tre larghezze. */
 import Layout from '../layouts/Layout.astro';
+import PhotoBg from '../components/PhotoBg.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
+import Button from '../components/Button.astro';
 import { t, fill } from '../content';
 import { path } from '../i18n/routes';
 import { MAIL, type Lang } from '../i18n/langs';
@@ -10,26 +13,72 @@ interface Props { lang: Lang; page: 'about' | 'help' | 'sources' }
 const { lang, page } = Astro.props;
 const c = t(lang);
 const vars = { privacy: path(lang, 'privacy'), delete: path(lang, 'delete') };
+const mailto = `mailto:${MAIL}?subject=Ski%20Maps`;
+/* le tre icone del Figma (30:1453, 30:1459, 30:1465); la prima e la seconda card portano le frasi registrate in claims.json */
+const ICONS = [
+  '<path d="M6.67 30 15 18.33 21.67 25 33.33 10"/><path d="M25 10h8.33v8.33"/>',
+  '<rect x="6.67" y="6.67" width="26.67" height="26.67" rx="5"/><path d="M13.33 15h13.34M13.33 21.67h13.34M13.33 28.33H20"/>',
+  '<circle cx="20" cy="20" r="13.33"/><path d="M20 11.67V20l5 3.33"/>',
+];
+const CLAIMS = ['provata-maestri', 'posizione-sul-telefono', undefined];
 ---
 {page === 'about' && (
   <Layout lang={lang} page="about" title={c.about.meta.title} description={c.about.meta.description}>
-    <div class="page-top" data-theme="notte">
-      <div class="wrap page-head">
-        <p class="eyebrow ts-etichetta">{c.about.eyebrow}</p>
-        <h1 class="ts-display-l">{c.about.h1}</h1>
+    <section class="hero" data-theme="notte" aria-labelledby="h-about">
+      <PhotoBg lang={lang} photo="seceda" priority />
+      <div class="veil" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="copy">
+          <p class="kicker ts-etichetta">{c.about.eyebrow}</p>
+          <h1 id="h-about" class="ts-display-xl ab"><span>{c.about.h1[0]}</span> <span>{c.about.h1[1]}</span></h1>
+          <p class="ts-testo-lead lede">{c.about.lede}</p>
+          <Button href={mailto} arrow>{c.about.write}</Button>
+          <PhotoCredit lang={lang} photos={[{ photo: 'seceda' }]} />
+        </div>
       </div>
-    </div>
-    <div class="wrap about">
-      <div class="col prose ts-testo-lead">
-        {c.about.paras.map((p, i) => <p class={i === 0 ? 'first' : ''} set:html={p} />)}
-        <p class="write">{c.about.write} <a href={`mailto:${MAIL}?subject=Ski%20Maps`}>{MAIL}</a></p>
+    </section>
+
+    <section class="sect method cv" aria-labelledby="h-method">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow ts-etichetta">{c.about.methodEyebrow}</p>
+          <h2 id="h-method" class="ts-display-l">{c.about.methodH}</h2>
+        </div>
+        <ul class="cards">
+          {c.about.method.map((m, i) => (
+            <li class="mcard">
+              <svg class="mico" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={ICONS[i]} />
+              <h3 class="ts-display-s">{m.title}</h3>
+              <p class="ts-testo-corpo" data-claim={CLAIMS[i]}>{m.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
-      <picture class="photo">
-        <source type="image/avif" srcset="/team/christian-480.avif 480w, /team/christian-720.avif 720w, /team/christian-960.avif 960w" sizes="(min-width: 1024px) 480px, 100vw" />
-        <source type="image/webp" srcset="/team/christian-480.webp 480w, /team/christian-720.webp 720w, /team/christian-960.webp 960w" sizes="(min-width: 1024px) 480px, 100vw" />
-        <img src="/team/christian-720.webp" width="960" height="768" alt={c.about.photoAlt} decoding="async" />
-      </picture>
-    </div>
+    </section>
+
+    <section class="sect who cv" data-theme="notte" aria-labelledby="h-who">
+      <div class="wrap who-grid">
+        <div class="who-text">
+          <p class="eyebrow ts-etichetta">{c.about.whoEyebrow}</p>
+          <h2 id="h-who" class="ts-display-l">{c.about.whoH}</h2>
+          {c.about.who.map((p) => <p class="ts-testo-lead">{p}</p>)}
+          <p class="strong">{c.about.whoStrong}</p>
+        </div>
+        <div class="who-card">
+          <picture class="photo">
+            <source type="image/avif" srcset="/team/christian-480.avif 480w, /team/christian-720.avif 720w, /team/christian-960.avif 960w" sizes="(min-width: 1024px) 560px, 100vw" />
+            <source type="image/webp" srcset="/team/christian-480.webp 480w, /team/christian-720.webp 720w, /team/christian-960.webp 960w" sizes="(min-width: 1024px) 560px, 100vw" />
+            <img src="/team/christian-720.webp" width="960" height="768" alt={c.about.photoAlt} loading="lazy" decoding="async" />
+          </picture>
+          <div class="name">
+            <p class="ts-display-m nm">{c.about.name}</p>
+            <p class="ts-etichetta role">{c.about.role}</p>
+          </div>
+          <p class="note">{c.about.note}<br /><a href={mailto}>{MAIL}</a></p>
+          <Button href={mailto} dark arrow>{c.about.btn}</Button>
+        </div>
+      </div>
+    </section>
   </Layout>
 )}
 {page === 'help' && (
@@ -85,15 +134,53 @@ const vars = { privacy: path(lang, 'privacy'), delete: path(lang, 'delete') };
 
 <style>
   .col { max-width: 760px; padding-bottom: 120px; }
-  /* chi siamo: testo a sinistra e foto 5:4 a destra (Figma 253:9869); sul telefono la foto sta sopra il testo */
-  .about { display: grid; gap: 40px; align-items: start; }
-  .about .col { max-width: none; padding-bottom: 0; }
-  .photo { order: -1; }
-  .photo img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 20px; }
-  @media (min-width: 1024px) {
-    .about { grid-template-columns: minmax(0, 640px) 480px; gap: 80px; justify-content: start; }
-    .about .col { padding-bottom: 120px; }
-    .photo { order: 0; padding-bottom: 0; }
+  /* chi siamo (Figma 30:1433 computer, 30:1564 telefono): testata con la foto, «Come la costruiamo», «Chi c'è dietro» */
+  .hero { position: relative; overflow: hidden; background: var(--brand-abisso); color: var(--color-ink); isolation: isolate; }
+  .hero :global(.photobg img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(11 20 48 / 0.93) 0%, rgb(11 20 48 / 0.55) 70%, rgb(11 20 48 / 0.35) 100%); }
+  .hero-grid { padding-top: 200px; padding-bottom: 72px; min-height: 720px; box-sizing: border-box; display: grid; align-items: start; }
+  .copy { display: grid; gap: 22px; justify-items: start; max-width: 1120px; }
+  .kicker { color: var(--brand-ghiaccio); }
+  .ab { font-size: 64px; line-height: 0.92; letter-spacing: -0.03em; }
+  .ab span { display: block; }
+  .lede { max-width: 620px; }
+  .copy :global(.credit) { color: var(--color-ink-2); margin-top: 8px; }
+  .method { background: var(--brand-neve); color: var(--brand-abisso); padding-block: 120px; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .mcard { display: grid; gap: 16px; align-content: start; padding: 36px; border-radius: 28px; background: var(--color-snow); }
+  .mico { color: #1f74c9; }
+  .mcard p { color: #5a6785; }
+  .who { padding-block: 120px; }
+  .who-grid { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 80px; align-items: start; }
+  .who-text { display: grid; gap: 18px; }
+  .who-text .eyebrow { color: var(--brand-ghiaccio); }
+  .who-text h2 { margin-bottom: 6px; }
+  .strong { font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.5; }
+  .who-card { display: grid; gap: 24px; padding: 40px; border-radius: 28px; background: var(--brand-neve); color: var(--brand-abisso); }
+  .photo img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: 50% 18%; border-radius: 16px; }
+  .name { display: grid; gap: 4px; }
+  .nm { font-size: 24px; line-height: 1; letter-spacing: -0.02em; }
+  .role { color: #1f74c9; }
+  .note { color: #5a6785; font-weight: 500; line-height: 1.4; }
+  .note a { color: #1f74c9; }
+  .who-card :global(.btn) { justify-self: start; }
+  @media (max-width: 1023px) {
+    .hero-grid { padding-top: 112px; padding-bottom: 48px; min-height: 0; }
+    .veil { background: linear-gradient(180deg, rgb(11 20 48 / 0.92), rgb(11 20 48 / 0.55)); }
+    .ab { font-size: 52px; }
+    .method, .who { padding-block: 72px; }
+    .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .who-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  @media (max-width: 640px) {
+    .ab { font-size: 40px; line-height: 1; }
+    .lede { font-size: 17px; line-height: 1.55; }
+    .copy > :global(.btn) { justify-self: start; }
+    .method, .who { padding-block: 56px; }
+    .mcard { padding: 24px; }
+    .who-card { padding: 20px; }
+    .photo img { height: 240px; }
+    .strong { font-size: 20px; }
   }
   .prose :global(p) { max-width: 62ch; }
   .first { font-weight: 700; }

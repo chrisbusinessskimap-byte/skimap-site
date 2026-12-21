@@ -325,14 +325,21 @@ const it: Content = {
   },
   about: {
     meta: { title: 'Chi siamo · Ski Maps', description: 'Chi c’è dietro Ski Maps: Christian, 22 anni, di Roma. Ingegneria energetica alle spalle, oggi la laurea magistrale in Strategic Management alla LUISS Guido Carli.' },
-    eyebrow: 'Chi siamo', h1: 'Dietro Ski Maps.',
-    paras: [
-      'Ski Maps è il progetto di <strong>Christian</strong>, 22 anni, di Roma.',
-      'Viene dall’ingegneria energetica e oggi frequenta la laurea magistrale in Strategic Management alla LUISS Guido Carli: competenze tecniche e visione di prodotto, messe al servizio di chi scia.',
-      'Lo sviluppa con un obiettivo chiaro: dare a chi scia un navigatore che lo porti dove vuole arrivare, pista dopo pista e impianto dopo impianto, ovunque si trovi.',
-      'Si parte dagli otto comprensori del lancio. Il traguardo sono le piste di tutto il mondo.',
+    eyebrow: 'Chi siamo', h1: ['Sciare senza perdersi.', 'E senza perdere l’ultimo impianto.'], lede: 'Ski Maps è il navigatore delle piste: ti porta dove vuoi arrivare, pista dopo pista e impianto dopo impianto. E dove gli orari sono annunciati, ti dice se fai in tempo a rientrare.', write: 'Scrivi a Christian',
+    methodEyebrow: 'Il nostro metodo', methodH: 'Come la costruiamo.',
+    method: [
+      { title: 'Provata in pista', text: 'La proviamo con i maestri di sci, sulle piste dove insegnano. Quello che non funziona sul campo, lo correggiamo.' },
+      { title: 'La tua posizione resta tua', text: 'La posizione resta sul telefono. Parte solo se scegli tu di condividerla, e puoi cambiare idea quando vuoi.' },
+      { title: 'Mappe aperte, completate a mano', text: 'Partiamo dai dati di OpenStreetMap e li completiamo con collegamenti, navette e orari, comprensorio per comprensorio.' },
     ],
-    photoAlt: 'Foto di Christian, che sviluppa Ski Maps', write: 'Vuoi scrivergli?',
+    whoEyebrow: 'Chi c’è dietro', whoH: 'Il progetto di Christian.',
+    who: [
+      'Dietro Ski Maps c’è Christian: 22 anni, romano. Viene dall’ingegneria energetica e oggi frequenta la magistrale in Strategic Management alla LUISS Guido Carli. Il metodo dell’ingegnere, lo sguardo di chi costruisce prodotti.',
+      'Ski Maps nasce da un’idea semplice: in montagna nessuno dovrebbe chiedersi dove sta andando, o se farà in tempo a tornare. Per questo la mappa non si limita a mostrarti le piste: ti accompagna, pista dopo pista, fino a dove vuoi arrivare.',
+    ],
+    whoStrong: 'Oggi sono otto comprensori, dalle Dolomiti all’Appennino. Domani, le piste di tutto il mondo.',
+    name: 'Christian Daniele', role: 'Fondatore · Roma', note: 'Un errore sulla mappa, un’idea, una proposta? Scrivigli: risponde lui.', btn: 'Scrivigli',
+    photoAlt: 'Foto di Christian, che sviluppa Ski Maps',
   },
   help: {
     meta: { title: 'Aiuto · Ski Maps', description: 'Domande frequenti su Ski Maps: quando esce, iPhone, uso senza rete, guida vocale, impianti chiusi, livelli, lingue e posizione.' },
