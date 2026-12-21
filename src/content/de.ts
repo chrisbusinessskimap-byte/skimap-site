@@ -14,7 +14,7 @@ const de: Content = {
     screenCaption: 'Beispiel-Bildschirm: Zeiten und Wartezeiten sind keine Live-Daten.',
     screenAlt: { esplora: 'Beispiel: die Karte mit den Pisten und Liften von Dolomiti Superski', percorso: 'Beispiel: eine Route mit Zeiten je Niveau und dem Hinweis zur letzten Liftfahrt', guida: 'Beispiel: die Führung auf der Piste, mit nächster Abzweigung und Ankunftszeit' },
     photoAlt: { seceda: 'Präparierte Piste an der Seceda in Gröden, mit dem Langkofel im Hintergrund', skirama: 'Madonna di Campiglio im Schnee, mit Bergen im Hintergrund', vialattea: 'Tiefe Wolken über dem Tal, von den Pisten in Sestriere aus', monterosa: 'Verschneite Gipfel über einem Wolkenmeer', livigno: 'Livigno in der Dämmerung, mit den Pisten über dem Ort', altosangro: 'Das verschneite Roccaraso unter klarem Himmel', campofelice: 'Pisten und Skifahrer im Becken von Campo Felice', ovindoli: 'Skifahrer auf einer Piste in Ovindoli, unter einem Felsgrat' },
-    wait: { label: 'Deine E-Mail', ph: 'deine@email.de', send: 'Benachrichtigen', note: '<span data-claim="avvisami-una-volta">Wir schreiben dir einmal, wenn es auf Google Play erscheint. Kein Newsletter.</span> iPhone folgt später.', privacy: 'Datenschutzerklärung', ok: 'Erledigt. Wir schreiben dir, sobald Ski Maps auf Google Play ist.', invalid: 'Bitte gib eine gültige E-Mail-Adresse ein.', fail: 'Die Anmeldung hat nicht geklappt. Schreib an' },
+    wait: { label: 'Deine E-Mail', ph: 'deine@email.de', send: 'Benachrichtigen', note: '<span data-claim="avvisami-una-volta">Wir schreiben dir einmal, wenn es auf Google Play erscheint. Kein Newsletter.</span>', privacy: 'Datenschutzerklärung', ok: 'Erledigt. Wir schreiben dir, sobald Ski Maps auf Google Play ist.', invalid: 'Bitte gib eine gültige E-Mail-Adresse ein.', fail: 'Die Anmeldung hat nicht geklappt. Schreib an' },
     footer: {
       product: 'Produkt', areas: 'Skigebiete', app: 'Ski Maps', legal: 'Rechtliches',
       privacy: 'Datenschutz', deleteAccount: 'Konto löschen', sources: 'Quellen und Lizenzen', languages: 'Sprachen',
@@ -345,8 +345,8 @@ const de: Content = {
     meta: { title: 'Hilfe · Ski Maps', description: 'Häufige Fragen zu Ski Maps: Start, iPhone, Nutzung ohne Netz, Sprachführung, geschlossene Lifte, Niveaus, Sprachen und Standort.' },
     eyebrow: 'Hilfe', h1: 'Fragen und Antworten.', lede: 'Die häufigsten Antworten. Fehlt deine, schreib uns.',
     items: [
-      { q: 'Wann erscheint sie?', a: '<span data-claim="store-in-arrivo">Sie kommt bald bei Google Play.</span> Der Knopf „App laden“ führt dich zum Eintrag, sobald er online ist.' },
-      { q: 'Gibt es sie auch für das iPhone?', a: '<span data-claim="store-in-arrivo">Die iPhone-Version folgt später.</span>' },
+      { q: 'Wann erscheint sie?', a: '<span data-claim="store-in-arrivo">Auf dem iPhone ist sie schon im App Store. Auf Android kommt sie bald bei Google Play.</span> Der Knopf „App laden“ führt dich zur passenden Seite.' },
+      { q: 'Gibt es sie auch für das iPhone?', a: '<span data-claim="store-in-arrivo">Ja, sie ist schon im App Store.</span>' },
       { q: 'Wo funktioniert sie?', a: '<span data-claim="otto-comprensori">Zum Start in acht Skigebieten: Dolomiti Superski, Vialattea, Skirama, Monterosa Ski, Livigno, Alto Sangro, Campo Felice und Ovindoli.</span>' },
       { q: 'Funktioniert sie ohne Netz?', a: '<span data-claim="offline-percorso">Die aktive Route bleibt auf dem Telefon und funktioniert auch ohne Netz.</span>' },
       { q: 'Muss ich beim Skifahren aufs Telefon schauen?', a: '<span data-claim="voce-a-voce">Nein: Die Ansagen kommen per Stimme.</span> <span data-claim="tasca-android">Auf Android läuft die Navigation weiter, wenn das Telefon in der Tasche steckt.</span>' },
@@ -391,7 +391,7 @@ const de: Content = {
     title: 'Ski Maps laden', h1: 'Ski Maps laden', lede: 'Die App zum Skifahren, Piste für Piste.',
     android: 'Auf Android sind wir noch im geschlossenen Test.',
     openApp: 'In der App öffnen', openAppNote: 'Öffnet die App und startet den Download von {name}. Er nutzt dein Datenvolumen: besser im WLAN.',
-    needApp: 'Öffnet sie sich nicht, brauchst du die aktualisierte App: Installiere oder aktualisiere sie bei Google Play und versuche es erneut.', back: 'Zurück zur Website', qr: 'Vom Computer: Scanne den Code mit dem Telefon.',
+    needApp: 'Öffnet sie sich nicht, brauchst du die aktualisierte App: Installiere oder aktualisiere sie im App Store und versuche es erneut.', back: 'Zurück zur Website', qr: 'Vom Computer: Scanne den Code mit dem Telefon.',
   },
   notFound: { title: 'Seite nicht gefunden · Ski Maps', h1: 'Diese Seite gibt es nicht.', text: 'Vielleicht hat sich die Adresse geändert. Geh zurück zur Startseite oder wähle ein Skigebiet.', back: 'Startseite' },
 };

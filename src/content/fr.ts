@@ -14,7 +14,7 @@ const fr: Content = {
     screenCaption: 'Écran d’exemple : les horaires et les temps ne sont pas des données en direct.',
     screenAlt: { esplora: 'Exemple : la carte avec les pistes et les remontées du Dolomiti Superski', percorso: 'Exemple : un itinéraire avec les temps par niveau et l’alerte sur la dernière montée', guida: 'Exemple : le guidage sur les pistes, avec le prochain virage et l’heure d’arrivée' },
     photoAlt: { seceda: 'Piste damée au Seceda, dans le Val Gardena, avec le Sassolungo en arrière-plan', skirama: 'Madonna di Campiglio sous la neige, avec les montagnes en arrière-plan', vialattea: 'Nuages bas sur la vallée, vus des pistes de Sestriere', monterosa: 'Sommets enneigés au-dessus d’une mer de nuages', livigno: 'Livigno à la tombée du jour, avec les pistes au-dessus du village', altosangro: 'Roccaraso enneigée sous un ciel clair', campofelice: 'Pistes et skieurs dans la cuvette de Campo Felice', ovindoli: 'Des skieurs sur une piste d’Ovindoli, sous une crête rocheuse' },
-    wait: { label: 'Votre e-mail', ph: 'votre@email.fr', send: 'Me prévenir', note: '<span data-claim="avvisami-una-volta">Nous vous écrivons une seule fois, à la sortie sur Google Play. Pas de newsletter.</span> L’iPhone viendra après.', privacy: 'Politique de confidentialité', ok: 'C’est fait. Nous vous écrirons quand Ski Maps sera sur Google Play.', invalid: 'Saisissez une adresse e-mail valide.', fail: 'Nous n’avons pas pu enregistrer votre inscription. Écrivez à' },
+    wait: { label: 'Votre e-mail', ph: 'votre@email.fr', send: 'Me prévenir', note: '<span data-claim="avvisami-una-volta">Nous vous écrivons une seule fois, à la sortie sur Google Play. Pas de newsletter.</span>', privacy: 'Politique de confidentialité', ok: 'C’est fait. Nous vous écrirons quand Ski Maps sera sur Google Play.', invalid: 'Saisissez une adresse e-mail valide.', fail: 'Nous n’avons pas pu enregistrer votre inscription. Écrivez à' },
     footer: {
       product: 'Produit', areas: 'Domaines', app: 'Ski Maps', legal: 'Mentions légales',
       privacy: 'Confidentialité', deleteAccount: 'Supprimer le compte', sources: 'Sources et licences', languages: 'Langues',
@@ -345,8 +345,8 @@ const fr: Content = {
     meta: { title: 'Aide · Ski Maps', description: 'Questions fréquentes sur Ski Maps : sortie, iPhone, usage sans réseau, guidage vocal, remontées fermées, niveaux, langues et position.' },
     eyebrow: 'Aide', h1: 'Questions et réponses.', lede: 'Les réponses les plus fréquentes. Si la vôtre manque, écrivez-nous.',
     items: [
-      { q: 'Quand sort-elle ?', a: '<span data-claim="store-in-arrivo">Elle arrive bientôt sur Google Play.</span> Le bouton « Télécharger l’appli » vous mène à la fiche dès qu’elle est en ligne.' },
-      { q: 'Existe-t-elle aussi pour iPhone ?', a: '<span data-claim="store-in-arrivo">La version pour iPhone viendra plus tard.</span>' },
+      { q: 'Quand sort-elle ?', a: '<span data-claim="store-in-arrivo">Sur iPhone, elle est déjà sur l’App Store. Sur Android, elle arrive bientôt sur Google Play.</span> Le bouton « Télécharger l’appli » vous mène à la bonne page.' },
+      { q: 'Existe-t-elle aussi pour iPhone ?', a: '<span data-claim="store-in-arrivo">Oui, elle est déjà sur l’App Store.</span>' },
       { q: 'Où fonctionne-t-elle ?', a: '<span data-claim="otto-comprensori">Au lancement dans huit domaines : Dolomiti Superski, Vialattea, Skirama, Monterosa Ski, Livigno, Alto Sangro, Campo Felice et Ovindoli.</span>' },
       { q: 'Fonctionne-t-elle sans réseau ?', a: '<span data-claim="offline-percorso">L’itinéraire actif reste sur le téléphone et fonctionne même sans réseau.</span>' },
       { q: 'Dois-je regarder mon téléphone en skiant ?', a: '<span data-claim="voce-a-voce">Non : les indications sont données à la voix.</span> <span data-claim="tasca-android">Sur Android, la navigation continue avec le téléphone dans la poche.</span>' },
@@ -391,7 +391,7 @@ const fr: Content = {
     title: 'Télécharger Ski Maps', h1: 'Télécharger Ski Maps', lede: 'L’appli pour skier piste après piste.',
     android: 'Sur Android, nous sommes encore en test fermé.',
     openApp: 'Ouvrir dans l’appli', openAppNote: 'Ouvre l’appli et lance le téléchargement de {name}. Il utilise vos données : mieux en Wi-Fi.',
-    needApp: 'Si elle ne s’ouvre pas, il faut l’appli à jour : installez-la ou mettez-la à jour depuis Google Play et réessayez.', back: 'Retour au site', qr: 'Depuis un ordinateur : scannez le code avec votre téléphone.',
+    needApp: 'Si elle ne s’ouvre pas, il faut l’appli à jour : installez-la ou mettez-la à jour depuis l’App Store et réessayez.', back: 'Retour au site', qr: 'Depuis un ordinateur : scannez le code avec votre téléphone.',
   },
   notFound: { title: 'Page introuvable · Ski Maps', h1: 'Cette page n’existe pas.', text: 'L’adresse a peut-être changé. Retournez à l’accueil ou choisissez un domaine.', back: 'Accueil' },
 };

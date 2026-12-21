@@ -19,7 +19,7 @@
     "diagnostica-consenso": { "state": "vera", "contract": "§1 Home riga 31", "note": "La diagnostica parte solo con il consenso." },
     "account-facoltativo": { "state": "parziale", "contract": "§1 Home riga 32", "note": "Forma: «Funziona senza registrarti: l'account è facoltativo.»" },
     "cancellare-dati": { "state": "vera", "contract": "§1 Home riga 33", "note": "Si cancellano dal telefono con un tocco e dal server su richiesta o alla scadenza." },
-    "store-in-arrivo": { "state": "vera", "contract": "§1 Home riga 34", "note": "È un annuncio, non una funzione: il pulsante dice «in arrivo» finché Play non ha dato la produzione." },
+    "store-in-arrivo": { "state": "vera", "contract": "§1 Home riga 34", "note": "È un annuncio, non una funzione: il pulsante dice «in arrivo» finché Play non ha dato la produzione. 21-12: l'app è pubblica sull'App Store (id 6843389101); la frase dice «già sull'App Store» per iPhone e «in arrivo» per Android, il resto invariato." },
     "otto-comprensori": { "state": "vera", "contract": "§1 Aree riga 39", "note": "Otto comprensori al lancio." },
     "bus-treni": { "state": "vera", "contract": "§1 Aree riga 40", "note": "Bus e treni fra le valli, nello stesso percorso, dove sono scritti." },
     "numeri-calcolati": { "state": "vera", "contract": "§1 Aree riga 41", "note": "Numeri calcolati sulla mappa di Ski Maps, possono differire da quelli ufficiali." },
