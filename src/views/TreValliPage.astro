@@ -2,7 +2,7 @@
 /* Il giro «Tre valli sci ai piedi» (Figma 26:521 computer, 26:652 telefono): testa con la foto di Monterosa, «Tre valli, quattro tappe.»,
    «Per chi è» con le tre ore del giro, «Altri giri», chiusura. Il nome del giro resta in italiano in tutte le lingue (è il nome del gestore);
    la traduzione descrittiva sta tra parentesi sotto il titolo. Distanza e tempo sono quelli del giro nell'app (src/data/tours.json).
-   Il telefono nella testata resta fuori finché Christian non approva la schermata presa dall'A70. */
+   Niente telefono nella testata (Christian, 21-12): c'è la sezione «La mappa» come in Sellaronda, con la traccia del giro sulla mappa dell'app (A70). */
 import Layout from '../layouts/Layout.astro';
 import PhotoBg from '../components/PhotoBg.astro';
 import PhotoCredit from '../components/PhotoCredit.astro';
@@ -14,13 +14,15 @@ import TourCard from '../components/TourCard.astro';
 import Closing from '../components/Closing.astro';
 import JsonLd from '../components/JsonLd.astro';
 import StickyBar from '../components/StickyBar.astro';
+import RouteLine from '../components/RouteLine.astro';
+import { Picture } from 'astro:assets';
 import { t, fill } from '../content';
 import { STORES } from '../config';
 import { ORIGIN } from '../i18n/langs';
 import { areaPath, path } from '../i18n/routes';
 import { fmtKm, fmtDuration } from '../data/format';
 import { TOUR_NAMES } from '../data/tours-meta';
-import { TOUR_ROUTES } from '../data/area-guide';
+import { TOUR_ROUTES, TOUR_MAPS, MAP_CREDIT } from '../data/area-guide';
 import tours from '../data/tours.json';
 import type { Lang } from '../i18n/langs';
 
@@ -31,6 +33,7 @@ const a = c.area;
 const x = c.tours.treValli;
 const tour = tours[0];
 const NAME = TOUR_NAMES['tre-valli'];
+const map = TOUR_MAPS['tre-valli'];
 const self = path(lang, 'tours', 'tre-valli');
 const download = '/download/monterosa';
 const times = ['09:00', '13:00', '15:40'];
@@ -85,6 +88,24 @@ const ld = [
       </ol>
       <p class="route">{TOUR_ROUTES[tour.id]}</p>
       <p class="data" data-claim="tempi-stimati">{a.tour.level} · {fmtKm(tour.lengthM, lang)} · {a.tour.estimated} {fmtDuration(tour.timeMin)}</p>
+    </div>
+  </section>
+
+  <section class="sect snow map" id="mappa" aria-labelledby="h-map">
+    <div class="wrap">
+      <div class="head">
+        <div class="sec-head">
+          <p class="eyebrow ts-etichetta">{a.map.eyebrow}</p>
+          <h2 id="h-map" class="ts-display-l">{a.map.h}</h2>
+        </div>
+        <p class="intro">{a.map.single} <span set:html={a.map.note} /></p>
+      </div>
+      <div class="mapbox">
+        <Picture src={map.image} alt={fill(a.map.alt, { name: 'Monterosa Ski' })} formats={['avif']} fallbackFormat="webp" quality={50} widths={[640, 960, 1440, 2000]} sizes="(max-width: 700px) 100vw, 1200px" loading="lazy" decoding="async" pictureAttributes={{ class: 'mapimg' }} />
+        <RouteLine d={map.route} width={map.image.width} height={map.image.height} />
+        <a class="btn btn-primary open" href={download}>{a.map.open}</a>
+      </div>
+      <p class="caption">{MAP_CREDIT}</p>
     </div>
   </section>
 
@@ -149,6 +170,15 @@ const ld = [
   .links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 32px; }
   .links > a { color: var(--brand-ghiaccio); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
 
+  .map { padding-top: 56px; }
+  .head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: end; margin-bottom: 32px; }
+  .head .sec-head { margin-bottom: 0; }
+  .intro { color: var(--color-mute); }
+  .mapbox { position: relative; overflow: hidden; border-radius: 32px; box-shadow: var(--shadow-float); aspect-ratio: 2 / 1; }
+  .mapbox :global(.mapimg img) { width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+  .open { position: absolute; left: 32px; bottom: 32px; }
+  .map .caption { margin-top: 12px; }
+
   .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .grid4 li { min-width: 0; }
 
@@ -156,11 +186,14 @@ const ld = [
     .grid { padding-top: 112px; }
     .four, .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .who, .moments { grid-template-columns: minmax(0, 1fr); }
+    .head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   }
   @media (max-width: 640px) {
     .grid { padding-bottom: 40px; }
     .copy > :global(.btn) { justify-self: stretch; }
     .four, .grid4 { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .card { padding: 24px; }
+    .mapbox { border-radius: 20px; } /* resta 2:1: il giro è largo e su 3:2 perderebbe Champoluc */
+    .open { left: 12px; bottom: 12px; min-height: 40px; padding: 10px 14px; font-size: 13px; }
   }
 </style>
