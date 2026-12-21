@@ -47,6 +47,29 @@ for (const p of all) {
   }
 }
 
+/* ---------- store: App Store sì, Google Play mai come collegamento (su Android l'app è in test chiuso) ---------- */
+const APP_ID = '6843389101';
+for (const p of all) {
+  const noScripts = p.html.replace(/<script[\s\S]*?<\/script>/g, '');
+  for (const t of tags(noScripts, 'a')) if (/play\.google\.com|market:\/\/|intent:\/\//i.test(attrs(t).href || '')) err(`${p.url}: collegamento a Google Play`);
+  if (/play\.google\.com|market:\/\//i.test(p.html)) err(`${p.url}: nel codice compare un indirizzo di Google Play`);
+  if (!p.html.includes(`<meta name="apple-itunes-app" content="app-id=${APP_ID}"`)) err(`${p.url}: manca apple-itunes-app con l'id ${APP_ID}`);
+  /* il badge «Presto su · Google Play» non è un collegamento: niente href, aria-disabled */
+  for (const m of p.html.matchAll(/<(\w+)\b[^>]*data-store="google-play"[^>]*>/g)) {
+    if (m[1] === 'a' || /\shref=/.test(m[0]) || !/aria-disabled="true"/.test(m[0])) err(`${p.url}: il badge Google Play deve essere un elemento non cliccabile con aria-disabled`);
+  }
+  for (const m of p.html.matchAll(/<a\b[^>]*data-store="app-store"[^>]*>/g)) {
+    const href = attrs(m[0]).href || '';
+    if (!new RegExp(`^https://apps\\.apple\\.com/(it|us|de|fr|es)/app/id${APP_ID}$`).test(href)) err(`${p.url}: collegamento App Store inatteso ${href}`);
+  }
+  for (const m of p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    for (const item of [].concat(JSON.parse(m[1]))) if (item['@type'] === 'MobileApplication') {
+      if (item.operatingSystem !== 'iOS') err(`${p.url}: MobileApplication.operatingSystem deve essere "iOS"`);
+      if ('offers' in item) err(`${p.url}: MobileApplication senza offers`);
+    }
+  }
+}
+
 /* ---------- hreflang e parità ---------- */
 const alts = (p) => {
   const m = {};

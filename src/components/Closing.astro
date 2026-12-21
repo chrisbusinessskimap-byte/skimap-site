@@ -4,15 +4,15 @@ import StoreBadges from './StoreBadges.astro';
 import { t } from '../content';
 import type { Lang } from '../i18n/langs';
 
-interface Props { lang: Lang; lines: string[]; campaign: string; back: string }
-const { lang, lines, campaign, back } = Astro.props;
+interface Props { lang: Lang; lines: string[] }
+const { lang, lines } = Astro.props;
 const c = t(lang);
 ---
 <section class="closing cv" data-theme="notte" aria-labelledby="h-closing">
   <div class="wrap">
     <h2 id="h-closing" class="ts-display-xl">{lines.map((l) => <span>{l} </span>)}</h2>
     <p class="tested" set:html={c.ui.tested} />
-    <StoreBadges lang={lang} campaign={campaign} id="avvisami-fondo" back={back} dark center />
+    <StoreBadges lang={lang} id="store-fondo" center />
   </div>
 </section>
 
@@ -21,6 +21,5 @@ const c = t(lang);
   .wrap { display: grid; justify-items: center; gap: 28px; }
   h2 span { display: block; }
   .tested { color: var(--brand-ghiaccio); font-size: 19px; }
-  .wrap > :global(.soon) { max-width: 520px; text-align: left; }
   @media (max-width: 640px) { .closing { padding-block: 72px; } }
 </style>

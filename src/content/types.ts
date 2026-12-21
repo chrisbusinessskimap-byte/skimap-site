@@ -23,7 +23,7 @@ export interface Content {
     skip: string; menu: string; close: string; language: string; homeAria: string; mainNav: string;
     download: string;
     nav: { how: string; areas: string; tours: string; territory: string; about: string; help: string };
-    storeOn: string; tested: string; screenCaption: string;
+    storeOn: string; storeSoon: string; playSoonAlt: string; tested: string; screenCaption: string;
     screenAlt: Record<Screen, string>; photoAlt: Record<PhotoKey, string>;
     wait: { label: string; ph: string; send: string; note: string; privacy: string; ok: string; invalid: string; fail: string };
     footer: {
@@ -124,7 +124,7 @@ export interface Content {
   };
   legal: { privacy: Meta; delete: Meta; other: string };
   download: {
-    title: string; h1: string; lede: string; play: string; soon: string; ios: string; openApp: string; openAppNote: string;
+    title: string; h1: string; lede: string; android: string; openApp: string; openAppNote: string;
     needApp: string; back: string; qr: string;
   };
   notFound: { title: string; h1: string; text: string; back: string };

@@ -1,26 +1,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { STORES, playUrl, appStoreUrl } from '../src/config.ts';
+import { STORES, appStoreUrl } from '../src/config.ts';
 
-test('gli store restano chiusi finché non lo si dice qui', () => {
-  assert.equal(STORES.live, false);
-  assert.equal(STORES.appStoreId, '');
+const LANGS = ['it', 'en', 'de', 'fr', 'es'];
+
+test('l’id dell’App Store è quello dell’app', () => {
+  assert.equal(STORES.appStoreId, '6843389101');
 });
 
-test('il collegamento a Play porta utm_source=sito e la pagina di partenza', () => {
-  const u = new URL(playUrl('home'));
-  assert.equal(u.searchParams.get('id'), 'com.skimap');
-  const ref = new URLSearchParams(u.searchParams.get('referrer'));
-  assert.equal(ref.get('utm_source'), 'sito');
-  assert.equal(ref.get('utm_campaign'), 'home');
+test('c’è un collegamento App Store per ogni lingua, nello store del suo paese (inglese: us)', () => {
+  const store = { it: 'it', en: 'us', de: 'de', fr: 'fr', es: 'es' };
+  for (const l of LANGS) assert.equal(appStoreUrl(l), `https://apps.apple.com/${store[l]}/app/id6843389101`);
 });
 
-test('il collegamento ad App Store porta ct=sito', () => {
-  const u = new URL(appStoreUrl('123456789'));
-  assert.equal(u.pathname, '/app/id123456789');
-  assert.equal(u.searchParams.get('ct'), 'sito');
+test('i collegamenti sono puliti: niente ct né altri parametri (il provider id non è configurato)', () => {
+  for (const l of LANGS) assert.equal(new URL(appStoreUrl(l)).search, '');
 });
 
-test('senza id non esiste un collegamento ad App Store', () => {
-  assert.equal(appStoreUrl(''), null);
+test('non esiste alcun collegamento a Google Play', () => {
+  assert.equal(JSON.stringify(STORES).includes('play.google'), false);
+  assert.equal('playId' in STORES, false);
 });

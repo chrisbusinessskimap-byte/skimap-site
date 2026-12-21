@@ -1,6 +1,6 @@
 ---
-/* La barra di download fissa su telefono (Figma 3:2, versione telefono): «Mappa di {nome} · Su iPhone e Android · Scarica».
-   Si mostra solo con gli store aperti e l'id dell'App Store (nomina l'iPhone). Con le animazioni attive compare scorrendo in giù dopo la testata
+/* La barra di download fissa su telefono (Figma 3:2, versione telefono): «Mappa di {nome} · Su iPhone. Android in arrivo. · Scarica».
+   Sempre presente (l'app è sull'App Store). Con le animazioni attive compare scorrendo in giù dopo la testata
    e si nasconde scorrendo in su (src/scripts/motion.ts); senza, o con `prefers-reduced-motion`, resta sempre visibile. */
 interface Props { title: string; note: string; cta: string; href: string }
 const { title, note, cta, href } = Astro.props;

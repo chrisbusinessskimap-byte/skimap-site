@@ -3,7 +3,6 @@
    Sempre bianca su fondo scuro: trasparente sopra l'apertura, fondo notte quando si scorre. Menu e lingua sono <details>: funzionano senza JavaScript. */
 import { LANGS, NAMES, type Lang } from '../i18n/langs';
 import { PAGES, path, alternates, type PageId } from '../i18n/routes';
-import { STORES } from '../config';
 import { t } from '../content';
 
 interface Props { lang: Lang; page: PageId | 'other'; area?: string }
@@ -12,8 +11,8 @@ const c = t(lang);
 const items = (['areas', 'tours', 'how', 'territory'] as const).filter((p) => PAGES[p].live);
 const sheet = [...items, 'help', 'about'] as const;
 const alts = page === 'other' ? LANGS.map((l) => ({ lang: l, url: path(l, 'home') })) : alternates(page, area);
-/* finché gli store non sono aperti «Scarica l'app» porta al campo email della home */
-const downloadHref = STORES.live ? '/scarica' : `${path(lang, 'home')}#avvisami-hero`;
+/* «Scarica l'app» porta a /scarica: iPhone e iPad vanno all'App Store, su Android c'è la lista d'attesa, dal computer i badge */
+const downloadHref = '/scarica';
 ---
 <header class="nav" id="nav" data-theme="notte">
   <div class="wrap inner">

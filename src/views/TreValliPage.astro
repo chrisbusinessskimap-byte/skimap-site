@@ -17,7 +17,6 @@ import StickyBar from '../components/StickyBar.astro';
 import RouteLine from '../components/RouteLine.astro';
 import { Picture } from 'astro:assets';
 import { t, fill } from '../content';
-import { STORES } from '../config';
 import { ORIGIN } from '../i18n/langs';
 import { areaPath, path } from '../i18n/routes';
 import { fmtKm, fmtDuration } from '../data/format';
@@ -71,7 +70,7 @@ const ld = [
         <h1 id="h-tre" class="ts-display-xl sm">{NAME}</h1>
         {lang !== 'it' && <p class="trans" lang={lang}>({tour.name[lang]})</p>}
         <p class="line" set:html={x.hero} />
-        {STORES.live ? <StoreBadges lang={lang} campaign="giro-tre-valli" id="store" back={self} dark /> : <Button href={download}>{fill(a.downloadMap, { name: 'Monterosa Ski' })}</Button>}
+        <StoreBadges lang={lang} id="store" />
         <PhotoCredit lang={lang} photos={[{ photo: 'monterosa' }]} />
       </div>
     </div>
@@ -143,8 +142,8 @@ const ld = [
     </div>
   </section>
 
-  <Closing lang={lang} lines={c.home.h1} campaign="giro-tre-valli-fondo" back={self} />
-  {STORES.live && STORES.appStoreId && <StickyBar title={fill(a.sticky.title, { name: NAME })} note={a.sticky.note} cta={a.sticky.cta} href={download} />}
+  <Closing lang={lang} lines={c.home.h1} />
+  <StickyBar title={fill(a.sticky.title, { name: NAME })} note={a.sticky.note} cta={a.sticky.cta} href={download} />
 </Layout>
 
 <style>

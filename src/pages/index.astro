@@ -6,6 +6,7 @@ import { LANGS, NAMES, ORIGIN, LOCALES } from '../i18n/langs';
 import { path } from '../i18n/routes';
 import { OLD_HASHES } from '../i18n/redirects';
 import { t } from '../content';
+import { STORES } from '../config';
 
 const c = t('it');
 const legacy = JSON.stringify(Object.fromEntries(Object.entries(OLD_HASHES).map(([h, v]) => [h, path('it', v.page) + (v.hash ? '#' + v.hash : '')])));
@@ -17,6 +18,7 @@ const legacy = JSON.stringify(Object.fromEntries(Object.entries(OLD_HASHES).map(
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{c.chooser.title}</title>
     <meta name="description" content={c.chooser.description} />
+    <meta name="apple-itunes-app" content={`app-id=${STORES.appStoreId}`} />
     <meta name="theme-color" content="#0b1430" />
     <link rel="canonical" href={ORIGIN + '/'} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={ORIGIN + path(l, 'home')} />)}

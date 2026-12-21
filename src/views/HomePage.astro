@@ -11,7 +11,7 @@ import AreaCard from '../components/AreaCard.astro';
 import OperatorsBand from '../components/OperatorsBand.astro';
 import Closing from '../components/Closing.astro';
 import JsonLd from '../components/JsonLd.astro';
-import { STORES, playUrl, appStoreUrl } from '../config';
+import { appStoreUrl } from '../config';
 import { ORIGIN } from '../i18n/langs';
 import Star from '../assets/icons/star.svg';
 import Check from '../assets/icons/check.svg';
@@ -24,15 +24,14 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = t(lang);
 const h = c.home;
-const back = path(lang, 'home');
 const privacy = c.how.chapters.find((ch) => ch.id === 'privacy')!;
 /* nell'ordine dei gruppi, come sull'indice */
 const areas = [...AREAS].sort((x, y) => GROUPS.indexOf(x.group) - GROUPS.indexOf(y.group));
-/* Organization e MobileApplication: niente valutazioni, niente prezzo; i collegamenti agli store solo con gli store aperti */
-const stores = STORES.live ? [playUrl('sito'), appStoreUrl(STORES.appStoreId)].filter(Boolean) : [];
+/* Organization e MobileApplication: niente valutazioni, niente prezzo (nessun `offers`); l'app è solo per iOS, il collegamento è quello dell'App Store della lingua */
+const store = appStoreUrl(lang);
 const ld = [
-  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Ski Maps', url: ORIGIN + '/', logo: ORIGIN + '/icon-192.png', ...(stores.length ? { sameAs: stores } : {}) },
-  { '@context': 'https://schema.org', '@type': 'MobileApplication', name: 'Ski Maps', operatingSystem: 'Android, iOS', applicationCategory: 'TravelApplication', url: ORIGIN + path(lang, 'home'), inLanguage: lang, description: h.meta.description },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Ski Maps', url: ORIGIN + '/', logo: ORIGIN + '/icon-192.png', sameAs: [store] },
+  { '@context': 'https://schema.org', '@type': 'MobileApplication', name: 'Ski Maps', operatingSystem: 'iOS', applicationCategory: 'TravelApplication', url: ORIGIN + path(lang, 'home'), inLanguage: lang, description: h.meta.description, downloadUrl: store, sameAs: [store] },
 ];
 const eyebrow = (a: (typeof AREAS)[number]) => (a.id === 'superski' ? h.areas.groups.dolomiti : c.areas.where[a.where].split(' · ')[0]);
 ---
@@ -46,7 +45,7 @@ const eyebrow = (a: (typeof AREAS)[number]) => (a.id === 'superski' ? h.areas.gr
         <p class="kicker ts-etichetta"><span class="lead">{h.eyebrowLead}</span>{h.eyebrow}</p>
         <h1 id="h-home" class="ts-display-xl">{h.h1.map((l) => <span>{l} </span>)}</h1>
         <p class="lede" set:html={h.lede} />
-        <StoreBadges lang={lang} campaign="home" id="avvisami-hero" back={back} dark />
+        <StoreBadges lang={lang} id="store-hero" />
         <p class="tested"><Star aria-hidden="true" /><span set:html={c.ui.tested} /></p>
       </div>
       <div class="phones" data-parallax>
@@ -115,7 +114,7 @@ const eyebrow = (a: (typeof AREAS)[number]) => (a.id === 'superski' ? h.areas.gr
     <div class="wrap"><OperatorsBand lang={lang} /></div>
   </section>
 
-  <Closing lang={lang} lines={h.closing} campaign="home-fondo" back={back} />
+  <Closing lang={lang} lines={h.closing} />
 </Layout>
 
 <style>

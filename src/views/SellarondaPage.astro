@@ -18,7 +18,6 @@ import RouteLine from '../components/RouteLine.astro';
 import { t, fill } from '../content';
 import { localName } from '../data/names';
 import { MAPS, MAP_ROUTES, MAP_CREDIT } from '../data/area-guide';
-import { STORES } from '../config';
 import { ORIGIN } from '../i18n/langs';
 import { areaPath, path } from '../i18n/routes';
 import { TOUR_NAMES } from '../data/tours-meta';
@@ -90,7 +89,7 @@ const ld = [
         <p class="kicker ts-etichetta">{x.eyebrow}</p>
         <h1 id="h-sella" class="ts-display-xl sm">{x.h1}</h1>
         <p class="line" set:html={x.hero} />
-        {STORES.live ? <StoreBadges lang={lang} campaign="giro-sellaronda" id="store" back={self} dark /> : <Button href={download}>{fill(a.downloadMap, { name: 'Dolomiti Superski' })}</Button>}
+        <StoreBadges lang={lang} id="store" />
         <PhotoCredit lang={lang} photos={[{ photo: 'seceda' }]} />
       </div>
       <div class="device">
@@ -170,8 +169,8 @@ const ld = [
     </div>
   </section>
 
-  <Closing lang={lang} lines={c.home.h1} campaign="giro-sellaronda-fondo" back={self} />
-  {STORES.live && STORES.appStoreId && <StickyBar title={fill(a.sticky.title, { name: 'Sellaronda' })} note={a.sticky.note} cta={a.sticky.cta} href={download} />}
+  <Closing lang={lang} lines={c.home.h1} />
+  <StickyBar title={fill(a.sticky.title, { name: 'Sellaronda' })} note={a.sticky.note} cta={a.sticky.cta} href={download} />
 </Layout>
 
 <style>

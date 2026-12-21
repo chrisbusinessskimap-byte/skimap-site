@@ -10,6 +10,7 @@ const it: Content = {
     download: 'Scarica l’app',
     nav: { how: 'Come funziona', areas: 'Comprensori', tours: 'Giri', territory: 'Per il territorio', about: 'Chi siamo', help: 'Aiuto' },
     storeOn: 'Scarica su',
+    storeSoon: 'Presto su', playSoonAlt: 'Google Play: in arrivo su Android',
     tested: '<span data-claim="provata-maestri">Provata dai maestri di sci</span>',
     screenCaption: 'Esempio dichiarato · Schermata d’esempio: orari e tempi non sono dati dal vivo.',
     screenAlt: { esplora: 'Esempio: la mappa di Esplora con piste e impianti del Dolomiti Superski', percorso: 'Esempio: un percorso con i tempi per livello e l’avviso sull’ultima salita', guida: 'Esempio: la guida in pista, con la prossima svolta e l’ora di arrivo' },
@@ -127,7 +128,7 @@ const it: Content = {
     },
     sellaBand: { line: 'Il giro dei quattro passi attorno al Sella. <span data-claim="giro-nell-app">Il giro è già pronto nell’app.</span>', cta: 'Scopri il giro' },
     tour: { status: 'Già nell’app', estimated: 'tempo stimato', level: 'intermedio' },
-    sticky: { title: 'Mappa di {name}', note: 'Su iPhone e Android', cta: 'Scarica' },
+    sticky: { title: 'Mappa di {name}', note: 'Su iPhone. Android in arrivo.', cta: 'Scarica' },
     reachTitle: 'Come arrivare', reachH: 'Dalla strada alla prima pista.',
     by: { car: 'In auto', train: 'In treno', plane: 'In aereo' },
     guide: {
@@ -381,7 +382,7 @@ const it: Content = {
   },
   download: {
     title: 'Scarica Ski Maps', h1: 'Scarica Ski Maps', lede: 'L’app per sciare pista dopo pista.',
-    play: 'Scarica su Google Play', soon: 'In arrivo su Google Play', ios: 'Per iPhone: in arrivo',
+    android: 'Su Android siamo ancora in test chiuso.',
     openApp: 'Apri nell’app', openAppNote: 'Apre l’app e fa partire il download di {name}. Usa i tuoi dati: meglio con il Wi-Fi.',
     needApp: 'Se non si apre, serve l’app aggiornata: installala o aggiornala da Google Play e riprova.', back: 'Torna al sito', qr: 'Dal computer: inquadra il codice con il telefono.',
   },

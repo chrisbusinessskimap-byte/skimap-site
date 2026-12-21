@@ -1,8 +1,8 @@
 ---
-/* «Sito/Modulo avvisami» (Figma 243:6395 giorno, 243:6402 notte, stati 243:6410 · 243:6412 · 243:6414): finché lo store non ha il collegamento,
-   al posto del pulsante c'è «lascia la tua email e ti avvisiamo». Funziona senza JavaScript: il modulo parte con POST a /api/avvisami
+/* «Sito/Modulo avvisami» (Figma 243:6395 giorno, 243:6402 notte, stati 243:6410 · 243:6412 · 243:6414): oggi serve a chi è su Android, dove l'app
+   è ancora in test chiuso: sta su /scarica, «lascia la tua email e ti avvisiamo». Funziona senza JavaScript: il modulo parte con POST a /api/avvisami
    (funzione di Pages, Brevo dal lato server: dal browser nessuna richiesta ad altri domini) e torna alla stessa pagina con #<id>-ok / -invalid / -fail;
-   il CSS mostra lo stato con :target. Con gli store aperti (src/config.ts) questo blocco non si costruisce più: lo sostituiscono i distintivi (StoreBadges). */
+   il CSS mostra lo stato con :target. */
 import { t } from '../content';
 import { path } from '../i18n/routes';
 import { MAIL, type Lang } from '../i18n/langs';
@@ -29,7 +29,7 @@ const inputId = `${id}-email`;
 </div>
 
 <script>
-  /* «Scarica l'app» in alto porta qui (#avvisami-hero): la pagina scorre e il cursore va nel campo email */
+  /* se l'indirizzo punta a un modulo (#avvisami-…), il cursore va nel campo email */
   const focusFromHash = () => {
     const el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
     if (el && el.classList.contains('wl')) el.querySelector<HTMLInputElement>('input[type="email"]')?.focus({ preventScroll: true });

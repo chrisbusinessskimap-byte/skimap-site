@@ -32,7 +32,6 @@ import { ORIGIN } from '../i18n/langs';
 import { fmtKm, fmtDuration } from '../data/format';
 import tours from '../data/tours.json';
 import { TOUR_NAMES } from '../data/tours-meta';
-import { STORES } from '../config';
 import { areaPath, path } from '../i18n/routes';
 import type { Lang } from '../i18n/langs';
 
@@ -60,7 +59,6 @@ const reach = [
 ].filter((r) => r.text);
 const tour = tours.find((x) => x.region === area.id);
 /* la barra in basso del telefono nomina iPhone: compare solo con gli store aperti, iPhone compreso */
-const sticky = STORES.live && STORES.appStoreId;
 const town = MAIN_TOWN[area.id];
 const selfUrl = areaPath(lang, slug);
 const ld = [
@@ -89,7 +87,7 @@ const ld = [
       <h1 id="h-area" class="ts-display-xl">{area.name}</h1>
       <p class="line">{g.hero}</p>
       <Button href={download}>{fill(a.downloadMap, vars)}</Button>
-      {STORES.live && <StoreBadges lang={lang} campaign={`comprensorio-${area.id}`} id="store" back={areaPath(lang, slug)} dark />}
+      <StoreBadges lang={lang} id="store" />
       <PhotoCredit lang={lang} photos={[{ photo }]} />
       <dl class="stats">
         <KeyNumber value={area.km} unit="km" label={a.km} />
@@ -204,10 +202,10 @@ const ld = [
     </div>
   </section>
 
-  <Closing lang={lang} lines={c.home.h1} campaign={`comprensorio-${area.id}-fondo`} back={areaPath(lang, slug)} />
+  <Closing lang={lang} lines={c.home.h1} />
   <AreaNote lang={lang} />
 
-  {sticky && <StickyBar title={fill(a.sticky.title, vars)} note={a.sticky.note} cta={a.sticky.cta} href={download} />}
+  <StickyBar title={fill(a.sticky.title, vars)} note={a.sticky.note} cta={a.sticky.cta} href={download} />
 </Layout>
 
 <style>

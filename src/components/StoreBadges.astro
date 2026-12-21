@@ -1,37 +1,33 @@
 ---
-/* I distintivi degli store, con l'interruttore in src/config.ts. Finché gli store non sono aperti al pubblico, al loro posto resta il modulo
-   «avvisami» (A15). Con gli store aperti: Google Play con il referrer `utm_source=sito`, App Store con `ct=sito` (solo se c'è l'id). */
-import Waitlist from './Waitlist.astro';
+/* I distintivi degli store (Figma «Badge store» 33:1573): App Store è un collegamento vero («Scarica su · App Store»), Google Play è «Presto su»:
+   lo stesso distintivo al 45%, NON un collegamento (nessun href, aria-disabled, cursore normale), perché su Android l'app è ancora in test chiuso.
+   Generici, senza i loghi ufficiali. Il collegamento dell'App Store è per lingua e sta in src/config.ts. */
 import StoreIcon from '../assets/icons/store.svg';
-import { STORES, playUrl, appStoreUrl } from '../config';
+import { appStoreUrl } from '../config';
 import { t } from '../content';
 import type { Lang } from '../i18n/langs';
 
-interface Props { lang: Lang; campaign: string; id: string; back: string; dark?: boolean; center?: boolean }
-const { lang, campaign, id, back, dark = false, center = false } = Astro.props;
-const c = t(lang);
-const ios = appStoreUrl(STORES.appStoreId);
-const badges = [...(ios ? [{ name: 'App Store', href: ios }] : []), { name: 'Google Play', href: playUrl(campaign) }];
+interface Props { lang: Lang; id?: string; center?: boolean }
+const { lang, id, center = false } = Astro.props;
+const ui = t(lang).ui;
 ---
-{STORES.live ? (
-  <div class:list={['badges', { center }]} id={id}>
-    {badges.map((b) => (
-      <a class="badge" href={b.href} rel="noopener">
-        <StoreIcon aria-hidden="true" />
-        <span><small>{c.ui.storeOn}</small>{b.name}</span>
-      </a>
-    ))}
+<div class:list={['badges', { center }]} id={id} data-badges>
+  <a class="badge" href={appStoreUrl(lang)} rel="noopener" data-store="app-store">
+    <StoreIcon aria-hidden="true" />
+    <span><small>{ui.storeOn}</small>App Store</span>
+  </a>
+  <div class="badge soon" role="img" aria-disabled="true" aria-label={ui.playSoonAlt} data-store="google-play">
+    <StoreIcon aria-hidden="true" />
+    <span aria-hidden="true"><small>{ui.storeSoon}</small>Google Play</span>
   </div>
-) : (
-  <div class:list={['soon', { center }]}><Waitlist lang={lang} id={id} back={back} dark={dark} /></div>
-)}
+</div>
 
 <style>
   .badges { display: flex; flex-wrap: wrap; gap: 12px; scroll-margin-top: 120px; }
-  .badges.center, .soon.center { justify-content: center; }
-  .soon { display: flex; width: 100%; }
-  .badge { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 18px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.55); background: var(--badge-black); color: var(--brand-neve); text-decoration: none; }
-  .badge span { display: grid; font-weight: 700; font-size: 17px; line-height: 1.15; }
-  .badge small { font-size: 11px; font-weight: 500; }
+  .badges.center { justify-content: center; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 12px; border: 1px solid #fff; background: var(--badge-black); color: #fff; text-decoration: none; }
+  .badge span { display: grid; font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.15; letter-spacing: -0.005em; }
+  .badge small { font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: 0; }
   .badge :global(svg) { flex: none; }
+  .soon { opacity: 0.45; cursor: default; }
 </style>

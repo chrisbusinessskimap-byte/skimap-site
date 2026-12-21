@@ -26,7 +26,7 @@ const PAGES = [
   '/it/giri/', '/it/giri/sellaronda/', '/de/touren/sellaronda/', '/en/tours/', '/fr/circuits/sellaronda/', '/es/rutas/',
   '/it/territorio/', '/en/for-resorts/', '/de/fuer-skigebiete/', '/fr/pour-les-domaines/', '/es/para-las-zonas/',
   /* l'esito dei moduli: ritorno alla pagina con l'àncora, mostrata con :target (nessun JavaScript) */
-  '/it/#avvisami-hero-ok', '/it/#avvisami-hero-invalid', '/it/#avvisami-hero-fail', '/it/territorio/#territorio-ok', '/it/territorio/#territorio-invalid', '/it/territorio/#territorio-fail',
+  '/scarica/#avvisami-scarica-it-ok', '/scarica/#avvisami-scarica-it-invalid', '/scarica/#avvisami-scarica-it-fail', '/it/territorio/#territorio-ok', '/it/territorio/#territorio-invalid', '/it/territorio/#territorio-fail',
 ];
 const VIEWPORTS = [{ name: 'telefono', width: 390, height: 844 }, { name: 'computer', width: 1440, height: 900 }];
 

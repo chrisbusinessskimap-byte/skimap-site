@@ -8,6 +8,7 @@ const en: Content = {
     download: 'Get the app',
     nav: { how: 'How it works', areas: 'Ski areas', tours: 'Tours', territory: 'For resorts', about: 'About', help: 'Help' },
     storeOn: 'Get it on',
+    storeSoon: 'Soon on', playSoonAlt: 'Google Play: coming soon on Android',
     tested: '<span data-claim="provata-maestri">Tried by ski instructors</span>',
     screenCaption: 'Example screen: times and waits are not live data.',
     screenAlt: { esplora: 'Example: the map with Dolomiti Superski pistes and lifts', percorso: 'Example: a route with times by level and the warning about the last lift', guida: 'Example: guidance on the slopes, with the next turn and the arrival time' },
@@ -125,7 +126,7 @@ const en: Content = {
     },
     sellaBand: { line: 'The tour of the four passes around the Sella. <span data-claim="giro-nell-app">The tour is already set up in the app.</span>', cta: 'Discover the tour' },
     tour: { status: 'Already in the app', estimated: 'estimated time', level: 'intermediate' },
-    sticky: { title: 'Map of {name}', note: 'On iPhone and Android', cta: 'Download' },
+    sticky: { title: 'Map of {name}', note: 'On iPhone. Android coming soon.', cta: 'Download' },
     reachTitle: 'Getting there', reachH: 'From the road to the first piste.',
     by: { car: 'By car', train: 'By train', plane: 'By plane' },
     guide: {
@@ -379,7 +380,7 @@ const en: Content = {
   },
   download: {
     title: 'Get Ski Maps', h1: 'Get Ski Maps', lede: 'The app for skiing piste by piste.',
-    play: 'Get it on Google Play', soon: 'Coming soon to Google Play', ios: 'iPhone: coming soon',
+    android: 'On Android we are still in closed testing.',
     openApp: 'Open in the app', openAppNote: 'Opens the app and starts downloading {name}. It uses your data: better on Wi-Fi.',
     needApp: 'If it does not open, you need the updated app: install or update it from Google Play and try again.', back: 'Back to the site', qr: 'From a computer: scan the code with your phone.',
   },

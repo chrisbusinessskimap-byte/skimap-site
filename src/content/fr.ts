@@ -9,6 +9,7 @@ const fr: Content = {
     download: 'Télécharger l’appli',
     nav: { how: 'Comment ça marche', areas: 'Domaines', tours: 'Circuits', territory: 'Pour les domaines', about: 'À propos', help: 'Aide' },
     storeOn: 'Disponible sur',
+    storeSoon: 'Bientôt sur', playSoonAlt: 'Google Play : bientôt sur Android',
     tested: '<span data-claim="provata-maestri">Essayée par des moniteurs de ski</span>',
     screenCaption: 'Écran d’exemple : les horaires et les temps ne sont pas des données en direct.',
     screenAlt: { esplora: 'Exemple : la carte avec les pistes et les remontées du Dolomiti Superski', percorso: 'Exemple : un itinéraire avec les temps par niveau et l’alerte sur la dernière montée', guida: 'Exemple : le guidage sur les pistes, avec le prochain virage et l’heure d’arrivée' },
@@ -127,7 +128,7 @@ const fr: Content = {
     },
     sellaBand: { line: 'Le tour des quatre cols autour du Sella. <span data-claim="giro-nell-app">Le tour est déjà prêt dans l’appli.</span>', cta: 'Découvrir le tour' },
     tour: { status: 'Déjà dans l’appli', estimated: 'durée estimée', level: 'intermédiaire' },
-    sticky: { title: 'Carte : {name}', note: 'Sur iPhone et Android', cta: 'Télécharger' },
+    sticky: { title: 'Carte : {name}', note: 'Sur iPhone. Android arrive bientôt.', cta: 'Télécharger' },
     reachTitle: 'Comment venir', reachH: 'De la route à la première piste.',
     by: { car: 'En voiture', train: 'En train', plane: 'En avion' },
     guide: {
@@ -381,7 +382,7 @@ const fr: Content = {
   },
   download: {
     title: 'Télécharger Ski Maps', h1: 'Télécharger Ski Maps', lede: 'L’appli pour skier piste après piste.',
-    play: 'Télécharger sur Google Play', soon: 'Bientôt sur Google Play', ios: 'iPhone : bientôt',
+    android: 'Sur Android, nous sommes encore en test fermé.',
     openApp: 'Ouvrir dans l’appli', openAppNote: 'Ouvre l’appli et lance le téléchargement de {name}. Il utilise vos données : mieux en Wi-Fi.',
     needApp: 'Si elle ne s’ouvre pas, il faut l’appli à jour : installez-la ou mettez-la à jour depuis Google Play et réessayez.', back: 'Retour au site', qr: 'Depuis un ordinateur : scannez le code avec votre téléphone.',
   },

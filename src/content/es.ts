@@ -9,6 +9,7 @@ const es: Content = {
     download: 'Descargar la app',
     nav: { how: 'Cómo funciona', areas: 'Zonas de esquí', tours: 'Rutas', territory: 'Para las zonas', about: 'Quiénes somos', help: 'Ayuda' },
     storeOn: 'Disponible en',
+    storeSoon: 'Pronto en', playSoonAlt: 'Google Play: próximamente en Android',
     tested: '<span data-claim="provata-maestri">Probada por monitores de esquí</span>',
     screenCaption: 'Pantalla de ejemplo: los horarios y los tiempos no son datos en vivo.',
     screenAlt: { esplora: 'Ejemplo: el mapa con las pistas y los remontes de Dolomiti Superski', percorso: 'Ejemplo: una ruta con los tiempos por nivel y el aviso sobre la última subida', guida: 'Ejemplo: la guía en la pista, con el próximo giro y la hora de llegada' },
@@ -127,7 +128,7 @@ const es: Content = {
     },
     sellaBand: { line: 'El giro de los cuatro pasos alrededor del Sella. <span data-claim="giro-nell-app">El giro ya está listo en la app.</span>', cta: 'Descubre el giro' },
     tour: { status: 'Ya en la app', estimated: 'tiempo estimado', level: 'intermedio' },
-    sticky: { title: 'Mapa de {name}', note: 'En iPhone y Android', cta: 'Descargar' },
+    sticky: { title: 'Mapa de {name}', note: 'En iPhone. Android, próximamente.', cta: 'Descargar' },
     reachTitle: 'Cómo llegar', reachH: 'De la carretera a la primera pista.',
     by: { car: 'En coche', train: 'En tren', plane: 'En avión' },
     guide: {
@@ -381,7 +382,7 @@ const es: Content = {
   },
   download: {
     title: 'Descargar Ski Maps', h1: 'Descargar Ski Maps', lede: 'La app para esquiar pista tras pista.',
-    play: 'Descargar en Google Play', soon: 'Próximamente en Google Play', ios: 'iPhone: próximamente',
+    android: 'En Android seguimos en pruebas cerradas.',
     openApp: 'Abrir en la app', openAppNote: 'Abre la app y empieza a descargar {name}. Usa tus datos: mejor con Wi-Fi.',
     needApp: 'Si no se abre, hace falta la app actualizada: instálala o actualízala desde Google Play e inténtalo de nuevo.', back: 'Volver al sitio', qr: 'Desde el ordenador: escanea el código con el teléfono.',
   },

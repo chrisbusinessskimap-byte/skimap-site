@@ -19,7 +19,6 @@ import { bySlug } from '../data/areas';
 import { placeBySlug } from '../data/places';
 import { localName } from '../data/names';
 import { PHOTOS } from '../data/photos';
-import { STORES } from '../config';
 import { ORIGIN } from '../i18n/langs';
 import { PAGES, areaPath, path } from '../i18n/routes';
 import type { Lang } from '../i18n/langs';
@@ -71,7 +70,7 @@ const ld = [
       <h1 id="h-place" class="ts-display-xl sm">{x.h1}</h1>
       <p class="line">{x.intro}</p>
       <Button href={download}>{button}</Button>
-      {STORES.live && <StoreBadges lang={lang} campaign={`localita-${place.id}`} id="store" back={self} dark />}
+      <StoreBadges lang={lang} id="store" />
       {place.photo && <PhotoCredit lang={lang} photos={[{ photo: place.photo }]} />}
     </div>
     <div class="ridge" aria-hidden="true"><Crinale /></div>
@@ -115,9 +114,9 @@ const ld = [
     </div>
   </section>
 
-  <Closing lang={lang} lines={c.home.h1} campaign={`localita-${place.id}-fondo`} back={self} />
+  <Closing lang={lang} lines={c.home.h1} />
   <AreaNote lang={lang} />
-  {STORES.live && STORES.appStoreId && <StickyBar title={fill(a.sticky.title, { name: x.h1 })} note={a.sticky.note} cta={a.sticky.cta} href={download} />}
+  <StickyBar title={fill(a.sticky.title, { name: x.h1 })} note={a.sticky.note} cta={a.sticky.cta} href={download} />
 </Layout>
 
 <style>

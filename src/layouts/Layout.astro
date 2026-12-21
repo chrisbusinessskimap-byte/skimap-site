@@ -39,7 +39,7 @@ const legacy = legacyHashes
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {STORES.appStoreId && <meta name="apple-itunes-app" content={`app-id=${STORES.appStoreId}`} />}
+    <meta name="apple-itunes-app" content={`app-id=${STORES.appStoreId}`} />
     <meta name="theme-color" content={bare ? '#ffffff' : '#0b1430'} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={ORIGIN + self} />

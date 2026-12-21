@@ -9,6 +9,7 @@ const de: Content = {
     download: 'App laden',
     nav: { how: 'So funktioniert’s', areas: 'Skigebiete', tours: 'Touren', territory: 'Für Skigebiete', about: 'Über uns', help: 'Hilfe' },
     storeOn: 'Jetzt bei',
+    storeSoon: 'Bald bei', playSoonAlt: 'Google Play: bald für Android',
     tested: '<span data-claim="provata-maestri">Von Skilehrern getestet</span>',
     screenCaption: 'Beispiel-Bildschirm: Zeiten und Wartezeiten sind keine Live-Daten.',
     screenAlt: { esplora: 'Beispiel: die Karte mit den Pisten und Liften von Dolomiti Superski', percorso: 'Beispiel: eine Route mit Zeiten je Niveau und dem Hinweis zur letzten Liftfahrt', guida: 'Beispiel: die Führung auf der Piste, mit nächster Abzweigung und Ankunftszeit' },
@@ -127,7 +128,7 @@ const de: Content = {
     },
     sellaBand: { line: 'Die Runde über die vier Pässe um die Sella. <span data-claim="giro-nell-app">Die Runde ist schon fertig in der App.</span>', cta: 'Die Runde entdecken' },
     tour: { status: 'Schon in der App', estimated: 'geschätzte Zeit', level: 'Fortgeschrittene' },
-    sticky: { title: 'Karte von {name}', note: 'Für iPhone und Android', cta: 'Laden' },
+    sticky: { title: 'Karte von {name}', note: 'Für iPhone. Android folgt bald.', cta: 'Laden' },
     reachTitle: 'Anreise', reachH: 'Von der Straße auf die erste Piste.',
     by: { car: 'Mit dem Auto', train: 'Mit dem Zug', plane: 'Mit dem Flugzeug' },
     guide: {
@@ -381,7 +382,7 @@ const de: Content = {
   },
   download: {
     title: 'Ski Maps laden', h1: 'Ski Maps laden', lede: 'Die App zum Skifahren, Piste für Piste.',
-    play: 'Bei Google Play laden', soon: 'Bald bei Google Play', ios: 'iPhone: bald',
+    android: 'Auf Android sind wir noch im geschlossenen Test.',
     openApp: 'In der App öffnen', openAppNote: 'Öffnet die App und startet den Download von {name}. Er nutzt dein Datenvolumen: besser im WLAN.',
     needApp: 'Öffnet sie sich nicht, brauchst du die aktualisierte App: Installiere oder aktualisiere sie bei Google Play und versuche es erneut.', back: 'Zurück zur Website', qr: 'Vom Computer: Scanne den Code mit dem Telefon.',
   },
