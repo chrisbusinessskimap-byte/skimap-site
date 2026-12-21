@@ -6,6 +6,7 @@ import { LANGS, NAMES, ORIGIN, LOCALES } from '../i18n/langs';
 import { path } from '../i18n/routes';
 import { OLD_HASHES } from '../i18n/redirects';
 import { t } from '../content';
+import { STORES } from '../config';
 
 const c = t('it');
 const legacy = JSON.stringify(Object.fromEntries(Object.entries(OLD_HASHES).map(([h, v]) => [h, path('it', v.page) + (v.hash ? '#' + v.hash : '')])));
@@ -17,6 +18,7 @@ const legacy = JSON.stringify(Object.fromEntries(Object.entries(OLD_HASHES).map(
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{c.chooser.title}</title>
     <meta name="description" content={c.chooser.description} />
+    <meta name="apple-itunes-app" content={`app-id=${STORES.appStoreId}`} />
     <meta name="theme-color" content="#0b1430" />
     <link rel="canonical" href={ORIGIN + '/'} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={ORIGIN + path(l, 'home')} />)}
@@ -37,8 +39,8 @@ const legacy = JSON.stringify(Object.fromEntries(Object.entries(OLD_HASHES).map(
   <body>
     <main id="main" class="choose">
       <img src="/brand/lockup-white.svg" width="181" height="51" alt="Ski Maps" />
-      <h1 class="ts-titolo-m">{c.chooser.pick}</h1>
-      <ul class="langs ts-sottotitolo">
+      <h1 class="ts-display-m">{c.chooser.pick}</h1>
+      <ul class="langs ts-display-s">
         {LANGS.map((l) => <li><a href={path(l, 'home')} hreflang={l} lang={l}>{NAMES[l]}</a></li>)}
       </ul>
     </main>
@@ -47,6 +49,7 @@ const legacy = JSON.stringify(Object.fromEntries(Object.entries(OLD_HASHES).map(
 </html>
 
 <style>
+  :global(body) { background: var(--brand-abisso); }
   .choose { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 28px; padding: 32px var(--space-gutter); text-align: center; }
   .langs { display: grid; gap: 10px; min-width: 240px; }
   .langs a { display: block; padding: 14px 24px; border-radius: var(--radius-pill); border: 1px solid rgb(255 255 255 / 0.28); text-decoration: none; }

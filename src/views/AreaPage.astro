@@ -1,12 +1,38 @@
 ---
-/* La pagina di un comprensorio, chiara (Figma 226:6389 computer, 228:6541 telefono): lo stesso modello per tutti e otto (A12).
-   I casi sono scritti: senza zone («un comprensorio solo»), senza giri (i giri sono sotto la linea di taglio), senza rilievo (qui la foto, non il rilievo),
-   senza «come arrivare» (c'è un testo verificato solo per il Superski). Nessun logo del gestore; i numeri vengono dal manifest e si arrotondano per difetto. */
-import OperatorsBand from '../components/OperatorsBand.astro';
+/* La pagina di un comprensorio, «prima il posto» (Figma 3:2 computer, 4:94 telefono), lo stesso modello per tutti e otto: apertura coi numeri,
+   la mappa (dove l'immagine c'è), il posto, le zone, tre situazioni con le frasi approvate, come arrivare e la chiusura.
+   Casi scritti: senza mappa la sezione non c'è; senza zone la sezione non c'è (mai «0 zone»). I numeri vengono dal manifest, arrotondati per difetto. */
+import { Picture } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import PhotoBg from '../components/PhotoBg.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
+import KeyNumber from '../components/KeyNumber.astro';
+import ZoneCard from '../components/ZoneCard.astro';
+import MomentCard from '../components/MomentCard.astro';
 import Phone from '../components/Phone.astro';
+import Button from '../components/Button.astro';
+import JsonLd from '../components/JsonLd.astro';
+import StickyBar from '../components/StickyBar.astro';
+import RouteLine from '../components/RouteLine.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import Closing from '../components/Closing.astro';
+import AreaNote from '../components/AreaNote.astro';
+import Crinale from '../assets/icons/crinale.svg';
+import CarIcon from '../assets/icons/auto.svg';
+import TrainIcon from '../assets/icons/treno.svg';
+import PlaneIcon from '../assets/icons/aereo.svg';
+import TourIcon from '../assets/icons/giro.svg';
 import { t, fill } from '../content';
 import { bySlug, fmtTop } from '../data/areas';
+import { placeByZone } from '../data/places';
+import { localName } from '../data/names';
+import { AREA_PHOTO } from '../data/photos';
+import { SITUATIONS, TIMES, MAPS, MAP_CREDIT, MAP_ROUTES, TOUR_ROUTES, MAIN_TOWN } from '../data/area-guide';
+import { ORIGIN } from '../i18n/langs';
+import { fmtKm, fmtDuration } from '../data/format';
+import tours from '../data/tours.json';
+import { TOUR_NAMES } from '../data/tours-meta';
+import { areaPath, path } from '../i18n/routes';
 import type { Lang } from '../i18n/langs';
 
 interface Props { lang: Lang; slug: string }
@@ -14,117 +40,241 @@ const { lang, slug } = Astro.props;
 const c = t(lang);
 const a = c.area;
 const area = bySlug(slug)!;
-const p = area.photo;
+const g = a.guide[area.id];
+const photo = AREA_PHOTO[area.id];
+const map = MAPS[area.id];
 const vars = { name: area.name, km: area.km, lifts: area.lifts, n: area.zoneCount };
 /* titolo e descrizione: il modello, salvo i comprensori che hanno la loro riga (a.metaOverrides) */
 const own = (a.metaOverrides as Record<string, { title?: string; description?: string } | undefined>)[area.id];
 const metaTitle = fill(own?.title ?? a.metaTitle, vars);
 const metaDescription = fill(own?.description ?? a.metaDescription, vars);
-const hasZones = !!area.zones && area.zones.length > 1;
-const hasReach = area.id === 'superski';
-/* dove ci sono collegamenti di bus e treni scritti nei dati (contratto, riga «bus-treni») */
-const hasBus = ['superski', 'vialattea', 'livigno', 'skirama', 'monterosa'].includes(area.id);
-const subnav = [
-  ...(hasZones ? [{ id: 'zone', label: a.subnav.zones }] : []),
-  { id: 'app', label: a.subnav.app },
-  ...(hasReach ? [{ id: 'arrivare', label: a.subnav.reach }] : []),
+const hasZones = area.zoneList.length > 1;
+const download = `/download/${area.id}`;
+const placeHref = (key: string) => { const p = placeByZone(area.id, key); return p ? areaPath(lang, `${slug}/${p.slug}`) : undefined; };
+const lineOf = (key: string) => (area.id === 'superski' ? a.zoneLines[key] : undefined);
+const reach = [
+  { key: a.by.car, text: g.car, Icon: CarIcon },
+  { key: a.by.train, text: g.train, Icon: TrainIcon },
+  { key: a.by.plane, text: g.plane, Icon: PlaneIcon },
+].filter((r) => r.text);
+const tour = tours.find((x) => x.region === area.id);
+/* la barra in basso del telefono nomina iPhone: compare solo con gli store aperti, iPhone compreso */
+const town = MAIN_TOWN[area.id];
+const selfUrl = areaPath(lang, slug);
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'SkiResort', name: area.name, url: ORIGIN + selfUrl,
+    address: { '@type': 'PostalAddress', addressRegion: town.region, addressCountry: 'IT' },
+    geo: { '@type': 'GeoCoordinates', latitude: town.lat, longitude: town.lon },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: c.ui.breadcrumbHome, url: path(lang, 'home') },
+      { name: c.ui.nav.areas, url: path(lang, 'areas') },
+      { name: area.name, url: selfUrl },
+    ].map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: ORIGIN + it.url })),
+  },
 ];
 ---
 <Layout lang={lang} page="areas" area={slug} title={metaTitle} description={metaDescription}>
-  <section class="hero" aria-labelledby="h-area">
-    <picture>
-      <source type="image/avif" srcset={[480, 640, 960, 1440].map((w) => `${p.file}-${w}.avif ${w}w`).join(", ")} sizes="(max-width: 700px) 70vw, 100vw" />
-      <img class="bg" src={`${p.file}-m.webp`} srcset={`${p.file}-s.webp 480w, ${p.file}-m.webp 960w, ${p.file}-l.webp 1440w`} sizes="(max-width: 700px) 70vw, 100vw" width="1440" height={Math.round(1440 * p.height / p.width)} alt="" fetchpriority="high" decoding="async" />
-    </picture>
+  <JsonLd slot="head" data={ld} />
+  <section class="hero" data-theme="notte" aria-labelledby="h-area">
+    <PhotoBg lang={lang} photo={photo} priority />
     <div class="veil" aria-hidden="true"></div>
     <div class="wrap copy">
-      <p class="eyebrow ts-occhiello">{c.areas.where[area.where]}</p>
-      <h1 id="h-area" class="ts-display-m">{area.name}</h1>
+      <p class="kicker ts-etichetta">{c.areas.where[area.where]}</p>
+      <h1 id="h-area" class="ts-display-xl">{area.name}</h1>
+      <p class="line">{g.hero}</p>
+      <Button href={download}>{fill(a.downloadMap, vars)}</Button>
+      <StoreBadges lang={lang} id="store" />
+      <PhotoCredit lang={lang} photos={[{ photo }]} />
       <dl class="stats">
-        <div><dd class="ts-ora">{area.km}<small> km</small></dd><dt class="ts-credito">{a.km}</dt></div>
-        <div><dd class="ts-ora">{area.lifts}</dd><dt class="ts-credito">{a.lifts}</dt></div>
-        <div><dd class="ts-ora">{fmtTop(area.topM, lang)}</dd><dt class="ts-credito">{a.top}</dt></div>
-        {area.zoneCount > 0 && <div><dd class="ts-ora">{area.zoneCount}</dd><dt class="ts-credito">{a.zones}</dt></div>}
+        <KeyNumber value={area.km} unit="km" label={a.km} />
+        <KeyNumber value={area.lifts} label={a.lifts} />
+        <KeyNumber value={fmtTop(area.topM, lang)} label={a.top} />
+        {hasZones && <KeyNumber value={area.zoneCount} label={a.zones} />}
       </dl>
-      <p><a class="btn btn-primary" href={`/download/${area.id}`}>{a.download}</a></p>
-      <p class="ts-credito credit">{c.ui.photoBy}: {p.author} · <a href={p.licenseUrl} rel="noopener">{p.license}</a> · <a href={p.sourceUrl} rel="noopener">Wikimedia Commons</a> · {c.ui.photoCrop}</p>
+    </div>
+    <div class:list={['ridge', !map && 'on-paper']} aria-hidden="true"><Crinale /></div>
+  </section>
+
+  {map && (
+    <section class="sect snow map" id="mappa" aria-labelledby="h-map">
+      <div class="wrap">
+        <div class="head">
+          <div class="sec-head">
+            <p class="eyebrow ts-etichetta">{a.map.eyebrow}</p>
+            <h2 id="h-map" class="ts-display-l">{a.map.h}</h2>
+          </div>
+          <p class="intro">{fill(hasZones ? a.map.text : a.map.single, vars)} <span set:html={a.map.note} /></p>
+        </div>
+        <div class="mapbox">
+          <Picture src={map} alt={fill(a.map.alt, vars)} formats={['avif']} fallbackFormat="webp" quality={50} widths={[640, 960, 1440, 2000]} sizes="(max-width: 700px) 100vw, 1200px" loading="lazy" decoding="async" pictureAttributes={{ class: 'mapimg' }} />
+          {MAP_ROUTES[area.id] && <RouteLine d={MAP_ROUTES[area.id]!} width={map.width} height={map.height} />}
+          {area.id === 'superski' && <Phone lang={lang} screen="percorso" width={270} />}
+          <a class="btn btn-primary open" href={download}>{a.map.open}</a>
+        </div>
+        <p class="caption">{MAP_CREDIT}{area.id === 'superski' && ` · ${c.ui.screenCaption}`}</p>
+      </div>
+    </section>
+  )}
+
+  <section class="sect place" aria-labelledby="h-place">
+    <div class="wrap cols">
+      <div class="sec-head">
+        <p class="eyebrow ts-etichetta">{a.placeEyebrow}</p>
+        <h2 id="h-place" class:list={[g.headline ? 'ts-display-l' : 'ts-display-m']}>{g.headline ?? area.name}</h2>
+      </div>
+      <div class="paras">
+        {g.place.map((p, i) => <p class={i === 0 ? 'ts-testo-lead' : 'second'}>{p}</p>)}
+      </div>
     </div>
   </section>
 
-  <nav class="subnav" aria-label={area.name}>
-    <div class="wrap ts-link">
-      {subnav.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
-    </div>
-  </nav>
-
-  <div class="wrap body">
-    {hasZones && (
-      <section id="zone" aria-labelledby="h-zone">
-        <h2 id="h-zone" class="ts-titolo">{fill(a.zonesTitle, vars)}</h2>
-        <ol class="zones ts-testo">
-          {area.zones!.map((z, i) => <li><span class="ts-ora-piccola">{String(i + 1).padStart(2, '0')}</span>{z}</li>)}
-        </ol>
-      </section>
-    )}
-    {!hasZones && area.zoneCount <= 1 && <p class="ts-testo single">{a.zonesSingle}</p>}
-
-    <section id="app" aria-labelledby="h-app" class="app">
-      <div>
-        <h2 id="h-app" class="ts-titolo">{a.appTitle}</h2>
-        <ul class="ts-lead apps">
-          <li set:html={hasZones ? fill(a.appPackZones, vars) : a.appPackSingle} />
-          <li set:html={a.appReturn} />
-          {hasBus && <li set:html={a.appBus} />}
-        </ul>
-      </div>
-      <Phone screen="percorsi" alt={c.home.moments.items[0].alt} width={244} />
-    </section>
-
-    {hasReach && (
-      <section id="arrivare" aria-labelledby="h-reach">
-        <h2 id="h-reach" class="ts-titolo">{a.reachTitle}</h2>
-        <div class="reach">
-          {([a.reach.car, a.reach.train, a.reach.plane]).map(([k, v]) => <div><h3 class="ts-sottotitolo">{k}</h3><p class="ts-testo">{v}</p></div>)}
+  {hasZones && (
+    <section class="sect snow zones" id="zone" aria-labelledby="h-zone">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow ts-etichetta">{fill(a.zonesTitle, vars)}</p>
+          <h2 id="h-zone" class="ts-display-l">{a.zonesH}</h2>
         </div>
-      </section>
-    )}
-    <p class="ts-credito note"><span set:html={a.numbersNote} /> {a.notAffiliated}</p>
-  </div>
-  <div class="wrap ops"><OperatorsBand lang={lang} /></div>
+        {area.zoneList.length > 4 && <input type="checkbox" id="all-zones" class="sr-only" />}
+        <ul class="grid">
+          {area.zoneList.map((z, i) => (
+            <li id={`zona-${z.key}`}><ZoneCard n={i + 1} name={localName(lang, z.it, z.de)} line={lineOf(z.key)} more={a.zoneMore} href={placeHref(z.key)} /></li>
+          ))}
+        </ul>
+        {area.zoneList.length > 4 && <label class="all" for="all-zones">{fill(a.zonesAll, vars)} <span aria-hidden="true">↓</span></label>}
+      </div>
+    </section>
+  )}
+
+  <section class="sect day" data-theme="notte" id="app" aria-labelledby="h-app">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow ts-etichetta">{a.dayEyebrow}</p>
+        <h2 id="h-app" class="ts-display-l">{a.dayH}</h2>
+      </div>
+      <div class="moments">
+        {SITUATIONS[area.id].map((say, i) => <MomentCard time={TIMES[i]} title={g.moments[i]} text={a.say[say]} />)}
+      </div>
+      {area.id === 'superski' && (
+        <div class="band sella">
+          <TourIcon aria-hidden="true" />
+          <div class="text">
+            <h3 class="ts-display-m">Sellaronda</h3>
+            <p set:html={a.sellaBand.line} />
+          </div>
+          <a class="btn btn-dark" href={path(lang, 'tours', 'sellaronda')}>{a.sellaBand.cta} <span aria-hidden="true">→</span></a>
+        </div>
+      )}
+      {tour && (
+        <div class="band" id="tre-valli">
+          <TourIcon aria-hidden="true" />
+          <div class="text">
+            <h3 class="ts-display-m">{TOUR_NAMES['tre-valli']}</h3>
+            <p>{TOUR_ROUTES[tour.id]}</p>
+            <p class="data" data-claim="tempi-stimati">{a.tour.level} · {fmtKm(tour.lengthM, lang)} · {a.tour.estimated} {fmtDuration(tour.timeMin)}</p>
+          </div>
+          <p class="status">{a.tour.status}</p>
+          <a class="btn btn-dark" href={path(lang, 'tours', 'tre-valli')}>{c.tours.seeTour} <span aria-hidden="true">→</span></a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="sect snow reach" id="arrivare" aria-labelledby="h-reach">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow ts-etichetta">{a.reachTitle}</p>
+        <h2 id="h-reach" class="ts-display-l">{a.reachH}</h2>
+      </div>
+      <ul class="ways">
+        {reach.map(({ key, text, Icon }) => (
+          <li>
+            <Icon aria-hidden="true" />
+            <h3 class="ts-display-s">{key}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Closing lang={lang} lines={c.home.h1} />
+  <AreaNote lang={lang} />
+
+  <StickyBar title={fill(a.sticky.title, vars)} note={a.sticky.note} cta={a.sticky.cta} href={download} />
 </Layout>
 
 <style>
-  .ops { padding-bottom: 96px; }
-  .hero { position: relative; min-height: 640px; display: flex; align-items: flex-end; overflow: hidden; background: var(--color-snow); }
-  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(246 249 253 / 0) 55%, rgb(246 249 253) 100%), linear-gradient(90deg, rgb(246 249 253 / 0.96) 0%, rgb(246 249 253 / 0.72) 55%, rgb(246 249 253 / 0.08) 100%); }
-  .copy { position: relative; padding-block: 150px 56px; display: grid; gap: 22px; justify-items: start; }
-  .stats { display: flex; flex-wrap: wrap; gap: 20px 44px; }
-  .stats div { display: grid; gap: 4px; }
-  .stats dd small { font-size: 0.5em; }
-  .stats dt { color: var(--color-mute); order: 2; }
-  .credit { color: var(--color-mute); }
-  .subnav { position: sticky; top: 75px; z-index: 20; background: color-mix(in srgb, var(--color-snow) 92%, transparent); backdrop-filter: blur(10px); border-block: 1px solid var(--color-line); }
-  .subnav .wrap { display: flex; gap: 32px; overflow-x: auto; }
-  .subnav a { padding: 14px 0; text-decoration: none; white-space: nowrap; }
-  .subnav a:hover { text-decoration: underline; }
-  .body { display: grid; gap: 80px; padding-block: 72px 120px; }
-  .zones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 48px; margin-top: 24px; max-width: 760px; }
-  .zones li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--color-line); }
-  .zones .ts-ora-piccola { color: var(--color-route); }
-  .app { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center; }
-  .apps { display: grid; gap: 16px; margin-top: 20px; max-width: 560px; }
-  .apps li { padding-left: 22px; position: relative; }
-  .apps li::before { content: '—'; position: absolute; left: 0; color: var(--color-route); }
-  .reach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 24px; }
-  .reach h3 { margin-bottom: 8px; }
-  .note { color: var(--color-mute); max-width: 80ch; }
+  .hero { position: relative; overflow: hidden; background: var(--brand-abisso); color: var(--color-ink); isolation: isolate; }
+  .hero :global(.photobg img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(11 20 48 / 0.6) 0%, rgb(11 20 48 / 0.1) 45%, rgb(11 20 48 / 0.6) 100%), linear-gradient(90deg, rgb(11 20 48 / 0.85) 0%, rgb(11 20 48 / 0.5) 55%, rgb(11 20 48 / 0.15) 100%); }
+  .copy { display: grid; gap: 22px; justify-items: start; padding-top: 140px; }
+  .kicker { color: var(--brand-ghiaccio); }
+  h1 { max-width: 7.5em; }
+  .line { font-size: 19px; max-width: 34ch; }
+  .copy :global(.credit) { justify-self: end; color: var(--color-ink-2); text-align: right; }
+  .stats { display: flex; flex-wrap: wrap; gap: 20px 48px; padding: 24px 32px; border-radius: 24px; background: var(--brand-abisso); border: 1px solid var(--color-route); }
+  .ridge { margin-top: -8px; color: var(--brand-neve); }
+  .ridge :global(svg) { display: block; width: 100%; height: 96px; }
+  /* il profilo ha il colore della sezione che segue: neve, o bianco dove non c'è la mappa */
+  .ridge :global(path) { fill: var(--brand-cime, #f4f7fb); }
+  .ridge.on-paper { --brand-cime: var(--brand-neve); }
+
+  .map { padding-top: 56px; }
+  .head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: end; margin-bottom: 32px; }
+  .head .sec-head { margin-bottom: 0; }
+  .intro { color: var(--color-mute); }
+  .mapbox { position: relative; overflow: hidden; border-radius: 32px; box-shadow: var(--shadow-float); aspect-ratio: 2 / 1; }
+  .mapbox :global(.mapimg img) { width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; } /* nel riquadro stretto si tiene il lato destro: il giro resta a sinistra del telefono */
+  .mapbox > :global(.phone) { position: absolute; right: 4%; top: 8%; width: 23%; }
+  .open { position: absolute; left: 32px; bottom: 32px; }
+  .map .caption { margin-top: 12px; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+  .cols .sec-head { margin-bottom: 0; }
+  .paras { display: grid; gap: 20px; }
+  .second { color: var(--color-mute); }
+
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .grid li { min-width: 0; scroll-margin-top: 96px; }
+  .all { display: none; }
+  #all-zones { display: none; }
+
+  .moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+  .band { display: flex; align-items: center; gap: 32px; margin-top: 32px; padding: 40px; border-radius: 32px; background: linear-gradient(100deg, var(--brand-cobalto), var(--brand-ghiaccio)); color: var(--brand-abisso); scroll-margin-top: 96px; }
+  .band > :global(svg) { flex: none; }
+  .band .text { display: grid; gap: 6px; min-width: 0; flex: 1; }
+  .band .data { font-size: 14px; font-weight: 700; }
+  .status { flex: none; padding: 10px 18px; border-radius: var(--radius-pill); background: var(--brand-abisso); color: var(--brand-neve); font-size: 14px; font-weight: 700; }
+
+  .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .ways li { display: grid; gap: 12px; align-content: start; justify-items: start; padding: 28px; border-radius: 22px; background: var(--color-paper); border: 1px solid var(--color-line); }
+  .ways p { color: var(--color-mute); font-size: 15px; }
+
+
   @media (max-width: 1023px) {
-    .hero { min-height: 560px; }
-    .copy { padding-block: 120px 40px; }
-    .subnav { top: 63px; }
-    .body { gap: 56px; padding-block: 48px 72px; }
-    .zones, .reach { grid-template-columns: 1fr; }
-    .app { grid-template-columns: 1fr; }
+    .head, .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .moments, .ways { grid-template-columns: minmax(0, 1fr); }
+    .band { flex-direction: column; align-items: flex-start; padding: 28px 24px; gap: 20px; }
+  }
+  @media (max-width: 640px) {
+    .copy { padding-top: 104px; }
+    .copy > :global(.btn) { justify-self: stretch; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; justify-self: stretch; padding: 20px; }
+    .ridge :global(svg) { height: 48px; }
+    .mapbox { border-radius: 20px; aspect-ratio: 3 / 2; }
+    .open { left: 12px; bottom: 12px; min-height: 40px; padding: 10px 14px; font-size: 13px; }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .grid li:nth-child(n + 5):not(:target) { display: none; }
+    #all-zones { display: block; }
+    #all-zones:checked ~ .grid li { display: block; }
+    #all-zones:checked ~ .all { display: none; }
+    #all-zones:focus-visible ~ .all { outline: 3px solid var(--color-route); outline-offset: 3px; }
+    .all { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 8px; color: color-mix(in srgb, var(--color-route) 92%, var(--brand-abisso)); font-weight: 700; cursor: pointer; }
   }
 </style>

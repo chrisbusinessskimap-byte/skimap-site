@@ -8,16 +8,24 @@ import AreaPage from '../views/AreaPage.astro';
 import TextPage from '../views/TextPage.astro';
 import LegalPage from '../views/LegalPage.astro';
 import TerritoryPage from '../views/TerritoryPage.astro';
+import PlacePage from '../views/PlacePage.astro';
+import ToursPage from '../views/ToursPage.astro';
+import SellarondaPage from '../views/SellarondaPage.astro';
+import TreValliPage from '../views/TreValliPage.astro';
 
 export function getStaticPaths() {
   return allEntries().map((e) => ({ params: { slug: e.url.replace(/^\/|\/$/g, '') }, props: e }));
 }
-const { lang, page, area } = Astro.props;
+const { lang, page, area, place, tour } = Astro.props;
 ---
 {page === 'home' && <HomePage lang={lang} />}
 {page === 'how' && <HowPage lang={lang} />}
 {page === 'areas' && !area && <AreasPage lang={lang} />}
-{page === 'areas' && area && <AreaPage lang={lang} slug={area} />}
+{page === 'areas' && area && !place && <AreaPage lang={lang} slug={area} />}
+{page === 'areas' && area && place && <PlacePage lang={lang} areaSlug={area} placeSlug={place} />}
 {(page === 'about' || page === 'help' || page === 'sources') && <TextPage lang={lang} page={page} />}
 {(page === 'privacy' || page === 'delete') && <LegalPage lang={lang} page={page} />}
 {page === 'territory' && <TerritoryPage lang={lang} />}
+{page === 'tours' && !tour && <ToursPage lang={lang} />}
+{page === 'tours' && tour === 'sellaronda' && <SellarondaPage lang={lang} />}
+{page === 'tours' && tour === 'tre-valli' && <TreValliPage lang={lang} />}

@@ -1,0 +1,17 @@
+---
+/* «Numero chiave» del Figma: il numero grande e sotto cosa conta. Va dentro un <dl>. */
+interface Props { value: string | number; unit?: string; label: string }
+const { value, unit, label } = Astro.props;
+---
+<div class="key">
+  <dt>{label}</dt>
+  <dd class="ts-numero">{value}{unit && <small> {unit}</small>}</dd>
+</div>
+
+<style>
+  .key { display: flex; flex-direction: column-reverse; gap: 6px; }
+  dt { font-size: 13px; color: var(--color-ink-2); }
+  dd { white-space: nowrap; }
+  small { font-size: 0.8em; }
+  @media (max-width: 640px) { dd { font-size: 26px; } }
+</style>

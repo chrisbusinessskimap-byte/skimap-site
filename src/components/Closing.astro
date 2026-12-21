@@ -1,0 +1,25 @@
+---
+/* La chiusura di pagina del Figma: titolo su due righe, «Provata dai maestri di sci», distintivi degli store. */
+import StoreBadges from './StoreBadges.astro';
+import { t } from '../content';
+import type { Lang } from '../i18n/langs';
+
+interface Props { lang: Lang; lines: string[] }
+const { lang, lines } = Astro.props;
+const c = t(lang);
+---
+<section class="closing cv" data-theme="notte" aria-labelledby="h-closing">
+  <div class="wrap">
+    <h2 id="h-closing" class="ts-display-xl">{lines.map((l) => <span>{l} </span>)}</h2>
+    <p class="tested" set:html={c.ui.tested} />
+    <StoreBadges lang={lang} id="store-fondo" center />
+  </div>
+</section>
+
+<style>
+  .closing { background: linear-gradient(180deg, var(--brand-notte-2), var(--brand-abisso)); color: var(--color-ink); padding-block: 120px; text-align: center; }
+  .wrap { display: grid; justify-items: center; gap: 28px; }
+  h2 span { display: block; }
+  .tested { color: var(--brand-ghiaccio); font-size: 19px; }
+  @media (max-width: 640px) { .closing { padding-block: 72px; } }
+</style>

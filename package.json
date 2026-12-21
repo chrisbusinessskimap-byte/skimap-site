@@ -11,13 +11,13 @@
     "tokens": "node scripts/figma-tokens.mjs",
     "tokens:check": "node scripts/figma-tokens.mjs --check",
     "manifest": "node scripts/sync-manifest.mjs",
-    "relief": "node scripts/relief-images.mjs",
-    "test": "node --test functions/",
+    "photos": "node scripts/photos.mjs",
+    "tours": "node scripts/tours.mjs",
+    "test": "node --test functions/*.test.mjs scripts/*.test.mjs",
     "typecheck": "astro check",
     "check": "node scripts/check/index.mjs",
     "check:release": "node scripts/check/index.mjs --release",
     "check:browser": "node scripts/check/browser.mjs",
-    "check:hours": "node scripts/check/hours.mjs",
     "lighthouse": "node scripts/check/lighthouse.mjs"
   },
   "dependencies": {

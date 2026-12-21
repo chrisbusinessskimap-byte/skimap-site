@@ -1,0 +1,22 @@
+---
+/* «Card momento» del Figma: ora, titolo, testo; dentro può stare una schermata. Su fondo scuro (`data-theme="notte"`) cambia veste da sola. */
+interface Props { time: string; title: string; text: string; count?: boolean }
+const { time, title, text, count = false } = Astro.props;
+---
+<article class="moment">
+  <p class="time" data-count={count ? time : undefined}>{time}</p>
+  <h3 class="ts-display-s">{title}</h3>
+  <p class="text ts-testo-corpo" set:html={text} />
+  <slot />
+</article>
+
+<style>
+  .moment { display: flex; flex-direction: column; gap: 14px; padding: 32px 32px 0; border-radius: 28px; background: var(--color-snow); overflow: hidden; min-width: 0; }
+  .moment:not(:has(> :global(.media))) { padding-bottom: 32px; }
+  .time { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.02em; color: var(--color-route); font-variant-numeric: tabular-nums; }
+  .text { color: var(--color-mute); }
+  :global([data-theme='notte']) .moment { background: var(--color-paper); border: 1px solid var(--color-route); }
+  :global([data-theme='notte']) .time { font-size: 32px; }
+  :global([data-theme='notte']) .text { color: var(--color-ink); }
+  @media (max-width: 640px) { .moment { padding: 24px 24px 0; } .moment:not(:has(> :global(.media))) { padding-bottom: 24px; } }
+</style>

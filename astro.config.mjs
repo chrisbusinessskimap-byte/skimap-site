@@ -26,7 +26,7 @@ const sitemap = () => ({
       const seen = new Set();
       const blocks = [];
       for (const e of allEntries()) {
-        const alts = alternates(e.page, e.area);
+        const alts = alternates(e.page, e.place ? `${e.area}/${e.place}` : (e.area ?? e.tour));
         const key = e.url;
         if (seen.has(key)) continue;
         seen.add(key);

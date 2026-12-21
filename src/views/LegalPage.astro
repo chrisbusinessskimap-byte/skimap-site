@@ -20,10 +20,12 @@ const body = raw[`../legal/${key}.html`].replace('href="privacy.html"', `href="$
 const meta = c.legal[page];
 ---
 <Layout lang={lang} page={page} title={meta.title} description={meta.description}>
-  <div class="wrap page-head">
-    <p class="eyebrow ts-occhiello">{head.eyebrow}</p>
-    <h1 class="ts-display-m">{head.h1}</h1>
-    {head.lede && <p class="ts-lead lede">{head.lede}</p>}
+  <div class="page-top" data-theme="notte">
+    <div class="wrap page-head">
+      <p class="eyebrow ts-etichetta">{head.eyebrow}</p>
+      <h1 class="ts-display-l">{head.h1}</h1>
+      {head.lede && <p class="ts-testo-lead lede">{head.lede}</p>}
+    </div>
   </div>
   <div class="wrap">
     <div class="legal-wrap" set:html={body} />

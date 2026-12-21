@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* I token del sito nascono dal file Figma, mai scritti a mano (come `figma_tokens.js` dell'app).
-   Sorgente: src/design/figma/snapshot.json (variabili «Ski Maps», modi Giorno e Notte, e stili «Sito/…»,
+   Sorgente: src/design/figma/snapshot.json (variabili «Ski Maps», modi Giorno e Notte, e stili di testo,
    letti con l'MCP di Figma, use_figma in sola lettura). Uscita: src/design/tokens.css.
      node scripts/figma-tokens.mjs           rigenera il file
      node scripts/figma-tokens.mjs --check   esce con 1 se tokens.css non è quello che esce dall'istantanea */
@@ -27,10 +27,9 @@ const night = snap.variables
 const FAMILIES = {
   'Bricolage Grotesque': 'var(--font-display)',
   'Hanken Grotesk': 'var(--font-body)',
-  'IBM Plex Mono': 'var(--font-mono)',
 };
-const WEIGHTS = { Medium: 500, SemiBold: 600, Bold: 700, ExtraBold: 800 };
-const slug = (n) => n.replace(/^Sito\//, '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-');
+const WEIGHTS = { Regular: 400, Medium: 500, SemiBold: 600, Bold: 700, ExtraBold: 800 };
+const slug = (n) => n.replace(/^Sito\//, '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[\s/]+/g, '-');
 const num = (x) => String(Math.round(x * 10000) / 10000);
 
 const styles = snap.textStyles.map((s) => {
@@ -57,7 +56,6 @@ const out = `/* GENERATO da scripts/figma-tokens.mjs dall'istantanea src/design/
 ${day.join('\n')}
   --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --font-body: 'Hanken Grotesk', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --shadow-float: ${snap.effects[0].css};
 }
 

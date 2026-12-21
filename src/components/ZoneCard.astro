@@ -1,0 +1,21 @@
+---
+/* «Card zona» del Figma: numero, nome, una riga e, dove c'è la pagina della località, il collegamento. */
+interface Props { n: number; name: string; line?: string; href?: string; more: string }
+const { n, name, line, href, more } = Astro.props;
+---
+<div class="zone">
+  <p class="n ts-etichetta">{String(n).padStart(2, '0')}</p>
+  <h3 class="ts-display-s">{name}</h3>
+  {line && <p class="line">{line}</p>}
+  {href && <a class="more" href={href}>{more} <span aria-hidden="true">→</span><span class="sr-only">: {name}</span></a>}
+</div>
+
+<style>
+  .zone { display: grid; gap: 10px; align-content: start; height: 100%; padding: 24px; border-radius: 22px; background: var(--color-paper); border: 1px solid var(--color-line); position: relative; }
+  .n { color: var(--color-route); }
+  h3 { font-size: 19px; }
+  .line { font-size: 14px; line-height: 1.45; color: var(--color-mute); }
+  .more { color: var(--color-route); font-weight: 700; font-size: 14px; text-decoration: none; display: inline-flex; gap: 4px; align-items: center; min-height: 32px; }
+  .more::after { content: ''; position: absolute; inset: 0; border-radius: 22px; }
+  .zone:has(.more:hover) { border-color: var(--color-route); }
+</style>

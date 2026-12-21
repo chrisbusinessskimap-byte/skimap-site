@@ -1,0 +1,15 @@
+---
+/* La nota dei numeri, sopra il piede delle pagine dei comprensori e delle località (testo di `main`: «Numeri calcolati sulla mappa di Ski Maps…»). */
+import { t } from '../content';
+import type { Lang } from '../i18n/langs';
+interface Props { lang: Lang }
+const a = t(Astro.props.lang).area;
+---
+<div class="areanote" data-theme="notte">
+  <div class="wrap"><p><span set:html={a.numbersNote} /> {a.notAffiliated}</p></div>
+</div>
+
+<style>
+  .areanote { background: var(--brand-abisso); color: var(--color-mute); padding-block: 0 40px; font-size: 13px; line-height: 1.6; }
+  .areanote p { max-width: 96ch; }
+</style>

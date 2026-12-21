@@ -1,0 +1,18 @@
+---
+/* Una foto che riempie il suo contenitore (che deve avere `position: relative`): AVIF e WebP a più larghezze, con width e height. */
+import { Picture } from 'astro:assets';
+import { PHOTOS } from '../data/photos';
+import { t } from '../content';
+import type { PhotoKey } from '../content/types';
+import type { Lang } from '../i18n/langs';
+
+interface Props { lang: Lang; photo: PhotoKey; priority?: boolean; sizes?: string; widths?: number[]; position?: string }
+const { lang, photo, priority = false, sizes = '(max-width: 700px) 130vw, 100vw', widths = [640, 960, 1440, 1920, 2400], position = '50% 50%' } = Astro.props;
+const p = PHOTOS[photo];
+---
+<Picture
+  src={p.img} alt={t(lang).ui.photoAlt[photo]} formats={['avif']} fallbackFormat="webp" quality={45}
+  widths={widths.filter((w) => w <= p.img.width)} sizes={sizes}
+  loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async"
+  pictureAttributes={{ class: 'photobg' }} style={`object-position:${position}`}
+/>

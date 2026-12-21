@@ -4,7 +4,7 @@
    - nessuna richiesta fuori dal sito (A10: «nessuna richiesta ad altri domini»);
    - axe senza errori (WCAG 2.1 A e AA);
    - nessuno scorrimento orizzontale sul telefono;
-   - le pagine di servizio (/scarica, /download/<id>) pesano pochi KB e non caricano né rilievo né video (B10).
+   - le pagine di servizio (/scarica, /download/<id>) pesano pochi KB e non caricano video (B10).
      node scripts/check/browser.mjs                      su dist/ servito da qui (anteprima, CI)
      node scripts/check/browser.mjs --base=https://skimaps.cc   sul dominio vero (la prova del 25-11, da riportare nel DIARIO)
    Usa il Chrome del sistema (channel: 'chrome'); in CI c'è già. */
@@ -20,9 +20,13 @@ const PAGES = [
   '/it/chi-siamo/', '/it/aiuto/', '/it/fonti-e-licenze/', '/it/privacy/', '/it/elimina-account/', '/en/privacy/',
   '/en/how-it-works/', '/de/so-funktionierts/', '/fr/comment-ca-marche/', '/es/como-funciona/',
   '/scarica/', '/download/superski/', '/404.html',
+  /* le località (parte C) e un comprensorio senza mappa né zone, nelle lingue con nomi doppi */
+  '/it/comprensori/dolomiti-superski/val-gardena/', '/de/skigebiete/dolomiti-superski/plan-de-corones/', '/en/areas/dolomiti-superski/alta-badia/', '/fr/domaines/dolomiti-superski/val-di-fassa/', '/es/zonas/skirama-dolomiti/madonna-di-campiglio/', '/it/comprensori/monterosa-ski/',
+  /* i giri (parte E) */
+  '/it/giri/', '/it/giri/sellaronda/', '/de/touren/sellaronda/', '/en/tours/', '/fr/circuits/sellaronda/', '/es/rutas/',
   '/it/territorio/', '/en/for-resorts/', '/de/fuer-skigebiete/', '/fr/pour-les-domaines/', '/es/para-las-zonas/',
   /* l'esito dei moduli: ritorno alla pagina con l'àncora, mostrata con :target (nessun JavaScript) */
-  '/it/#avvisami-hero-ok', '/it/#avvisami-hero-invalid', '/it/#avvisami-hero-fail', '/it/territorio/#territorio-ok', '/it/territorio/#territorio-invalid', '/it/territorio/#territorio-fail',
+  '/scarica/#avvisami-scarica-it-ok', '/scarica/#avvisami-scarica-it-invalid', '/scarica/#avvisami-scarica-it-fail', '/it/territorio/#territorio-ok', '/it/territorio/#territorio-invalid', '/it/territorio/#territorio-fail',
 ];
 const VIEWPORTS = [{ name: 'telefono', width: 390, height: 844 }, { name: 'computer', width: 1440, height: 900 }];
 
@@ -55,7 +59,7 @@ for (const vp of VIEWPORTS) {
     if (store.ls || store.ss) errors.push(`${where}: localStorage o sessionStorage non vuoti`);
     if (vp.name === 'telefono' && store.over > 1) errors.push(`${where}: scorrimento orizzontale di ${store.over}px`);
     if (/^\/(scarica|download)\//.test(path)) {
-      if (urls.some((u) => /\/relief\/|\.mp4|\.webm/.test(u))) errors.push(`${where}: carica rilievo o video`);
+      if (urls.some((u) => /\.mp4|\.webm/.test(u))) errors.push(`${where}: carica video`);
       if (bytes > 250 * 1024) errors.push(`${where}: pesa ${Math.round(bytes / 1024)} KB (le pagine del QR devono essere leggere)`);
     }
     const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();

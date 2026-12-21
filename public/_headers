@@ -10,16 +10,7 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-/relief/*
-  Cache-Control: public, max-age=2592000
-
-/areas/*
-  Cache-Control: public, max-age=2592000
-
 /brand/*
-  Cache-Control: public, max-age=2592000
-
-/map/*
   Cache-Control: public, max-age=2592000
 
 # La pagina del modulo «Per il territorio» è l'unica che può parlare con Cloudflare Turnstile (solo se il progetto ha la chiave pubblica):

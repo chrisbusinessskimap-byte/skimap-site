@@ -1,0 +1,27 @@
+---
+/* La traccia del giro sopra l'anteprima della mappa: un SVG nelle coordinate dell'immagine (stesso rapporto e stesso ritaglio: `slice`, ancorato a destra come l'immagine).
+   Si disegna e un puntino la percorre una volta (src/scripts/motion.ts); senza JavaScript o con `prefers-reduced-motion` resta la linea ferma.
+   `d` è nel sistema di coordinate dell'immagine: va rifatto per ogni immagine di mappa. */
+interface Props { d: string; width: number; height: number }
+const { d, width, height } = Astro.props;
+---
+<svg class="route" data-route viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+  <path class="casing" d={d} pathLength="1" />
+  <path class="line" d={d} pathLength="1" />
+  <circle class="dot" r="8" cx="0" cy="0" />
+</svg>
+
+<style>
+  .route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  /* spessori nelle unità dell'immagine (920 px): a 1200 px di larghezza il filo misura ~5 px; nel riquadro del telefono, più piccolo, si raddoppiano */
+  path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; }
+  .casing { stroke: #fff; stroke-width: 7; }
+  .line { stroke: var(--color-glow); stroke-width: 4; }
+  .dot { fill: #fff; stroke: var(--color-glow); stroke-width: 3; opacity: 0; }
+  .dot:global(.is-on) { opacity: 1; }
+  @media (max-width: 700px) { .casing { stroke-width: 14; } .line { stroke-width: 8; } .dot { stroke-width: 6; r: 16px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js-motion) .route path { stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(0.4, 0, 0.2, 1); }
+    :global(.js-motion) .route.is-drawn path { stroke-dashoffset: 0; }
+  }
+</style>

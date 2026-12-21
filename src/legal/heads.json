@@ -2,7 +2,7 @@
   "privacy.it": {
     "eyebrow": "Privacy",
     "h1": "Cosa resta sul telefono, cosa parte.",
-    "lede": "La stessa informativa che trovi nell’app, in Impostazioni → Informativa privacy. Aggiornata il 19 dicembre 2026 · versione 13."
+    "lede": "La stessa informativa che trovi nell’app, in Impostazioni → Informativa privacy. Aggiornata il 21 dicembre 2026, versione 14."
   },
   "delete.it": {
     "eyebrow": "Account e dati",
@@ -12,7 +12,7 @@
   "privacy.en": {
     "eyebrow": "Privacy",
     "h1": "What stays on your phone, what leaves it.",
-    "lede": "The same notice you find in the app, under Settings → Privacy notice. Updated 19 December 2026 · version 13."
+    "lede": "The same notice you find in the app, under Settings → Privacy notice. Updated 21 December 2026 · version 14."
   },
   "delete.en": {
     "eyebrow": "Account and data",
@@ -22,7 +22,7 @@
   "privacy.de": {
     "eyebrow": "Datenschutz",
     "h1": "Datenschutzerklärung",
-    "lede": "Aktualisiert am 19. Dezember 2026 · Version 13"
+    "lede": "Aktualisiert am 21. Dezember 2026 · Version 14"
   },
   "delete.de": {
     "eyebrow": "Konto und Daten",
@@ -32,7 +32,7 @@
   "privacy.fr": {
     "eyebrow": "Confidentialité",
     "h1": "Politique de confidentialité",
-    "lede": "Mise à jour le 19 décembre 2026 · version 13"
+    "lede": "Mise à jour le 21 décembre 2026 · version 14"
   },
   "delete.fr": {
     "eyebrow": "Compte et données",
@@ -42,7 +42,7 @@
   "privacy.es": {
     "eyebrow": "Privacidad",
     "h1": "Política de privacidad",
-    "lede": "Actualizada el 19 de diciembre de 2026 · versión 13"
+    "lede": "Actualizada el 21 de diciembre de 2026 · versión 14"
   },
   "delete.es": {
     "eyebrow": "Cuenta y datos",

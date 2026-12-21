@@ -1,0 +1,198 @@
+---
+/* Il giro «Tre valli sci ai piedi» (Figma 26:521 computer, 26:652 telefono): testa con la foto di Monterosa, «Tre valli, quattro tappe.»,
+   «Per chi è» con le tre ore del giro, «Altri giri», chiusura. Il nome del giro resta in italiano in tutte le lingue (è il nome del gestore);
+   la traduzione descrittiva sta tra parentesi sotto il titolo. Distanza e tempo sono quelli del giro nell'app (src/data/tours.json).
+   Niente telefono nella testata (Christian, 21-12): c'è la sezione «La mappa» come in Sellaronda, con la traccia del giro sulla mappa dell'app (A70). */
+import Layout from '../layouts/Layout.astro';
+import PhotoBg from '../components/PhotoBg.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
+import Button from '../components/Button.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import ZoneCard from '../components/ZoneCard.astro';
+import MomentCard from '../components/MomentCard.astro';
+import TourCard from '../components/TourCard.astro';
+import Closing from '../components/Closing.astro';
+import JsonLd from '../components/JsonLd.astro';
+import StickyBar from '../components/StickyBar.astro';
+import RouteLine from '../components/RouteLine.astro';
+import { Picture } from 'astro:assets';
+import { t, fill } from '../content';
+import { ORIGIN } from '../i18n/langs';
+import { areaPath, path } from '../i18n/routes';
+import { fmtKm, fmtDuration } from '../data/format';
+import { TOUR_NAMES } from '../data/tours-meta';
+import { TOUR_ROUTES, TOUR_MAPS, MAP_CREDIT } from '../data/area-guide';
+import tours from '../data/tours.json';
+import type { Lang } from '../i18n/langs';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang);
+const a = c.area;
+const x = c.tours.treValli;
+const tour = tours[0];
+const NAME = TOUR_NAMES['tre-valli'];
+const map = TOUR_MAPS['tre-valli'];
+const self = path(lang, 'tours', 'tre-valli');
+const download = '/download/monterosa';
+const times = ['09:00', '13:00', '15:40'];
+const texts = [x.moments[0].text, a.say.voice, a.say.return];
+const live = `<span data-claim="giro-nell-app">${a.tour.status}</span>`;
+
+const PLACES = ['Champoluc', 'Colle Bettaforca', 'Stafal', 'Passo dei Salati', 'Alagna'];
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'TouristTrip',
+    name: NAME, description: x.meta.description, url: ORIGIN + self, inLanguage: lang,
+    itinerary: {
+      '@type': 'ItemList',
+      itemListElement: PLACES.map((name, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Place', name } })),
+    },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: c.ui.breadcrumbHome, url: path(lang, 'home') },
+      { name: c.ui.nav.tours, url: path(lang, 'tours') },
+      { name: NAME, url: self },
+    ].map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: ORIGIN + it.url })),
+  },
+];
+---
+<Layout lang={lang} page="tours" area="tre-valli" title={x.meta.title} description={x.meta.description}>
+  <JsonLd slot="head" data={ld} />
+  <section class="hero" data-theme="notte" aria-labelledby="h-tre">
+    <PhotoBg lang={lang} photo="monterosa" priority />
+    <div class="veil" aria-hidden="true"></div>
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="kicker ts-etichetta">{x.eyebrow}</p>
+        <h1 id="h-tre" class="ts-display-xl sm">{NAME}</h1>
+        {lang !== 'it' && <p class="trans" lang={lang}>({tour.name[lang]})</p>}
+        <p class="line" set:html={x.hero} />
+        <StoreBadges lang={lang} id="store" />
+        <PhotoCredit lang={lang} photos={[{ photo: 'monterosa' }]} />
+      </div>
+    </div>
+  </section>
+
+  <section class="sect stages" aria-labelledby="h-stages">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow ts-etichetta">{x.stagesEyebrow}</p>
+        <h2 id="h-stages" class="ts-display-l">{x.stagesH}</h2>
+      </div>
+      <ol class="four">
+        {x.stages.map((s, i) => <li><ZoneCard n={i + 1} name={s.name} line={s.line} more="" /></li>)}
+      </ol>
+      <p class="route">{TOUR_ROUTES[tour.id]}</p>
+      <p class="data" data-claim="tempi-stimati">{a.tour.level} · {fmtKm(tour.lengthM, lang)} · {a.tour.estimated} {fmtDuration(tour.timeMin)}</p>
+    </div>
+  </section>
+
+  <section class="sect snow map" id="mappa" aria-labelledby="h-map">
+    <div class="wrap">
+      <div class="head">
+        <div class="sec-head">
+          <p class="eyebrow ts-etichetta">{a.map.eyebrow}</p>
+          <h2 id="h-map" class="ts-display-l">{a.map.h}</h2>
+        </div>
+        <p class="intro">{a.map.single} <span set:html={a.map.note} /></p>
+      </div>
+      <div class="mapbox">
+        <Picture src={map.image} alt={fill(a.map.alt, { name: 'Monterosa Ski' })} formats={['avif']} fallbackFormat="webp" quality={50} widths={[640, 960, 1440, 2000]} sizes="(max-width: 700px) 100vw, 1200px" loading="lazy" decoding="async" pictureAttributes={{ class: 'mapimg' }} />
+        <RouteLine d={map.route} width={map.image.width} height={map.image.height} />
+        <a class="btn btn-primary open" href={download}>{a.map.open}</a>
+      </div>
+      <p class="caption">{MAP_CREDIT}</p>
+    </div>
+  </section>
+
+  <section class="sect day" data-theme="notte" id="app" aria-labelledby="h-who">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow ts-etichetta">{x.whoEyebrow}</p>
+        <h2 id="h-who" class="ts-display-l">{x.whoH}</h2>
+      </div>
+      <div class="who">
+        {x.who.map((w) => <div class="card"><span class="dot" aria-hidden="true"></span><p><strong class="ts-display-s">{w.title}</strong><span>{w.text}</span></p></div>)}
+      </div>
+      <div class="moments">
+        {x.moments.map((m, i) => <MomentCard time={times[i]} title={m.title} text={texts[i]} />)}
+      </div>
+      <p class="links">
+        <a href={areaPath(lang, 'monterosa-ski')}>Monterosa Ski</a>
+        <Button href={download}>{fill(a.downloadMap, { name: 'Monterosa Ski' })}</Button>
+      </p>
+    </div>
+  </section>
+
+  <section class="sect snow more" aria-labelledby="h-more">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow ts-etichetta">{c.tours.moreEyebrow}</p>
+        <h2 id="h-more" class="ts-display-l">{c.tours.moreH}</h2>
+      </div>
+      <ul class="grid4">
+        <li><TourCard status={live} name={TOUR_NAMES.sellaronda} line={x.sellaCard} href={path(lang, 'tours', 'sellaronda')} cta={c.tours.seeTour} /></li>
+        <li><TourCard status={c.tours.soon} name={c.tours.cards.grandeGuerra.name} line={c.tours.cards.grandeGuerra.line} /></li>
+        <li><TourCard status={c.tours.soon} name={c.tours.cards.super8.name} line={c.tours.cards.super8.line} /></li>
+        <li><TourCard status={c.tours.soon} name={c.tours.cards.cime.name} line={c.tours.cards.cime.line} /></li>
+      </ul>
+    </div>
+  </section>
+
+  <Closing lang={lang} lines={c.home.h1} />
+  <StickyBar title={fill(a.sticky.title, { name: NAME })} note={a.sticky.note} cta={a.sticky.cta} href={download} />
+</Layout>
+
+<style>
+  .hero { position: relative; overflow: hidden; background: var(--brand-abisso); color: var(--color-ink); isolation: isolate; }
+  .hero :global(.photobg img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(11 20 48 / 0.94) 0%, rgb(11 20 48 / 0.6) 60%, rgb(11 20 48 / 0.3) 100%); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 160px; padding-bottom: 72px; }
+  .copy { display: grid; gap: 22px; justify-items: start; max-width: 760px; }
+  .kicker { color: var(--brand-ghiaccio); }
+  .trans { font-size: 19px; color: var(--color-ink-2); margin-top: -10px; }
+  .line { font-size: 21px; line-height: 1.5; max-width: 34ch; }
+  .copy :global(.credit) { color: var(--color-ink-2); }
+  .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .four li { min-width: 0; }
+  .route { margin-top: 28px; color: var(--color-mute); }
+  .data { font-weight: 700; margin-top: 6px; }
+
+  .who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 24px; }
+  .card { display: flex; align-items: center; gap: 20px; padding: 32px; border-radius: 28px; border: 1px solid var(--brand-ghiaccio); background: var(--brand-notte-2); }
+  .card p { display: grid; gap: 6px; }
+  .dot { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--brand-cobalto); }
+  .moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 32px; }
+  .links > a { color: var(--brand-ghiaccio); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+
+  .map { padding-top: 56px; }
+  .head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: end; margin-bottom: 32px; }
+  .head .sec-head { margin-bottom: 0; }
+  .intro { color: var(--color-mute); }
+  .mapbox { position: relative; overflow: hidden; border-radius: 32px; box-shadow: var(--shadow-float); aspect-ratio: 2 / 1; }
+  .mapbox :global(.mapimg img) { width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+  .open { position: absolute; left: 32px; bottom: 32px; }
+  .map .caption { margin-top: 12px; }
+
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .grid4 li { min-width: 0; }
+
+  @media (max-width: 1023px) {
+    .grid { padding-top: 112px; }
+    .four, .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .who, .moments { grid-template-columns: minmax(0, 1fr); }
+    .head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  }
+  @media (max-width: 640px) {
+    .grid { padding-bottom: 40px; }
+    .copy > :global(.btn) { justify-self: stretch; }
+    .four, .grid4 { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .card { padding: 24px; }
+    .mapbox { border-radius: 20px; } /* resta 2:1: il giro è largo e su 3:2 perderebbe Champoluc */
+    .open { left: 12px; bottom: 12px; min-height: 40px; padding: 10px 14px; font-size: 13px; }
+  }
+</style>

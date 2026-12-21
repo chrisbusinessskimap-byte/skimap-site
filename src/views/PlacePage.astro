@@ -1,0 +1,154 @@
+---
+/* La pagina di una località dentro un comprensorio (parte C): stesso modello delle pagine dei comprensori, più corto.
+   Testa (foto solo dove ritrae il posto), paesi e accessi, cosa fa l'app qui (le frasi già approvate), come arrivare,
+   i collegamenti e la chiusura. In fondo il piede porta le note sui dati, l'indipendenza dai gestori e il contatto per chi gestisce una zona. */
+import Layout from '../layouts/Layout.astro';
+import PhotoBg from '../components/PhotoBg.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
+import Button from '../components/Button.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import Closing from '../components/Closing.astro';
+import AreaNote from '../components/AreaNote.astro';
+import JsonLd from '../components/JsonLd.astro';
+import StickyBar from '../components/StickyBar.astro';
+import Crinale from '../assets/icons/crinale.svg';
+import CarIcon from '../assets/icons/auto.svg';
+import TrainIcon from '../assets/icons/treno.svg';
+import { t, fill } from '../content';
+import { bySlug } from '../data/areas';
+import { placeBySlug } from '../data/places';
+import { localName } from '../data/names';
+import { PHOTOS } from '../data/photos';
+import { ORIGIN } from '../i18n/langs';
+import { PAGES, areaPath, path } from '../i18n/routes';
+import type { Lang } from '../i18n/langs';
+
+interface Props { lang: Lang; areaSlug: string; placeSlug: string }
+const { lang, areaSlug, placeSlug } = Astro.props;
+const c = t(lang);
+const a = c.area;
+const area = bySlug(areaSlug)!;
+const place = placeBySlug(area.id, placeSlug)!;
+const x = c.places.items[place.id];
+const self = areaPath(lang, `${areaSlug}/${placeSlug}`);
+const download = `/download/${area.id}`;
+const region = place.region === 'southtyrol' ? c.places.regions.southtyrol : c.places.regions.trentino;
+const button = fill(a.downloadMap, { name: x.h1 });
+
+const sayHtml: Record<string, string> = { pack: c.places.pack, return: a.say.return, bus: a.say.bus, voice: a.say.voice };
+/* il Sellaronda c'è solo quando la pagina dei giri è pubblicata */
+const sellaronda = PAGES.tours.live && place.links.includes('sellaronda') ? path(lang, 'tours', 'sellaronda') : undefined;
+const parent = place.links.includes('area') ? areaPath(lang, areaSlug) : undefined;
+
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'SkiResort',
+    name: place.name.it, ...(place.name.de ? { alternateName: place.name.de } : {}),
+    url: ORIGIN + self,
+    address: { '@type': 'PostalAddress', addressRegion: place.region === 'southtyrol' ? 'Alto Adige / Südtirol' : 'Trentino', addressCountry: 'IT' },
+    geo: { '@type': 'GeoCoordinates', latitude: place.town.lat, longitude: place.town.lon },
+    containedInPlace: { '@type': 'SkiResort', name: area.name, url: ORIGIN + areaPath(lang, areaSlug) },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: c.ui.breadcrumbHome, url: path(lang, 'home') },
+      { name: c.ui.nav.areas, url: path(lang, 'areas') },
+      { name: area.name, url: areaPath(lang, areaSlug) },
+      { name: x.h1, url: self },
+    ].map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: ORIGIN + it.url })),
+  },
+];
+---
+<Layout lang={lang} page="areas" area={`${areaSlug}/${placeSlug}`} title={x.title + ' · Ski Maps'} description={x.description}>
+  <JsonLd slot="head" data={ld} />
+  <section class="hero" data-theme="notte" aria-labelledby="h-place">
+    {place.photo && <PhotoBg lang={lang} photo={place.photo} priority />}
+    <div class="veil" aria-hidden="true"></div>
+    <div class="wrap copy">
+      <p class="kicker ts-etichetta">{region}</p>
+      <h1 id="h-place" class="ts-display-xl sm">{x.h1}</h1>
+      <p class="line">{x.intro}</p>
+      <Button href={download}>{button}</Button>
+      <StoreBadges lang={lang} id="store" />
+      {place.photo && <PhotoCredit lang={lang} photos={[{ photo: place.photo }]} />}
+    </div>
+    <div class="ridge" aria-hidden="true"><Crinale /></div>
+  </section>
+
+  <section class="sect snow villages" aria-labelledby="h-villages">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-villages" class="eyebrow ts-etichetta">{c.places.villagesTitle}</h2>
+      </div>
+      <ul class="chips">
+        {place.villages.map((v) => <li>{localName(lang, v.it, v.de)}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sect day" data-theme="notte" id="app" aria-labelledby="h-app">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-app" class="ts-display-m">{c.places.appTitle}</h2>
+      </div>
+      <ul class="says">
+        {place.says.map((k) => <li class="ts-display-s" set:html={sayHtml[k]} />)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sect snow reach" id="arrivare" aria-labelledby="h-reach">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-reach" class="eyebrow ts-etichetta">{a.reachTitle}</h2>
+      </div>
+      <ul class="ways">
+        <li><CarIcon aria-hidden="true" /><h3 class="ts-display-s">{a.by.car}</h3><p>{x.car}</p></li>
+        <li><TrainIcon aria-hidden="true" /><h3 class="ts-display-s">{a.by.train}</h3><p>{x.train}</p></li>
+      </ul>
+      <p class="links">
+        {sellaronda && <a href={sellaronda}>Sellaronda</a>}
+        {parent && <a href={parent}>{area.name}</a>}
+      </p>
+    </div>
+  </section>
+
+  <Closing lang={lang} lines={c.home.h1} />
+  <AreaNote lang={lang} />
+  <StickyBar title={fill(a.sticky.title, { name: x.h1 })} note={a.sticky.note} cta={a.sticky.cta} href={download} />
+</Layout>
+
+<style>
+  .hero { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--brand-notte-2), var(--brand-abisso)); color: var(--color-ink); isolation: isolate; }
+  .hero :global(.photobg img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(11 20 48 / 0.85) 0%, rgb(11 20 48 / 0.5) 60%, rgb(11 20 48 / 0.2) 100%); }
+  .copy { display: grid; gap: 22px; justify-items: start; padding-top: 140px; padding-bottom: 72px; }
+  .kicker { color: var(--brand-ghiaccio); }
+  h1 { max-width: 12em; }
+  .line { font-size: 19px; max-width: 60ch; }
+  .copy :global(.credit) { justify-self: end; color: var(--color-ink-2); text-align: right; }
+  .ridge { margin-top: -8px; }
+  .ridge :global(svg) { display: block; width: 100%; height: 96px; }
+  .ridge :global(path) { fill: var(--brand-neve); }
+
+  .sec-head h2 { max-width: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chips li { padding: 14px 22px; border-radius: var(--radius-pill); background: var(--color-paper); border: 1px solid var(--color-line); font-weight: 700; }
+
+  .says { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .says li { padding: 28px; border-radius: 22px; background: var(--brand-notte-2); border: 1px solid var(--color-route); font-weight: 400; line-height: 1.35; }
+
+  .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .ways li { display: grid; gap: 12px; align-content: start; justify-items: start; padding: 28px; border-radius: 22px; background: var(--color-paper); border: 1px solid var(--color-line); }
+  .ways p { color: var(--color-mute); font-size: 15px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 32px; }
+  .links a { color: color-mix(in srgb, var(--color-route) 92%, var(--brand-abisso)); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+
+  @media (max-width: 1023px) { .ways { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .copy { padding-top: 104px; padding-bottom: 40px; }
+    .copy > :global(.btn) { justify-self: stretch; }
+    .ridge :global(svg) { height: 48px; }
+  }
+</style>

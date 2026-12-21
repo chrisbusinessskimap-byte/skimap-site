@@ -1,0 +1,8 @@
+---
+/* Dati strutturati (schema.org) come JSON-LD: un blocco per pagina, scritto da noi, mai da terzi.
+   Il `<` è protetto, così il testo non può chiudere il tag. */
+interface Props { data: Record<string, unknown> | Record<string, unknown>[] }
+const { data } = Astro.props;
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<script type="application/ld+json" set:html={json} />
