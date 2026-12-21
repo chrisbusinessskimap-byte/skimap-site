@@ -1,6 +1,7 @@
 ---
 /* Il giro Sellaronda (parte E, Figma 18:395 computer, 21:399 telefono): testa con foto e telefono, «Quattro passi, quattro valli.»,
    i due sensi con le tre ore del giro, «Altri giri», chiusura. L'introduzione e le quattro valli sono quelle del prompt. */
+import { Picture } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import PhotoBg from '../components/PhotoBg.astro';
 import PhotoCredit from '../components/PhotoCredit.astro';
@@ -13,8 +14,10 @@ import TourCard from '../components/TourCard.astro';
 import Closing from '../components/Closing.astro';
 import JsonLd from '../components/JsonLd.astro';
 import StickyBar from '../components/StickyBar.astro';
+import RouteLine from '../components/RouteLine.astro';
 import { t, fill } from '../content';
 import { localName } from '../data/names';
+import { MAPS, MAP_ROUTES, MAP_CREDIT } from '../data/area-guide';
 import { STORES } from '../config';
 import { ORIGIN } from '../i18n/langs';
 import { areaPath, path } from '../i18n/routes';
@@ -54,6 +57,7 @@ const times = ['09:30', '13:00', '15:40'];
 const texts = [x.moments[0].text, a.say.voice, a.say.return];
 const live = `<span data-claim="giro-nell-app">${a.tour.status}</span>`;
 const tre = tours[0];
+const map = MAPS.superski!;
 
 const ld = [
   {
@@ -110,6 +114,24 @@ const ld = [
       <p class="valleys"><span class="vt">{x.valleysTitle}</span>
         {valleys.map((k) => <span class="v"><a href={VALLEYS[k].href}>{name(k)}</a>{x.villages[k] && ` (${x.villages[k]})`}</span>)}
       </p>
+    </div>
+  </section>
+
+  <section class="sect snow map" id="mappa" aria-labelledby="h-map">
+    <div class="wrap">
+      <div class="head">
+        <div class="sec-head">
+          <p class="eyebrow ts-etichetta">{a.map.eyebrow}</p>
+          <h2 id="h-map" class="ts-display-l">{a.map.h}</h2>
+        </div>
+        <p class="intro">{a.map.single} <span set:html={a.map.note} /></p>
+      </div>
+      <div class="mapbox">
+        <Picture src={map} alt={fill(a.map.alt, { name: 'Sellaronda' })} formats={['avif']} fallbackFormat="webp" quality={50} widths={[640, 960, 1440, 2000]} sizes="(max-width: 700px) 100vw, 1200px" loading="lazy" decoding="async" pictureAttributes={{ class: 'mapimg' }} />
+        <RouteLine d={MAP_ROUTES.superski!} width={map.width} height={map.height} />
+        <a class="btn btn-primary open" href={download}>{a.map.open}</a>
+      </div>
+      <p class="caption">{MAP_CREDIT}</p>
     </div>
   </section>
 
@@ -171,6 +193,14 @@ const ld = [
   .vt { font-weight: 700; }
   .valleys a { color: color-mix(in srgb, var(--color-route) 92%, var(--brand-abisso)); font-weight: 700; }
 
+  .map { padding-top: 56px; }
+  .head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: end; margin-bottom: 32px; }
+  .head .sec-head { margin-bottom: 0; }
+  .intro { color: var(--color-mute); }
+  .mapbox { position: relative; overflow: hidden; border-radius: 32px; box-shadow: var(--shadow-float); aspect-ratio: 2 / 1; }
+  .mapbox :global(.mapimg img) { width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+  .open { position: absolute; left: 32px; bottom: 32px; }
+  .map .caption { margin-top: 12px; }
   .senses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 24px; }
   .sense { display: flex; align-items: center; gap: 20px; padding: 24px; border-radius: 22px; border: 1px solid var(--color-route); background: var(--brand-notte-2); }
   .sense p { display: grid; gap: 4px; }
@@ -186,6 +216,7 @@ const ld = [
   .grid4 li { min-width: 0; }
 
   @media (max-width: 1023px) {
+    .head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .grid { grid-template-columns: minmax(0, 1fr); padding-top: 112px; }
     .device { display: none; }
     .four, .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -195,5 +226,7 @@ const ld = [
     .grid { padding-bottom: 40px; }
     .copy > :global(.btn) { justify-self: stretch; }
     .four, .grid4 { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .mapbox { border-radius: 20px; aspect-ratio: 3 / 2; }
+    .open { left: 12px; bottom: 12px; min-height: 40px; padding: 10px 14px; font-size: 13px; }
   }
 </style>
